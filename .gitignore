@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.log
+*.sqlite*
+*.key
+*.pem
+*.webm
+*.partial
+node_modules/

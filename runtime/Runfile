@@ -1,0 +1,5 @@
+FROM qjg-workload:1
+COPY guardian/ /opt/guardian/guardian/
+COPY --chmod=0444 input.json /opt/guardian/input.json
+COPY --chmod=0555 qjg /usr/local/bin/qjg
+RUN python3 -IB -c 'import sys; sys.path.insert(0, "/opt/guardian"); import guardian.steps'

@@ -1,0 +1,36 @@
+[openshell]
+version = 2
+
+[openshell.gateway]
+# Container interface only. Publish exclusively on the host's loopback.
+bind_address = "0.0.0.0:17670"
+log_level = "info"
+compute_driver = "docker"
+guest_tls_ca = "/qjg-tls/ca.crt"
+
+[openshell.gateway.tls]
+cert_path = "/qjg-tls/server/tls.crt"
+key_path = "/qjg-tls/server/tls.key"
+client_ca_path = "/qjg-tls/ca.crt"
+
+[openshell.gateway.gateway_jwt]
+signing_key_path = "/qjg-tls/jwt/signing.pem"
+public_key_path = "/qjg-tls/jwt/public.pem"
+kid_path = "/qjg-tls/jwt/kid"
+gateway_id = "qjg"
+
+[openshell.gateway.auth]
+allow_unauthenticated_users = false
+
+[openshell.gateway.mtls_auth]
+enabled = true
+
+[openshell.drivers.docker]
+supervisor_network_mode = "bridge"
+grpc_endpoint = "https://host.docker.internal:17670"
+sandbox_label = "qjg"
+image_pull_policy = "never"
+sandbox_runtime_image = "quay.io/ai-openshell/sandbox@sha256:df6123b3de3b546e669165facec25e66fd949da08ba458effb90e48746f20362"
+supervisor_image = "quay.io/ai-openshell/supervisor@sha256:3750e2cb0dfda4b7985cec1e3975520174483b42561517a6971d838c1f47916f"
+enable_bind_mounts = false
+sandbox_pids_limit = 128

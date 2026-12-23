@@ -1,0 +1,23 @@
+# Credits and disclosures
+
+This project was created for the [OpenClaw Challenge, Round 2](https://dev.to/challenges/openclaw-2026-12-16). The entrant supplied the use case and design requirements. OpenAI Codex and parallel Codex subagents developed the software, prepared tests and demo materials, and generated the documentation and submission text.
+
+The repository includes the project’s skill, Python tools, synthetic records, configuration and tests. Users obtain the software, container images and model weights below separately. The application needs no paid inference API or quantum computing service. [Docker Desktop licensing](https://docs.docker.com/subscription-billing/desktop-license/) depends on use.
+
+## Runtime
+
+| Component | Role and upstream terms |
+| --- | --- |
+| [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/releases/tag/v2026.12.18) and [`@openclaw/openshell-sandbox` 2026.12.18](https://github.com/openclaw/openclaw/blob/v2026.12.18/extensions/openshell/package.json) | Agent and sandbox integration. [MIT](https://github.com/openclaw/openclaw/blob/v2026.12.18/LICENSE). |
+| [NVIDIA OpenShell v0.1.12](https://github.com/ai-openshell/openshell/releases/tag/v0.1.12) | Sandbox and policy enforcement. [Apache-2.0](https://github.com/ai-openshell/openshell/blob/v0.1.12/LICENSE). |
+| [Ollama 0.31.2](https://github.com/ollama/ollama/tree/v0.31.2) | Local model server. [MIT](https://github.com/ollama/ollama/blob/v0.31.2/LICENSE). |
+| [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) from the Qwen team | Local inference with [`qwen3:4b-instruct-2507-q4_K_M`](https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M). Apache-2.0. |
+| [Python 3.12.16 slim Bookworm](https://hub.docker.com/_/python) | The [workload Dockerfile](runtime/Dockerfile) pins the base image by digest. [Python uses PSF License 2.0](https://docs.python.org/3.12/license.html). Other image components retain their own licenses. |
+
+Implementation references include the [OpenClaw integration guide](https://docs.openclaw.ai/gateway/openshell), [OpenShell policy schema](https://docs.nvidia.com/openshell/v0.1.12/how-it-works/policies/schema) and [network policy walkthrough](https://docs.nvidia.com/openshell/v0.1.12/tutorials/first-network-policy).
+
+## Optional video tools
+
+[Playwright for Python](https://github.com/microsoft/playwright-python/blob/main/LICENSE) (Apache-2.0) supports [recording](https://playwright.dev/python/docs/videos) with [Microsoft Edge](https://playwright.dev/python/docs/browsers) under [Microsoft’s terms](https://www.microsoft.com/en-us/edge/terms). The Windows [FFmpeg 8.1.1 full build](https://www.gyan.dev/ffmpeg/builds/) reports GPL-3.0-or-later. [FFmpeg licensing varies by build](https://ffmpeg.org/legal.html).
+
+These licenses apply to their respective upstream components. This document grants no license to the project’s original code.

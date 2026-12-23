@@ -1,0 +1,8 @@
+{
+  "name": "qjg-local-runtime",
+  "private": true,
+  "dependencies": {
+    "@openclaw/openshell-sandbox": "2026.12.18",
+    "openclaw": "2026.12.18"
+  }
+}
