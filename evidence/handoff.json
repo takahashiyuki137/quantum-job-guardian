@@ -1,0 +1,36 @@
+{
+  "run_id": "b5a1b18a4010",
+  "synthetic": true,
+  "first": [
+    {
+      "id": "Q-17",
+      "status": "RUNNING",
+      "action": "WAIT",
+      "reason": "Still running. Wait for the result.",
+      "change": null
+    },
+    {
+      "id": "Q-42",
+      "status": "FAILED",
+      "action": "REVIEW",
+      "reason": "Invalid shot count. Check the shots field before any retry.",
+      "change": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "Q-17",
+      "status": "RUNNING",
+      "action": "WAIT",
+      "reason": "Still running. Wait for the result.",
+      "change": null
+    },
+    {
+      "id": "Q-42",
+      "status": "FAILED",
+      "action": "REVIEW",
+      "reason": "Invalid shot count. Check the shots field before any retry.",
+      "change": null
+    }
+  ]
+}

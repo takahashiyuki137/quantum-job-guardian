@@ -1,0 +1,57 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+The client stopped waiting.
+Sending both jobs again could duplicate work.
+
+00:00:07.000 --> 00:00:15.000
+OpenClaw loads the Skill and runs seven
+separate commands in one sandboxed session.
+
+00:00:15.000 --> 00:00:20.000
+OpenClaw reads the timeout ledger
+and extracts both job IDs.
+
+00:00:20.000 --> 00:00:25.000
+It queries the mock queue
+and matches the records by ID.
+
+00:00:25.000 --> 00:00:32.000
+Q-17 is still running.
+Wait for the result.
+
+00:00:32.000 --> 00:00:39.000
+Q-42 failed input validation.
+Check the shot count before any retry.
+
+00:00:39.000 --> 00:00:46.000
+OpenShell permits one GET path.
+Demo mode tests a harmless POST.
+
+00:00:46.000 --> 00:00:53.000
+The client gets HTTP 403. NVIDIA OpenShell
+logs the exact request it blocked.
+
+00:00:53.000 --> 00:00:58.000
+Each valid check would increment a counter.
+The mock recorded zero.
+
+00:00:58.000 --> 00:01:04.000
+OpenClaw checks again in the same session.
+Both job states stayed the same.
+
+00:01:04.000 --> 00:01:10.000
+OpenClaw saves both files. A human can now
+check the shot count for the failed job.
+
+00:01:10.000 --> 00:01:16.000
+A host verifier checks the OpenClaw trace,
+OpenShell denial and mock receipts together.
+
+00:01:16.000 --> 00:01:22.000
+Try a different outcome in the offline lab.
+If Q-17 finishes, check its existing result.
+
+00:01:22.000 --> 00:01:28.000
+Run the synthetic example locally.
+See the README for the sandbox setup.

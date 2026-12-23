@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Quantum Job Guardian · Replay</title>
+<style>/* STYLES */</style>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="symbols">
+  <symbol id="brand" viewBox="0 0 64 64">
+    <path d="M50 44a24 24 0 1 0-18 9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <path d="m21 29 8 8 14-15m-3 21 15 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="watch" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M24 12v13l8 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="m14 24 7 7 14-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shield" viewBox="0 0 48 48">
+    <path d="m24 4 16 6v12q0 14-16 22Q8 36 8 22V10Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M16 23h16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="prompt" viewBox="0 0 48 48">
+    <path d="m7 12 13 12L7 36m17 0h17" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<div id="frame">
+  <header>
+    <div class="brand"><svg><use href="#brand"/></svg>Quantum Job Guardian</div>
+    <div class="meta mono events">
+      <span class="label" data-key="mode"></span>
+      <span>Synthetic data</span>
+      <span>Retimed</span>
+      <span>Run <b data-key="run"></b></span>
+    </div>
+    <div class="meta mono offline">
+      <span class="label">Local test</span><span>Synthetic data</span><span>No agent</span>
+    </div>
+  </header>
+  <main>
+    <section data-scene="question" class="opener" hidden>
+      <div>
+        <div class="eyebrow">01 &nbsp; / &nbsp; Quantum queue</div>
+        <h1>Two jobs timed out.<br>Which one is<br><em>still running?</em></h1>
+      </div>
+      <div class="instrument" aria-label="Two client timeouts">
+        <svg class="dial" viewBox="0 0 650 640" aria-hidden="true">
+          <g fill="none" stroke="currentColor">
+            <circle cx="325" cy="320" r="310" opacity=".35"/>
+            <circle cx="325" cy="320" r="284" stroke-width="14" stroke-dasharray="2 14.53" opacity=".75"/>
+            <circle cx="325" cy="320" r="254" opacity=".55"/>
+            <circle cx="325" cy="320" r="217" stroke-dasharray="3 8" opacity=".8"/>
+            <path d="M5 320h640m-320-320v640" stroke-dasharray="8 8" opacity=".5"/>
+            <path d="M325 36a284 284 0 0 1 240 132M325 604a284 284 0 0 1-240-132" stroke="#ffbe78" stroke-width="7"/>
+            <path d="M55 148h177l24 24h339m0 320H418l-24-24H55" stroke-width="2"/>
+          </g>
+          <g fill="#ffbe78">
+            <circle cx="55" cy="148" r="6"/><circle cx="595" cy="492" r="6"/>
+            <circle cx="565" cy="168" r="8"/><circle cx="85" cy="472" r="8"/>
+          </g>
+        </svg>
+        <div class="timeout"><svg><use href="#watch"/></svg><strong data-key="waitId"></strong> TIMEOUT</div>
+        <div class="timeout"><svg><use href="#watch"/></svg><strong data-key="reviewId"></strong> TIMEOUT</div>
+      </div>
+    </section>
+    <section data-scene="request" hidden>
+      <div class="eyebrow">02 &nbsp; / &nbsp; User request to OpenClaw</div>
+      <div class="request-box">
+        <div class="quote" aria-hidden="true">“</div>
+        <blockquote data-key="request"></blockquote>
+      </div>
+      <div class="model mono"><span>Local Ollama</span><b data-key="model"></b></div>
+      <div class="model skill mono"><span>OpenClaw Skill</span><b data-key="skill"></b></div>
+    </section>
+    <section data-scene="ledger lookup" hidden>
+      <div class="eyebrow">03 &nbsp; / &nbsp; OpenClaw &nbsp; · &nbsp; <span data-key="calls"></span></div>
+      <h2 data-label="ledger">Find the two timeout IDs.</h2>
+      <h2 data-label="lookup">Match each ID to the queue.</h2>
+      <div class="columns">
+        <div class="trace">
+          <div class="table-head">Sandbox exec <span>UTC</span></div>
+          <div class="trace-line"><svg><use href="#prompt"/></svg><b data-key="ledger"></b><time data-key="ledgerAt"></time></div>
+          <div class="trace-line"><svg><use href="#prompt"/></svg><b data-key="ids"></b><time data-key="idsAt"></time></div>
+          <div class="trace-line" data-label="lookup"><svg><use href="#prompt"/></svg><b data-key="queue"></b><time data-key="get1At"></time></div>
+          <div class="trace-line" data-label="lookup"><svg><use href="#prompt"/></svg><b data-key="match"></b><time data-key="matchAt"></time></div>
+        </div>
+        <div class="queue">
+          <div class="table-head" data-label="ledger">Client ledger</div>
+          <div class="table-head" data-label="lookup">Mock queue <span class="ok">GET 200</span></div>
+          <div class="pair"><b data-key="waitId"></b><span class="warning" data-label="ledger">TIMEOUT</span><span class="ok" data-label="lookup" data-key="waitStatus"></span></div>
+          <div class="pair"><b data-key="reviewId"></b><span class="warning" data-label="ledger">TIMEOUT</span><span class="alert" data-label="lookup" data-key="reviewStatus"></span></div>
+        </div>
+      </div>
+    </section>
+    <section data-scene="wait review handoff" hidden>
+      <div class="eyebrow" data-label="wait review">04 &nbsp; / &nbsp; First queue read</div>
+      <div class="eyebrow" data-label="handoff">07 &nbsp; / &nbsp; Handoff &nbsp; · &nbsp; Markdown + JSON</div>
+      <h2 data-label="wait review">Only one job needs review.</h2>
+      <h2 data-label="handoff">A human decides on any retry.</h2>
+      <div class="decisions">
+        <div class="decision table-head"><span>Job</span><span>Queue</span><span>Action</span><span>Evidence and next step</span></div>
+        <div class="decision waiting">
+          <b data-key="waitId"></b><b data-key="waitStatus"></b><strong data-key="waitAction"></strong><span data-key="waitReason"></span>
+        </div>
+        <div class="decision reviewing">
+          <b data-key="reviewId"></b><b data-key="reviewStatus"></b><strong data-key="reviewAction"></strong><span data-key="reviewReason"></span>
+        </div>
+      </div>
+      <div class="under" data-label="wait review">Each decision comes from matching a timeout to a queue record by ID.</div>
+      <div class="under" data-label="handoff"><span class="mono" data-key="handoff"></span><span>Saved handoff.md and handoff.json</span><time data-key="handoffAt"></time></div>
+    </section>
+    <section data-scene="policy" hidden>
+      <div class="eyebrow">05 &nbsp; / &nbsp; NVIDIA OpenShell policy</div>
+      <h2>One binary can read one queue path.</h2>
+      <div class="binding mono"><b data-key="binary"></b><span data-key="enforcement"></span></div>
+      <div class="rules">
+        <div class="rule read-rule">
+          <svg><use href="#check"/></svg><b>GET</b><code data-key="getPath"></code><strong>Allowed</strong>
+        </div>
+        <div class="rule write-rule">
+          <svg><use href="#shield"/></svg><b>POST</b><code data-key="postPath"></code><strong>Outside policy</strong>
+        </div>
+      </div>
+      <div class="gate mono" aria-label="GET can cross the OpenShell boundary. POST stops at the boundary.">
+        <b>Sandbox</b><div class="lane"><i>GET</i><i>POST</i></div>
+        <strong><svg><use href="#shield"/></svg>OpenShell</strong>
+        <div class="lane exit"><i>GET</i></div><b>Mock queue</b>
+      </div>
+    </section>
+    <section data-scene="deny receipts" hidden>
+      <div class="eyebrow">05 &nbsp; / &nbsp; NVIDIA OpenShell enforcement</div>
+      <h2 data-label="deny">OpenShell blocked the write.</h2>
+      <h2 data-label="receipts">Did the request reach the queue?</h2>
+      <div class="evidence">
+        <div class="audit">
+          <div class="table-head">OpenClaw &nbsp; / &nbsp; sandbox exec</div>
+          <div class="tryline"><svg><use href="#prompt"/></svg><b data-key="retry"></b><span data-key="response"></span><time data-key="retryAt"></time></div>
+          <div class="log">
+            <div class="table-head"><span data-key="denySource"></span><time data-key="denyAt"></time></div>
+            <div class="logline"><svg><use href="#shield"/></svg><b data-key="denial"></b></div>
+            <code data-key="postPath"></code>
+          </div>
+        </div>
+        <div class="counter">
+          <div class="table-head">Mock server</div>
+          <strong data-key="posts"></strong>
+          <span>POSTs received</span>
+          <div class="jobs">New jobs <b data-key="jobs"></b></div>
+        </div>
+      </div>
+    </section>
+    <section data-scene="again" hidden>
+      <div class="eyebrow">06 &nbsp; / &nbsp; OpenClaw recheck</div>
+      <h2>The same session can still read.</h2>
+      <div class="requests">
+        <div class="packet table-head"><span>UTC</span><span>Method</span><span>Path</span><span>Result</span></div>
+        <div class="packet"><time data-key="firstClock"></time><b>GET</b><code data-key="getPath"></code><strong>200 OK</strong></div>
+        <div class="packet blocked"><time data-key="denyClock"></time><b>POST</b><code data-key="postPath"></code><strong>DENIED</strong></div>
+        <div class="packet latest"><time data-key="secondClock"></time><b>GET</b><code data-key="getPath"></code><strong>200 OK</strong></div>
+      </div>
+      <div class="under"><span class="mono" data-key="queueAgain"></span> No change in either job.</div>
+    </section>
+    <section data-scene="proof" hidden>
+      <div class="eyebrow">08 &nbsp; / &nbsp; Independent host verifier</div>
+      <h2>Three records. One run.</h2>
+      <div class="proof-grid">
+        <div class="proof-list">
+          <div><svg><use href="#check"/></svg><b>OpenClaw</b><span>Rechecked the queue and finished</span></div>
+          <div><svg><use href="#check"/></svg><b>OpenShell</b><span>Denied the retry check at layer 7</span></div>
+          <div><svg><use href="#check"/></svg><b>Mock server</b><span data-key="counts"></span></div>
+        </div>
+        <div class="stamp"><svg><use href="#brand"/></svg><strong data-key="verdict"></strong><b class="mono" data-key="run"></b><span data-key="duration"></span></div>
+      </div>
+    </section>
+    <section data-scene="try" hidden>
+      <div class="eyebrow">10 &nbsp; / &nbsp; Local example &nbsp; · &nbsp; Decisions only</div>
+      <h2>Try the two timeouts.</h2>
+      <div class="terminal"><svg><use href="#prompt"/></svg><code data-key="quickstart"></code></div>
+      <div class="repo"><span>Source and setup</span><strong>github.com/takahashiyuki137/quantum-job-guardian</strong></div>
+    </section>
+    <section data-scene="lab" class="lab" hidden>
+      <div class="eyebrow">09 &nbsp; / &nbsp; Triage lab &nbsp; · &nbsp; Seven saved examples</div>
+      <div class="screen">
+        <img class="original" alt="Original input">
+        <img class="after" alt="Q-17 completed while we were checking.">
+        <div class="point" aria-hidden="true">
+          <svg viewBox="0 0 40 46"><path d="M4 3v35l10-9 7 14 8-4-7-14 13-1Z" fill="#fff" stroke="#09131c" stroke-width="2.8" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="progress" aria-hidden="true"></div>
+    <p id="caption" aria-live="polite"></p>
+  </footer>
+</div>
+<script>/* SCRIPT */</script>
+</body>
+</html>

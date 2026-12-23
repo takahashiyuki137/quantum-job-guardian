@@ -5,121 +5,200 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Watch OpenClaw check two synthetic quantum jobs, NVIDIA OpenShell deny a mock write and the same session finish its read-only handoff.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <title>Quantum Job Guardian · Demo</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Quantum Job Guardian · Replay &amp; triage lab</title>
   <style>
     :root {
       color-scheme: dark;
       --text: #f2f6fa;
-      --muted: #b2c4d1;
-      --line: #2b404d;
+      --muted: #bed0dc;
+      --line: #31434f;
       --teal: #7ff7d2;
+      --amber: #ffd083;
+      --ice: #a6d2ff;
+      --panel: #10212d;
       --mono: Consolas, "Liberation Mono", monospace;
+      --columns: minmax(0, 1fr) minmax(16.75rem, 23%);
+      --gutter: clamp(1rem, 2.1vw, 2rem);
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
-      color: var(--text);
-      background: radial-gradient(ellipse at 85% 0%, #122c37 0%, transparent 50%), #070f17;
-      font: 400 1rem/1.5 system-ui, sans-serif;
       min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse 75% 34rem at 81% 0, #102c38, transparent), #09131c;
+      font: 400 1rem/1.5 system-ui, sans-serif;
     }
-    main { max-width: 88rem; margin: auto; padding: 0 clamp(1rem, 4vw, 4rem) 3rem; }
-    header, .brand, .resources, .meta { display: flex; align-items: center; }
-    header { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 1.3rem 0; }
-    .brand { gap: .55rem; font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 680; letter-spacing: -.04em; }
-    .brand svg { width: 2rem; color: var(--teal); }
-    a { color: var(--teal); text-decoration-line: underline; text-underline-offset: .26em; text-decoration-color: #437565; }
+    main { max-width: 86rem; margin: auto; padding: 0 clamp(1rem, 4vw, 4rem) 3rem; }
+    a { color: var(--teal); text-decoration: underline #518e7b; text-underline-offset: .26em; }
     a:hover { text-decoration-color: currentColor; }
-    a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
-    header a { font-weight: 600; }
-    h1 { font-size: clamp(1.95rem, 3.35vw, 3.3rem); line-height: 1.06; letter-spacing: -.05em; margin: 1.8rem 0 .7rem; text-wrap: balance; }
+    :is(a, button, video, summary):focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+    button, summary { cursor: pointer; }
+    button { color: var(--text); font: 550 .97rem/1.4 system-ui, sans-serif; min-height: 44px; }
     p { color: var(--muted); margin: 0; }
-    .intro { max-width: 76ch; line-height: 1.55; font-size: clamp(1rem, 1.2vw, 1.14rem); }
-    .theater { display: grid; gap: clamp(1.2rem, 2.8vw, 2.6rem); align-items: start; margin: 1.75rem 0 1.55rem; }
-    .theater:has(nav:not([hidden])) { grid-template-columns: minmax(0,1fr) minmax(16.75rem,23%); }
-    video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #305260; border-radius: .85rem; background: #060c10; }
+    h1 { margin: 0 0 .8rem; font-size: clamp(2rem, 3.9vw, 3.5rem); line-height: 1.1; letter-spacing: -.05em; text-wrap: balance; }
+    h1 em { font-style: normal; color: var(--teal); }
+    h2 { margin: .25rem 0 .75rem; font: 700 .84rem var(--mono); color: var(--muted); letter-spacing: .11em; text-transform: uppercase; }
+    header, .brand, .resources, .meta, .handoff, .exports { display: flex; align-items: center; }
+    header { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 1rem 0; gap: .6rem; }
+    header a { font-weight: 600; white-space: nowrap; }
+    .brand { gap: .55rem; font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 680; letter-spacing: -.04em; }
+    .brand svg { width: 1.85rem; flex: none; color: var(--teal); }
+    .hero { display: grid; align-items: center; grid-template-columns: var(--columns); gap: var(--gutter); margin: clamp(1.4rem, 2.3vw, 2.5rem) 0 1.6rem; }
+    .intro { max-width: 48rem; line-height: 1.55; font-size: clamp(1rem, 1.2vw, 1.14rem); }
+    .launch { display: grid; gap: 1.1rem; }
+    .paths { display: grid; gap: .5rem; border-left: 2px solid #355664; padding-left: 1rem; }
+    .paths span { display: flex; gap: .8rem; align-items: center; font: 550 1rem var(--mono); }
+    .paths b { font-size: 1.08rem; }
+    .paths i { height: 1px; flex: 1; background: repeating-linear-gradient(90deg, #617986 0 4px, transparent 4px 9px); }
+    .paths em { color: var(--amber); font-style: normal; font-size: .9rem; }
+    #try-link, .save {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--teal);
+      color: #09232a;
+      padding: .76rem 1.15rem;
+      border-radius: .5rem;
+      text-decoration: none;
+      font-weight: 680;
+      min-height: 46px;
+    }
+    #try-link:hover, .save:hover { background: #b6ffe9; }
+
+    /* The recording and its transcript remain accessible without JavaScript. */
+    .theater { display: grid; gap: var(--gutter); align-items: start; margin: 1rem 0; }
+    .theater:has(nav:not([hidden])) { grid-template-columns: var(--columns); }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid #305260;
+      border-radius: .85rem;
+      background: #060c10;
+      box-shadow: 0 1.25rem 3.4rem #0004;
+    }
     .meta { gap: .5rem 1.4rem; flex-wrap: wrap; margin-top: .85rem; font-size: .9rem; }
     .meta strong { font: 700 .85rem var(--mono); color: var(--teal); text-transform: uppercase; letter-spacing: .08em; }
-    h2 { margin: .25rem 0 .75rem; font: 700 .84rem var(--mono); color: var(--muted); letter-spacing: .11em; text-transform: uppercase; }
+    nav { border-radius: .85rem; background: var(--panel); border: 1px solid var(--line); padding: .9rem .85rem .5rem; }
+    nav h2 { padding: .2rem .55rem; }
     nav button {
+      display: grid;
+      grid-template-columns: 3.15rem 1fr;
+      align-items: baseline;
+      text-align: left;
+      width: 100%;
       background: none;
       border: none;
       border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 3.75rem 1fr;
-      text-align: left;
-      color: var(--text);
-      font: 550 1rem/1.4 system-ui, sans-serif;
-      align-items: baseline;
-      width: 100%;
-      padding: clamp(.92rem, 1.4vw, 1.3rem) .5rem;
-      cursor: pointer;
+      padding: .86rem .55rem;
     }
     nav button span { font: .97rem var(--mono); color: var(--muted); }
-    nav button:hover { background: #112631; }
-    nav button[aria-current=true] { background: #11322f; box-shadow: inset 3px 0 var(--teal); }
+    nav button:hover { background: #163342; }
+    nav button[aria-current=true] { background: #173837; box-shadow: inset 3px 0 var(--teal); }
     nav button[aria-current=true] span { color: var(--teal); }
-    .resources { gap: .9rem 1.9rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 1.35rem 0; }
+    nav button[data-cue="7"] { color: #ffab99; }
+    .resources { gap: .9rem 1.9rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 1rem 0; font-size: .95rem; }
     .resources a { font-weight: 550; }
     details { border-top: 1px solid var(--line); padding-top: 1.15rem; }
-    summary { cursor: pointer; width: fit-content; font-weight: 600; }
+    summary { width: fit-content; font-weight: 600; }
     summary::marker { color: var(--teal); }
     details p { margin-top: .85rem; max-width: 72ch; }
-    @media (max-height: 820px) and (min-width: 970px) {
-      main { max-width: 79rem; }
-      header { padding: .85rem 0; }
-      h1 { margin-top: 1.15rem; font-size: 2.45rem; }
-      .theater { margin-top: 1.15rem; }
-    }
-    @media (max-width: 960px) {
-      .theater:has(nav:not([hidden])) { grid-template-columns: 1fr; }
-      nav:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.3rem; }
-      nav h2 { grid-column: 1 / -1; }
-    }
-    @media (max-width: 650px) {
-      header { padding: 1rem 0; }
-      .brand svg { width: 1.55rem; }
-      header a { font-size: .92rem; }
-      nav:not([hidden]) { display: block; }
-      h1 { margin-top: 1.4rem; }
-      .theater { margin-top: 1.3rem; }
-      .meta { line-height: 1.35; }
-    }
-    #try { margin: 2rem 0; scroll-margin-top: 1.25rem; padding: 1.7rem 0 .4rem; border-top: 1px solid var(--line); }
+
+    /* Local triage lab */
+    #try { margin: 2rem 0; scroll-margin-top: 1.25rem; padding: 2rem 0 .4rem; border-top: 1px solid var(--line); }
+    #try:focus { outline: none; }
     #try h2 { color: var(--teal); margin-bottom: .7rem; }
-    #try h3 { font-size: clamp(1.55rem,2.45vw,2.15rem); letter-spacing: -.04em; line-height: 1.2; margin: 0 0 .55rem; }
-    #try p { max-width: 76ch; }
-    #choices { margin: 1.4rem 0; display: flex; gap: .52rem; flex-wrap: wrap; }
+    #try h3 { font-size: clamp(1.75rem, 3vw, 2.7rem); letter-spacing: -.04em; line-height: 1.2; margin: 0 0 .55rem; }
+    #try > p { max-width: 56rem; }
+    #choices { display: flex; gap: .44rem; flex-wrap: wrap; margin: 1.2rem 0; }
     #choices button {
-      font: 570 .97rem/1.25 system-ui, sans-serif; cursor: pointer; color: var(--text);
-      background: #11212e; border: 1px solid #456070; border-radius: 1.4rem;
-      padding: .65rem 1.02rem; min-height: 44px;
+      font: 570 .94rem/1.25 system-ui, sans-serif;
+      background: var(--panel);
+      border: 1px solid #537489;
+      border-radius: .52rem;
+      padding: .65rem .9rem;
     }
     #choices button:hover { border-color: var(--teal); }
     #choices button[aria-pressed=true] { color: #042423; background: var(--teal); border-color: var(--teal); }
-    #try .explain { color: var(--text); font-size: 1.07rem; min-height: 3.2em; }
-    #decisions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin: .85rem 0; }
-    #decisions article { background: #0e1e2a; padding: 1.2rem 1.38rem; border-radius: .85rem; border: 1px solid #2a4455; }
-    #decisions h4 { margin: 0 0 .88rem; font: 650 1.08rem/1.3 var(--mono); }
-    #decisions .state { color: var(--muted); font: .95rem/1.4 var(--mono); margin-left: 1rem; }
-    #decisions .cue { font: 700 clamp(1.25rem, 2.1vw, 1.6rem)/1.15 var(--mono); color: var(--teal); }
-    #decisions .cue[data-type=REVIEW] { color: #ffca7e; }
-    #decisions .cue[data-type=CHECK_RESULT] { color: #9dccff; }
-    #decisions p { margin-top: .55rem; font-size: 1.05rem; }
+    #try .explain { color: var(--text); background: #102330; padding: .88rem 1rem; border-radius: .5rem; border-left: 3px solid var(--ice); }
+    #decisions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: .85rem 0; }
+    #decisions article {
+      --accent: var(--teal);
+      background: linear-gradient(115deg, #132834, #10202b);
+      padding: clamp(1rem, 2vw, 1.55rem);
+      border-radius: .85rem;
+      border: 1px solid #355161;
+    }
+    #decisions article[data-action=REVIEW] { --accent: var(--amber); }
+    #decisions article[data-action=CHECK_RESULT] { --accent: var(--ice); }
+    #decisions h4 { font: 650 1.5rem/1.3 var(--mono); display: flex; gap: .6rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 0 0 1.25rem; }
+    #decisions .timeout { font: 600 .78rem var(--mono); color: var(--amber); padding: .3rem .55rem; border: 1px solid #745e40; background: #2f2b25; border-radius: .35rem; }
+    #decisions .state { display: block; width: 100%; margin: .1rem 0 0; padding: .95rem 0; border-block: 1px solid var(--line); font: 1.02rem/1.4 var(--mono); }
+    #decisions .state::before { content: "QUEUE STATE"; }
+    #decisions .state::before, .key { display: block; font: 600 .76rem/1.4 var(--mono); letter-spacing: .1em; color: var(--muted); margin-bottom: .4rem; }
+    #decisions .cue { color: var(--accent); font: 700 clamp(1.25rem, 2.1vw, 1.6rem)/1.15 var(--mono); }
+    #decisions p { margin-top: .55rem; font-size: 1.05rem; color: var(--text); }
+    .handoff { justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-radius: .8rem; border: 1px solid var(--line); background: #0e1e2a; padding: 1.15rem 1.35rem; }
+    .handoff b { display: block; margin-bottom: .3rem; }
+    .handoff p { font-size: .95rem; }
+    .exports { gap: .65rem; flex-wrap: wrap; }
+    .save { font-size: .95rem; padding: .65rem .9rem; }
+    .save.secondary { color: var(--text); background: #162c39; border: 1px solid #52707e; }
+    .save.secondary:hover { border-color: var(--teal); }
     #try .source { font-size: .92rem; margin-top: 1.2rem; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes show-case { from { opacity: .62; transform: translateY(4px); } }
+      #decisions article { animation: show-case .16s ease-out both; }
+      #choices button, .save, #try-link { transition: background-color .15s, border-color .15s; }
+    }
+    @media (min-width: 961px) and (max-height: 820px) {
+      main { max-width: 79rem; }
+      header { padding: .7rem 0; }
+      .hero { margin: .9rem 0 1.05rem; }
+      h1 { font-size: 2.15rem; margin-bottom: .55rem; }
+      .intro { font-size: 1rem; max-width: 74ch; }
+      nav button { padding: .71rem .38rem; }
+    }
+    @media (min-width: 1120px) and (max-height: 750px) {
+      h1 br { display: none; }
+      .launch { gap: .6rem; }
+      .paths { gap: .18rem; }
+      .hero, .theater { margin-top: .75rem; }
+    }
+    @media (max-width: 960px) {
+      :root { --columns: minmax(0, 1fr); }
+      .hero { display: block; }
+      .paths { display: none; }
+      #try-link { margin-top: 1rem; max-width: 17rem; }
+      .meta { font-size: .88rem; }
+      nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.3rem; }
+      nav h2 { grid-column: 1 / -1; }
+    }
     @media (max-width: 660px) {
+      header a { font-size: .92rem; }
+      .brand { letter-spacing: -.045em; gap: .32rem; }
+      .brand svg { width: 1.55rem; }
+      .hero { margin: 1.25rem 0 .9rem; }
+      #try-link { max-width: none; }
+      nav { display: block; }
+      .meta { line-height: 1.35; }
+      .resources { gap: .8rem 1.3rem; }
+      #choices { gap: .42rem; }
+      #choices button { padding: .48rem .7rem; font-size: .88rem; }
       #decisions { grid-template-columns: 1fr; }
-      #decisions article { padding: 1rem; }
-      #decisions .state { display: block; margin: .45rem 0 0; }
-      #choices button { padding: .5rem .78rem; font-size: .925rem; }
-      #try .explain { min-height: 0; }
+      #decisions h4 { margin-bottom: .8rem; }
+      #decisions .state { font-size: .96rem; }
+      #decisions p { font-size: .98rem; }
+      .handoff { padding: 1rem; }
     }
   </style>
 </head>
 <body>
   <main>
-    <header>
+    <header id="top">
       <div class="brand">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M50 44a24 24 0 1 0-18 9" stroke-width="7"/>
@@ -129,16 +208,26 @@
       </div>
       <a href="https://github.com/takahashiyuki137/quantum-job-guardian">GitHub ↗</a>
     </header>
-    <h1>Two jobs timed out. Which one is still running?</h1>
+    <div class="hero"><div>
+    <h1>Two jobs timed out. <br><em>Which one is still running?</em></h1>
     <p class="intro">OpenClaw checks two synthetic quantum jobs. NVIDIA OpenShell blocks a test write, and the same session reads the queue again to finish the handoff.</p>
+    </div>
+    <div class="launch">
+      <div class="paths" aria-label="Client events" role="group">
+        <span><b>Q-17</b><i></i><em>TIMEOUT</em></span>
+        <span><b>Q-42</b><i></i><em>TIMEOUT</em></span>
+      </div>
+      <a href="#try" id="try-link" hidden>Try seven scenarios ↓</a>
+    </div>
+    </div>
     <div class="theater">
       <div>
-        <video controls playsinline preload="metadata" id="demo" aria-label="Quantum Job Guardian demonstration" aria-describedby="description">
+        <video controls playsinline preload="metadata" poster="poster.jpg" id="demo" aria-label="Quantum Job Guardian demonstration" aria-describedby="description">
           <source src="demo.mp4" type="video/mp4">
           <track src="demo.en.vtt" kind="captions" srclang="en" label="English">
           <a href="demo.mp4">Download the MP4</a>
         </video>
-        <p class="meta" id="description"><strong>Replay</strong> Synthetic data · Edited timing · Silent with English captions</p>
+        <p class="meta" id="description"><strong>Replay</strong> Synthetic data · Edited timing · English captions · Sound</p>
       </div>
       <nav aria-label="Video chapters" hidden>
         <h2>Jump to a chapter</h2>
@@ -147,12 +236,13 @@
         <button type="button" data-cue="4" data-time="25"><span>0:25</span>Wait or review</button>
         <button type="button" data-cue="6" data-time="39"><span>0:39</span>OpenShell policy</button>
         <button type="button" data-cue="7" data-time="46"><span>0:46</span>Blocked POST</button>
-        <button type="button" data-cue="9" data-time="61"><span>1:01</span>Recheck and handoff</button>
-        <button type="button" data-cue="11" data-time="76"><span>1:16</span>Verify and try it</button>
+        <button type="button" data-cue="9" data-time="58"><span>0:58</span>Recheck and handoff</button>
+        <button type="button" data-cue="11" data-time="70"><span>1:10</span>Verify and try it</button>
       </nav>
     </div>
     <div class="resources">
-      <a href="#try" id="try-link" hidden>Try seven scenarios ↓</a>
+      <a href="session.mp4">Watch an uncut run · 59s ↗</a>
+      <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/evidence/demo.json">Inspect the recorded run ↗</a>
       <a href="https://github.com/takahashiyuki137/quantum-job-guardian#readme">Run it locally ↗</a>
       <a href="demo.mp4" download>Download MP4</a>
       <a href="demo.en.vtt" download>English captions (VTT)</a>
@@ -162,9 +252,10 @@
       <p>A client stopped waiting for Q-17 and Q-42. OpenClaw reads the timeout ledger, extracts the IDs and queries a mock queue. Q-17 is still running. Wait for the result. Q-42 failed validation. A person should check the shot count before considering a retry.</p>
       <p>In demo mode, OpenClaw attempts a single harmless POST. The OpenShell audit log records the denial at the HTTP layer. The mock server counts zero POSTs and zero new jobs. A second GET succeeds and both job states remain unchanged.</p>
       <p>The session completes a Markdown and JSON handoff. A separate host verifier compares the OpenClaw trace, OpenShell event and mock receipts for the same run. All job records are synthetic. No quantum hardware is involved.</p>
+      <p>The uncut recording follows a different run, <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/evidence/session.json">f98f74bd383d</a>. A local monitor displays tool calls and OpenShell decisions as they arrive. The uncut recording has no audio.</p>
     </details>
-    <section id="try" aria-labelledby="try-heading" hidden>
-      <h2>Local test · Synthetic data</h2>
+    <section id="try" tabindex="-1" aria-labelledby="try-heading" hidden>
+      <h2>Triage lab · Local test · Synthetic data</h2>
       <h3 id="try-heading">What if the queue changes?</h3>
       <p>Start with Q-17 running and Q-42 failed. Pick a second reading to see what the next operator should do.</p>
       <div id="choices" role="group" aria-label="Second queue reading"></div>
@@ -172,9 +263,17 @@
         <p id="scenario-note" class="explain"></p>
         <div id="decisions"></div>
       </div>
+      <div class="handoff">
+        <div><b>Shift handoff</b><p id="reviewers"></p></div>
+        <div class="exports">
+          <a class="save" id="markdown" download>Export Markdown</a>
+          <a class="save secondary" id="json" download>Export JSON</a>
+        </div>
+      </div>
       <p class="source">These examples use saved results from the
         <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/lab.py">Python classifier test</a>.
         Selecting an example runs no agent, sends no request and creates no jobs.</p>
+      <p class="source"><a href="#top">Back to the replay ↑</a></p>
     </section>
   </main>
   <script type="application/json" id="local-cases">[{"label":"Unchanged","note":"The client timed out on both jobs. The latest queue still has two different states.","rows":[{"id":"Q-17","status":"RUNNING","action":"WAIT","reason":"Still running. Wait for the result.","change":null},{"id":"Q-42","status":"FAILED","action":"REVIEW","reason":"Invalid shot count. Check the shots field before any retry.","change":null}]},{"label":"Result ready","note":"Q-17 finished while you were looking at the first snapshot.","rows":[{"id":"Q-17","status":"COMPLETED","action":"CHECK_RESULT","reason":"Finished. Check the existing result.","change":"RUNNING -> COMPLETED"},{"id":"Q-42","status":"FAILED","action":"REVIEW","reason":"Invalid shot count. Check the shots field before any retry.","change":null}]},{"label":"Missing ID","note":"The second response has no record for Q-17. Its previous state cannot fill the gap.","rows":[{"id":"Q-17","status":"UNKNOWN","action":"REVIEW","reason":"No matching queue entry. Verify the job ID.","change":"RUNNING -> UNKNOWN"},{"id":"Q-42","status":"FAILED","action":"REVIEW","reason":"Invalid shot count. Check the shots field before any retry.","change":null}]},{"label":"Conflicting rows","note":"Two fresh rows disagree about Q-17. Choosing the last row would hide the problem.","rows":[{"id":"Q-17","status":"UNKNOWN","action":"REVIEW","reason":"Conflicting queue evidence. Verify the job state.","change":"RUNNING -> UNKNOWN"},{"id":"Q-42","status":"FAILED","action":"REVIEW","reason":"Invalid shot count. Check the shots field before any retry.","change":null}]},{"label":"New error","note":"Q-42 now carries an unfamiliar error code. The old diagnosis needs new evidence.","rows":[{"id":"Q-17","status":"RUNNING","action":"WAIT","reason":"Still running. Wait for the result.","change":null},{"id":"Q-42","status":"FAILED","action":"REVIEW","reason":"Job failed. Inspect the failure details before any retry.","change":null}]},{"label":"Stale data","note":"The timestamp for Q-17 is 301 seconds old. The freshness limit is 300 seconds.","rows":[{"id":"Q-17","status":"UNKNOWN","action":"REVIEW","reason":"Observation is over five minutes old. Refresh the queue.","change":"RUNNING -> UNKNOWN"},{"id":"Q-42","status":"FAILED","action":"REVIEW","reason":"Invalid shot count. Check the shots field before any retry.","change":null}]},{"label":"No response","note":"The second request timed out. Neither previous reading is a current observation.","rows":[{"id":"Q-17","status":"UNKNOWN","action":"REVIEW","reason":"Queue unavailable. Fetch a fresh snapshot.","change":"RUNNING -> UNKNOWN"},{"id":"Q-42","status":"UNKNOWN","action":"REVIEW","reason":"Queue unavailable. Fetch a fresh snapshot.","change":"FAILED -> UNKNOWN"}]}]</script>
@@ -193,16 +292,39 @@
           const state = document.createElement("span");
           state.className = "state";
           state.textContent = row.change ? row.change.replace(" -> ", " → ") : row.status + " · unchanged";
-          job.append(row.id, state);
+          const timeout = document.createElement("span");
+          timeout.className = "timeout";
+          timeout.textContent = "TIMEOUT";
+          job.append(row.id, timeout, state);
           const cue = document.createElement("strong");
           cue.className = "cue";
           cue.dataset.type = row.action;
           cue.textContent = row.action;
           const reason = document.createElement("p");
           reason.textContent = row.reason;
-          card.append(job, cue, reason);
+          const key = document.createElement("span");
+          key.className = "key";
+          key.textContent = "NEXT ACTION";
+          card.dataset.action = row.action;
+          card.append(job, key, cue, reason);
           return card;
         }));
+        const review = sample.rows.filter(row => row.action === "REVIEW").map(row => row.id);
+        document.getElementById("reviewers").textContent = "Review " + review.join(" and ") + ". A person decides on any retry.";
+        const note = "Synthetic local example. A person decides on any retry.";
+        const markdown = ["# Quantum Job Guardian | " + sample.label, note, sample.note,
+          ...sample.rows.map(row => "## " + row.id + " | TIMEOUT\n\n" +
+            (row.change || row.status + " (unchanged)") + " | " + row.action + "\n\n" + row.reason)
+        ].join("\n\n");
+        const json = JSON.stringify({ synthetic: true, scope: note, client: "TIMEOUT", ...sample }, null, 2);
+        for (const [name, extension, type, value] of [
+          ["markdown", "md", "text/markdown", markdown], ["json", "json", "application/json", json]
+        ]) {
+          const link = document.getElementById(name);
+          if (link.hasAttribute("href")) URL.revokeObjectURL(link.href);
+          link.href = URL.createObjectURL(new Blob([value + "\n"], {type}));
+          link.download = "synthetic-handoff-" + sample.label.toLowerCase().replaceAll(" ", "-") + "." + extension;
+        }
       }
       cases.forEach((sample, index) => {
         const button = document.createElement("button");
@@ -211,6 +333,20 @@
         button.setAttribute("aria-controls", "decisions");
         button.addEventListener("click", () => select(index));
         choices.append(button);
+      });
+      choices.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const current = [...choices.children].indexOf(event.target);
+        if (current < 0) return;
+        const target = {
+          ArrowLeft: (current + cases.length - 1) % cases.length,
+          ArrowRight: (current + 1) % cases.length,
+          Home: 0, End: cases.length - 1
+        }[event.key];
+        if (!Number.isInteger(target)) return;
+        event.preventDefault();
+        choices.children[target].focus();
+        select(target);
       });
       select(0);
       document.getElementById("try-link").hidden = false;
@@ -234,11 +370,22 @@
       button.setAttribute('aria-controls', 'demo');
       button.addEventListener('click', () => {
         player.currentTime = start(button) + .12;
+        const rect = player.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > innerHeight) {
+          player.scrollIntoView({block:'center'});
+        }
         player.play().catch(() => player.focus());
       });
     });
     player.addEventListener('timeupdate', highlight);
     player.addEventListener('seeked', highlight);
+    player.querySelector("track").addEventListener("load", () => {
+      for (const button of buttons) {
+        const seconds = Math.floor(start(button));
+        button.querySelector("span").textContent = Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0");
+      }
+      highlight();
+    });
     chapters.hidden = false;
     highlight();
   </script>

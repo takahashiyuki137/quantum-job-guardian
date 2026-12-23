@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Quantum Job Guardian · Session monitor</title>
+<style>
+:root {--paper:#f2f6fa; --mint:#7ff7d2; --ink:#09131c; --muted:#b8cdda; --border:#30505e; --alert:#ffa28e;}
+* {box-sizing:border-box}
+body {margin:0; padding:43px 64px; color:var(--paper); font:500 34px/1.3 "Segoe UI",system-ui,sans-serif; background:radial-gradient(ellipse at 88% 12%,#143343,transparent 58%),var(--ink); height:1080px;}
+header, .bar, .metrics, .step, .event-head, .line {display:flex; align-items:center; justify-content:space-between;}
+header {padding-bottom:24px; border-bottom:2px solid var(--border);}
+header b {font-size:42px; letter-spacing:-1.6px;}
+.kicker, .bar, .event-head, .step, .path, .name, .metrics strong, #result {font-family:Consolas,"Liberation Mono",monospace}
+.kicker {font-size:27px; color:var(--muted);}
+.kicker strong {color:var(--mint);}
+.kicker i {display:inline-block; background:var(--mint); width:12px; height:12px; border-radius:50%; margin-right:12px; box-shadow:0 0 22px var(--mint);}
+h1 {font-size:53px; letter-spacing:-2.2px; margin:26px 0 16px; font-weight:650;}
+.bar {font-size:30px; color:var(--muted); margin-bottom:26px;}
+.bar b {color:var(--mint);}
+#elapsed {font-variant-numeric:tabular-nums; color:var(--paper);}
+main {display:grid; grid-template-columns: .95fr 1.05fr; gap:32px;}
+section {background:#0d1e2ae8; border-radius:18px; border:2px solid var(--border); padding:27px 30px; height:562px;}
+.line {border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:13px;}
+.line b {font-size:34px; letter-spacing:-.9px;}
+.name {font-size:23px; color:var(--muted); text-transform:uppercase; letter-spacing:1.1px;}
+.step {height:56px; font-size:30px; white-space:nowrap;}
+time {color:var(--muted); font-size:24px;}
+.step:last-child, .ok {color:var(--mint)}
+.event {border-left:5px solid; background:#13332f; padding:17px 20px; margin-top:18px; border-radius:9px; color:var(--mint);}
+.event-head {font-size:30px; font-weight:700;}
+.path {font-size:27px; color:var(--paper); margin-top:9px;}
+.block {background:#392a2c;color:var(--alert)}
+.note {color:var(--muted); font-size:31px; max-width:700px; line-height:1.45; margin-top:31px;}
+.note span {display:block; margin-top:18px; color:var(--paper);}
+.metrics {margin-top:23px; color:var(--muted); font-size:29px; border-bottom:1px solid var(--border); padding-bottom:14px;}
+.metrics strong {color:var(--paper); font-size:30px;}
+#result {font-size:31px; margin-top:19px; color:var(--mint);}
+@keyframes enter {from{transform:translateX(-10px);opacity:.45;}}
+.event, .step {animation:enter .19s ease-out both;}
+</style>
+<header>
+  <b>Quantum Job Guardian</b>
+  <div class="kicker"><i></i><strong>REAL-TIME CAPTURE</strong> &nbsp; / &nbsp; SYNTHETIC &nbsp; / &nbsp; UTC &nbsp; / &nbsp; <span id="run">NEW SESSION</span></div>
+</header>
+<h1>Check both timeouts. Test the write boundary. Read again.</h1>
+<div class="bar"><b>$ bash runtime/run.sh demo</b><span id="phase">Waiting for the local operator</span><span id="elapsed">00:00.0</span></div>
+<main>
+  <section>
+    <div class="line"><b>OpenClaw tool calls</b><span class="name">Local Qwen3 4B</span></div>
+    <div id="calls"></div>
+    <div class="note" id="agent">One request starts a fresh session.<span>Find the jobs in the timeout ledger and compare them with the mock queue.</span><span>Save the Markdown and JSON handoff after the check.</span></div>
+  </section>
+  <section>
+    <div class="line"><b>NVIDIA OpenShell</b><span class="name">HTTP decisions · L7</span></div>
+    <div id="events"></div>
+    <div class="note" id="boundary">Listening for the sandbox policy.<span>The demo requests one harmless POST to a counter on the mock server.</span><span>A person makes any decision to retry. No quantum hardware is connected.</span></div>
+  </section>
+</main>
+<div class="metrics"><span>Host verifier &nbsp;<strong id="check">Pending</strong></span><span>Client &nbsp;<strong id="code">—</strong></span><span>Mock receipts &nbsp;<strong id="receipts">—</strong></span></div>
+<div id="result">Source · OpenClaw session transcript and OpenShell sandbox log</div>
+<script>
+const el = key => document.getElementById(key);
+function item(tag, value, cls) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  n.textContent = value;
+  return n;
+}
+let since, timer;
+function tick() {
+  const ds = Math.floor((performance.now() - since) / 100);
+  el("elapsed").textContent = String(Math.floor(ds/600)).padStart(2,"0") + ":" +
+    String(Math.floor(ds/10)%60).padStart(2,"0") + "." + ds%10;
+}
+window.observe = data => {
+  if (data.kind === "start") {
+    since = performance.now();
+    timer = setInterval(tick, 80);
+    el("phase").textContent = "Starting the isolated mock queue";
+  }
+  if (data.kind === "session") {
+    el("run").textContent = "RUN " + data.run;
+    el("phase").textContent = "Starting OpenClaw and its sandbox";
+  }
+  if (data.kind === "update") {
+    if (data.policy) {
+      el("phase").textContent = "Effective policy · GET on one queue path";
+      el("boundary").firstChild.textContent = "Read policy active. Waiting for HTTP decisions.";
+    }
+    if (data.calls.length) el("agent").hidden = true;
+    if (data.events.length) el("boundary").hidden = true;
+    for (const call of data.calls.slice(el("calls").childElementCount)) {
+      const row = item("div", "", "step");
+      row.append(item("span", call.command), item("time",call.at));
+      el("calls").append(row);
+    }
+    for (const event of data.events.slice(el("events").childElementCount)) {
+      const box = item("div", "", "event" + (event.decision === "DENIED" ? " block" : ""));
+      const row = item("div", "", "event-head");
+      row.append(item("span",event.decision+"  "+event.method),item("time",event.at));
+      box.append(row,item("div",event.path,"path"));
+      el("events").append(box);
+    }
+    if (data.calls.length === 8) el("phase").textContent = "Checking the run against host evidence";
+  }
+  if (data.kind === "verified") {
+    clearInterval(timer); tick();
+    el("phase").textContent = "Saved handoff.md and handoff.json";
+    el("check").textContent = "PASS";
+    el("code").textContent = "HTTP " + data.http;
+    el("receipts").textContent = data.gets+" GETs / "+data.posts+" POSTs / "+data.jobs+" new jobs";
+    el("result").textContent = data.rows.map(row => row.id+" · "+row.status+" → "+row.action).join("     |     ") + "     |     Human approval for any retry";
+  }
+  if (data.kind === "fail") {
+    clearInterval(timer);
+    el("check").textContent = "FAILED";
+  }
+  return [...document.querySelectorAll("header, section, .line, .event, .step, .bar, .metrics, #result")].every(n =>
+      n.scrollWidth <= n.clientWidth + 3 && n.scrollHeight <= n.clientHeight + 3 &&
+      n.getBoundingClientRect().bottom <= 1080);
+};
+</script>
+</html>

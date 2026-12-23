@@ -2,6 +2,8 @@
 
 This project was created for the [OpenClaw Challenge, Round 2](https://dev.to/challenges/openclaw-2026-12-16). The entrant supplied the use case and design requirements. OpenAI Codex and parallel Codex subagents developed the software, prepared tests and demo materials, and generated the documentation and submission text.
 
+The entrant selected the problem and set constraints. The AI involvement level is **Fully Autonomous**. Codex (GPT-6) and its subagents handled implementation, testing, troubleshooting, design, the article, original motion graphics and sound, and the release workflow. Early local tool-call diagnostics also used [Qwen2.5-Coder 7B](https://ollama.com/library/qwen2.5-coder:7b) and [Gemma 4 E4B](https://ollama.com/library/gemma4:e4b). The measured demo uses only the Qwen3 model listed below. All incident records are synthetic.
+
 The repository includes the project’s skill, Python tools, synthetic records, configuration and tests. Users obtain the software, container images and model weights below separately. The application needs no paid inference API or quantum computing service. [Docker Desktop licensing](https://docs.docker.com/subscription-billing/desktop-license/) depends on use.
 
 ## Runtime
@@ -17,6 +19,8 @@ The repository includes the project’s skill, Python tools, synthetic records, 
 Implementation references include the [OpenClaw integration guide](https://docs.openclaw.ai/gateway/openshell), [OpenShell policy schema](https://docs.nvidia.com/openshell/v0.1.12/how-it-works/policies/schema) and [network policy walkthrough](https://docs.nvidia.com/openshell/v0.1.12/tutorials/first-network-policy).
 
 ## Optional video tools
+
+The [film source](replay/README.md) builds the 3D opening procedurally with [Blender 5.2.2 LTS](https://www.blender.org/about/license/) and renders the rest from a local HTML stage and the project's lab. [NumPy 2.2.6](https://numpy.org/doc/stable/license.html) and [SciPy 1.15.3](https://scipy.org/about/) synthesize the original instrumental score and effects from oscillators and noise. No stock footage, external samples, speech or recording of the desktop is included.
 
 [Playwright for Python](https://github.com/microsoft/playwright-python/blob/main/LICENSE) (Apache-2.0) supports [recording](https://playwright.dev/python/docs/videos) with [Microsoft Edge](https://playwright.dev/python/docs/browsers) under [Microsoft’s terms](https://www.microsoft.com/en-us/edge/terms). The Windows [FFmpeg 8.1.1 full build](https://www.gyan.dev/ffmpeg/builds/) reports GPL-3.0-or-later. [FFmpeg licensing varies by build](https://ffmpeg.org/legal.html).
 

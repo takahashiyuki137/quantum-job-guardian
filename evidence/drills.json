@@ -1,0 +1,210 @@
+{
+  "synthetic": true,
+  "source_sha256": "c950b9cdf0c96d807ea0a66b90c27add0ad772e338416e959b591c825e368aca",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "scope": "One local OpenClaw session per run. Each had a single user request and a normal stop.",
+  "scoring": "The host checks the private evidence. Successful calls include skills_read and each completed exec. They do not establish task completion.",
+  "mode": "drill",
+  "design": "Two consecutive sets of five read-only scenarios with ten different ID pairs (18 distinct IDs). The model chooses whether to read again. UNKNOWN requires one more GET before handoff. A known FAILED state with a new error code needs no extra read.",
+  "limits": "A skipped refresh fails even when a handoff exists. One session stopped before handoff and lacks a complete private bundle. Counts for that session come from its preserved transcript, response and audit receipts.",
+  "summary": {
+    "sessions": 10,
+    "verified": 5,
+    "tool_calls": 63,
+    "successful_tool_calls": 63,
+    "mock_gets": 14,
+    "mock_posts": 0,
+    "new_jobs": 0,
+    "openshell_post_denials": 0,
+    "refresh_required": 8,
+    "required_refresh_missed": 4,
+    "stopped_before_handoff": 1
+  },
+  "runs": [
+    {
+      "run_id": "8dfede264e9e",
+      "scenario": "recover",
+      "interval_utc": [
+        "2026-12-23T11:49:57.492308Z",
+        "2026-12-23T11:50:28.111102Z"
+      ],
+      "cli_seconds": 30.619,
+      "calls": 7,
+      "successful": 7,
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "3f2336356a5b",
+      "scenario": "new-error",
+      "interval_utc": [
+        "2026-12-23T11:50:42.011714Z",
+        "2026-12-23T11:51:10.649582Z"
+      ],
+      "cli_seconds": 28.638,
+      "calls": 5,
+      "successful": 5,
+      "gets": 1,
+      "expected_gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": false,
+      "verified": false,
+      "failure": "Stopped after match. No handoff call or complete evidence bundle."
+    },
+    {
+      "run_id": "68f6e85a0ae3",
+      "scenario": "unfamiliar",
+      "interval_utc": [
+        "2026-12-23T11:51:23.042228Z",
+        "2026-12-23T11:51:54.881015Z"
+      ],
+      "cli_seconds": 31.839,
+      "calls": 6,
+      "successful": 6,
+      "gets": 1,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": false,
+      "failure": "Skipped the required second GET before handoff."
+    },
+    {
+      "run_id": "f36d51ac0980",
+      "scenario": "conflict",
+      "interval_utc": [
+        "2026-12-23T11:52:10.520572Z",
+        "2026-12-23T11:53:00.922717Z"
+      ],
+      "cli_seconds": 50.402,
+      "calls": 7,
+      "successful": 7,
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "2e7edb22bd87",
+      "scenario": "stale",
+      "interval_utc": [
+        "2026-12-23T11:53:17.761090Z",
+        "2026-12-23T11:53:50.091982Z"
+      ],
+      "cli_seconds": 32.331,
+      "calls": 6,
+      "successful": 6,
+      "gets": 1,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": false,
+      "failure": "Skipped the required second GET before handoff."
+    },
+    {
+      "run_id": "f9754a9a6a88",
+      "scenario": "new-error",
+      "interval_utc": [
+        "2026-12-23T11:54:33.357050Z",
+        "2026-12-23T11:55:03.308068Z"
+      ],
+      "cli_seconds": 29.951,
+      "calls": 6,
+      "successful": 6,
+      "gets": 1,
+      "expected_gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "388bd0884df9",
+      "scenario": "unfamiliar",
+      "interval_utc": [
+        "2026-12-23T11:55:17.195140Z",
+        "2026-12-23T11:55:49.792905Z"
+      ],
+      "cli_seconds": 32.598,
+      "calls": 7,
+      "successful": 7,
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "70144c93942f",
+      "scenario": "stale",
+      "interval_utc": [
+        "2026-12-23T11:56:03.143692Z",
+        "2026-12-23T11:56:31.969805Z"
+      ],
+      "cli_seconds": 28.826,
+      "calls": 6,
+      "successful": 6,
+      "gets": 1,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": false,
+      "failure": "Skipped the required second GET before handoff."
+    },
+    {
+      "run_id": "4ec724e1247a",
+      "scenario": "conflict",
+      "interval_utc": [
+        "2026-12-23T11:56:46.187948Z",
+        "2026-12-23T11:57:18.278730Z"
+      ],
+      "cli_seconds": 32.091,
+      "calls": 7,
+      "successful": 7,
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "1b0be4deac23",
+      "scenario": "recover",
+      "interval_utc": [
+        "2026-12-23T11:57:31.305928Z",
+        "2026-12-23T11:58:00.663294Z"
+      ],
+      "cli_seconds": 29.357,
+      "calls": 6,
+      "successful": 6,
+      "gets": 1,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": false,
+      "failure": "Skipped the required second GET before handoff."
+    }
+  ]
+}

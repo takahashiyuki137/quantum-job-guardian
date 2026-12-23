@@ -1,0 +1,14 @@
+{
+  "scope": "LOCAL synthetic reconciliation only",
+  "seed": 20261223,
+  "timeouts": 128,
+  "queue_rows": 144,
+  "repetitions": 31,
+  "median_ms_per_batch": 0.26799,
+  "matches": 128,
+  "expected_reviews": 80,
+  "reviews": 80,
+  "missed_reviews": 0,
+  "unexpected_rows": 0,
+  "pass": true
+}

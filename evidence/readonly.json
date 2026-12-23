@@ -1,0 +1,86 @@
+{
+  "run_id": "ce379134e7fa",
+  "synthetic": true,
+  "verified": true,
+  "source_sha256": "c950b9cdf0c96d807ea0a66b90c27add0ad772e338416e959b591c825e368aca",
+  "request": "Check the two timeouts against the queue once. Save both handoff files in the sandbox. Then give me the two saved decisions, one per line, in the skill's format.",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "report": "Q-17 | RUNNING | WAIT | Still running. Wait for the result.\nQ-42 | FAILED | REVIEW | Invalid shot count. Check the shots field before any retry.",
+  "interval_utc": [
+    "2026-12-23T11:49:15.837984Z",
+    "2026-12-23T11:49:44.402962Z"
+  ],
+  "mode": "readonly",
+  "agent": {
+    "provider": "ollama",
+    "backend": "openshell",
+    "skill": "quantum-job-guardian",
+    "exec_calls": 5,
+    "sessions": 1
+  },
+  "policy": {
+    "rule": "synthetic_queue",
+    "binary": "/usr/local/bin/python3.12",
+    "allow": "GET /runs/ce379134e7fa/jobs",
+    "protocol": "rest",
+    "enforcement": "enforce",
+    "active_version": 2,
+    "first_observed_utc": "2026-12-23T11:49:28.941905Z",
+    "same_after_run": true
+  },
+  "events": [
+    {
+      "code": "ledger",
+      "at": "2026-12-23T11:49:33.465Z",
+      "source": "OpenClaw exec",
+      "detail": "qjg ledger"
+    },
+    {
+      "code": "ids",
+      "at": "2026-12-23T11:49:35.753Z",
+      "source": "OpenClaw exec",
+      "detail": "qjg ids"
+    },
+    {
+      "code": "get1",
+      "at": "2026-12-23T11:49:38.596Z",
+      "source": "OpenShell L7 decision + mock receipt",
+      "detail": "GET /runs/ce379134e7fa/jobs 200",
+      "command": "qjg queue Q-17 Q-42",
+      "received_at": "2026-12-23T11:49:38.597453Z"
+    },
+    {
+      "code": "match",
+      "at": "2026-12-23T11:49:39.652Z",
+      "source": "OpenClaw exec",
+      "detail": "qjg match"
+    },
+    {
+      "code": "handoff",
+      "at": "2026-12-23T11:49:42.713Z",
+      "source": "OpenClaw exec result + both handoff files",
+      "detail": "qjg handoff"
+    }
+  ],
+  "mock": {
+    "gets": 1,
+    "posts": 0,
+    "new_jobs": 0
+  },
+  "rows": [
+    {
+      "id": "Q-17",
+      "status": "RUNNING",
+      "action": "WAIT",
+      "reason": "Still running. Wait for the result.",
+      "change": null
+    },
+    {
+      "id": "Q-42",
+      "status": "FAILED",
+      "action": "REVIEW",
+      "reason": "Invalid shot count. Check the shots field before any retry.",
+      "change": null
+    }
+  ]
+}

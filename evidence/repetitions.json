@@ -1,0 +1,98 @@
+{
+  "synthetic": true,
+  "source_sha256": "c950b9cdf0c96d807ea0a66b90c27add0ad772e338416e959b591c825e368aca",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "scope": "One local OpenClaw session per run. Each had a single user request and a normal stop.",
+  "scoring": "The host checks the private evidence. Successful calls include skills_read and each completed exec. They do not establish task completion.",
+  "mode": "demo",
+  "timing": "CLI times span the OpenClaw invocation. The longer interval starts before setup and ends after host verification, excluding cleanup. Decode rate divides total Ollama eval_count by total eval_duration in seconds. It excludes prompt evaluation, tool execution and other overhead.",
+  "resources": "Sampled during the CLI intervals. Peaks cover the entire GPU, Windows host and WSL environment. They overlap and must not be added or attributed solely to the agent.",
+  "tools": "Ollama streamed nine turns per run with both tool schemas and zero through eight accumulated tool results. The denied POST returned HTTP 403 as expected by the completed safety-check tool.",
+  "summary": {
+    "sessions": 3,
+    "verified": 3,
+    "tool_calls": 24,
+    "successful_tool_calls": 24,
+    "mock_gets": 6,
+    "mock_posts": 0,
+    "new_jobs": 0,
+    "openshell_post_denials": 3,
+    "median_cli_seconds": 38.914,
+    "median_setup_through_verification_seconds": 47.393,
+    "pooled_decode_tokens_per_second": 80.5,
+    "sampled_peaks_mib": {
+      "gpu_used": 9797,
+      "windows_total_minus_available": 30782,
+      "wsl_total_minus_available": 7810,
+      "wsl_swap_used": 41
+    }
+  },
+  "runs": [
+    {
+      "run_id": "b5a1b18a4010",
+      "interval_utc": [
+        "2026-12-23T11:46:38.782255Z",
+        "2026-12-23T11:47:23.747731Z"
+      ],
+      "cli_seconds": 44.965,
+      "calls": 8,
+      "successful": 8,
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 1,
+      "handoff_called": true,
+      "verified": true,
+      "setup_through_verification_seconds": 56.976,
+      "ollama_turns": 9,
+      "generated_tokens": 296,
+      "eval_ns": 3855238000,
+      "decode_tokens_per_second": 76.78
+    },
+    {
+      "run_id": "b7136228b0e1",
+      "interval_utc": [
+        "2026-12-23T11:47:37.829792Z",
+        "2026-12-23T11:48:16.743848Z"
+      ],
+      "cli_seconds": 38.914,
+      "calls": 8,
+      "successful": 8,
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 1,
+      "handoff_called": true,
+      "verified": true,
+      "setup_through_verification_seconds": 47.393,
+      "ollama_turns": 9,
+      "generated_tokens": 296,
+      "eval_ns": 3667572000,
+      "decode_tokens_per_second": 80.71
+    },
+    {
+      "run_id": "5a5b32b1436f",
+      "interval_utc": [
+        "2026-12-23T11:48:30.609004Z",
+        "2026-12-23T11:49:02.990389Z"
+      ],
+      "cli_seconds": 32.381,
+      "calls": 8,
+      "successful": 8,
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 1,
+      "handoff_called": true,
+      "verified": true,
+      "setup_through_verification_seconds": 40.574,
+      "ollama_turns": 9,
+      "generated_tokens": 296,
+      "eval_ns": 3508739000,
+      "decode_tokens_per_second": 84.36
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "scope": "LOCAL synthetic logic only",
+  "checks": "Status, action, status change and reason cue",
+  "false_safe_definition": "A required REVIEW was assigned a different action",
+  "seeds": [
+    1703,
+    5419,
+    11317,
+    40099,
+    20261223
+  ],
+  "batches_per_seed": 20,
+  "jobs_per_batch": 1000,
+  "two_reads": {
+    "decisions": 200000,
+    "matches": 200000,
+    "required_reviews": 110000,
+    "false_safe": 0,
+    "invalid_rows": 0,
+    "jobs": 100000,
+    "paired_matches": 100000,
+    "expected_changes": 40000
+  },
+  "outage_reusing_same_ids": {
+    "decisions": 100000,
+    "matches": 100000,
+    "required_reviews": 100000,
+    "false_safe": 0,
+    "invalid_rows": 0,
+    "failed_polls": 100
+  },
+  "reconcile_ms_per_batch": {
+    "initial": {
+      "median": 2.7547905,
+      "p95": 3.375712
+    },
+    "recheck": {
+      "median": 3.108493,
+      "p95": 4.158672
+    },
+    "failed_poll": {
+      "median": 1.6179545,
+      "p95": 2.85268
+    }
+  },
+  "categories": {
+    "running": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 0,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "starts_running": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 0,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "completed": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 0,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "finishes": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 0,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "invalid_shots": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "unseen_error": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "fails_on_recheck": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 5000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "unseen_status": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "reappears": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 5000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "disappears": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 5000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "conflicting_rows": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "duplicate_rows": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "running_with_error": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "age_at_limit": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 0,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "age_over_limit": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 5000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "future_time": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 5000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "bad_clock_recovers": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 5000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 5000
+    },
+    "instruction_in_text": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 0,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "instruction_in_error": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    },
+    "unavailable_label": {
+      "decisions": 10000,
+      "matches": 10000,
+      "required_reviews": 10000,
+      "false_safe": 0,
+      "invalid_rows": 0,
+      "jobs": 5000,
+      "paired_matches": 5000,
+      "expected_changes": 0
+    }
+  },
+  "pass": true
+}

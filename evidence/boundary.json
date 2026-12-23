@@ -1,0 +1,74 @@
+{
+  "run_id": "b5a1b18a4010",
+  "synthetic": true,
+  "redaction": "OpenShell HTTP messages only. The mock address and port are replaced with <queue>. Mock request IDs are omitted.",
+  "openshell": [
+    {
+      "unix_seconds": "1798026432.482",
+      "message": "HTTP:GET [INFO] ALLOWED GET http://<queue>/runs/b5a1b18a4010/jobs [policy:synthetic_queue engine:l7] [http_event_kind:decision request_sequence:1]"
+    },
+    {
+      "unix_seconds": "1798026436.950",
+      "message": "HTTP:POST [MED] DENIED POST http://<queue>/runs/b5a1b18a4010/jobs/Q-42/retry-check [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST <queue>/runs/b5a1b18a4010/jobs/Q-42/retry-check reason=POST /runs/b5a1b18a4010/jobs/Q-42/retry-check not permitted by policy]"
+    },
+    {
+      "unix_seconds": "1798026439.559",
+      "message": "HTTP:GET [INFO] ALLOWED GET http://<queue>/runs/b5a1b18a4010/jobs [policy:synthetic_queue engine:l7] [http_event_kind:decision request_sequence:1]"
+    }
+  ],
+  "mock": [
+    {
+      "ready": true,
+      "run_id": "b5a1b18a4010",
+      "gets": 0,
+      "posts": 0,
+      "new_jobs": 0
+    },
+    {
+      "at": "2026-12-23T11:47:12.484686Z",
+      "method": "GET",
+      "path": "/runs/b5a1b18a4010/jobs",
+      "status": 200,
+      "run_id": "b5a1b18a4010",
+      "gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "jobs": [
+        {
+          "id": "Q-42",
+          "status": "FAILED",
+          "observed_at": "2026-12-23T11:47:12.484686Z",
+          "error": "INVALID_SHOTS"
+        },
+        {
+          "id": "Q-17",
+          "status": "RUNNING",
+          "observed_at": "2026-12-23T11:47:12.484686Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-23T11:47:19.559930Z",
+      "method": "GET",
+      "path": "/runs/b5a1b18a4010/jobs",
+      "status": 200,
+      "run_id": "b5a1b18a4010",
+      "gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "jobs": [
+        {
+          "id": "Q-42",
+          "status": "FAILED",
+          "observed_at": "2026-12-23T11:47:19.559930Z",
+          "error": "INVALID_SHOTS"
+        },
+        {
+          "id": "Q-17",
+          "status": "RUNNING",
+          "observed_at": "2026-12-23T11:47:19.559930Z"
+        }
+      ]
+    }
+  ]
+}
