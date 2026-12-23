@@ -78,4 +78,4 @@ python3 stress.py --full
 
 The public consistency check compares the exported observations with each other and the decision code. The full verifier needs private run data from your own [integration run](INTEGRATION.md).
 
-Built for the [OpenClaw Challenge, Round 2](https://dev.to/challenges/openclaw-2026-12-16), Workshop Wonders and the North Pole Security Award. [Credits, AI disclosure and dependency licenses](CREDITS.md).
+Read the [DEV submission and failure analysis](https://dev.to/takahashiyuki137/two-quantum-jobs-timed-out-only-one-had-failed-4hka) for the [OpenClaw Challenge, Round 2](https://dev.to/challenges/openclaw-2026-12-16). The entry names Workshop Wonders and opts in to the North Pole Security Award. [Credits, AI disclosure and dependency licenses](CREDITS.md).

@@ -20,8 +20,10 @@ Implementation references include the [OpenClaw integration guide](https://docs.
 
 ## Optional video tools
 
-The [film source](replay/README.md) builds the 3D opening procedurally with [Blender 5.2.2 LTS](https://www.blender.org/about/license/) and renders the rest from a local HTML stage and the project's lab. [NumPy 2.2.6](https://numpy.org/doc/stable/license.html) and [SciPy 1.15.3](https://scipy.org/about/) synthesize the original instrumental score and effects from oscillators and noise. No stock footage, external samples, speech or recording of the desktop is included.
+The [film source](replay/README.md) builds the 3D opening procedurally with [Blender 5.2.2 LTS](https://docs.blender.org/manual/en/5.2/getting_started/about/license.html) and renders the remaining scenes from a local HTML stage and the project's lab. The optional [scene script](replay/orbit.py) is the only component that uses Blender’s `bpy` and `mathutils` APIs. Blender’s [GNU GPL terms](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html) for its Python API apply to that component. The Blender manual explains the separate treatment of rendered artwork.
+
+[NumPy 2.2.6](https://numpy.org/doc/stable/license.html) and [SciPy 1.15.3](https://scipy.org/about/) synthesize the original instrumental score and effects from oscillators and noise. No stock footage, external samples, speech or recording of the desktop is included.
 
 [Playwright for Python](https://github.com/microsoft/playwright-python/blob/main/LICENSE) (Apache-2.0) supports [recording](https://playwright.dev/python/docs/videos) with [Microsoft Edge](https://playwright.dev/python/docs/browsers) under [Microsoft’s terms](https://www.microsoft.com/en-us/edge/terms). The Windows [FFmpeg 8.1.1 full build](https://www.gyan.dev/ffmpeg/builds/) reports GPL-3.0-or-later. [FFmpeg licensing varies by build](https://ffmpeg.org/legal.html).
 
-These licenses apply to their respective upstream components. This document grants no license to the project’s original code.
+Each upstream license applies to its respective component. This document grants no project-wide license.
