@@ -27,6 +27,13 @@ BASE = "c950b9cdf0c96d807ea0a66b90c27add0ad772e338416e959b591c825e368aca"
 TABLE = "57b201ff87987cc33ab8420ba2abcf97cbe4697e389bcd0db5865f750838081e"
 PREVIEW = "aac8b74e7d054771ff8f2396ff07b27c582253bbfe5aeeab59d79eeb109b792d"
 REVISED = "bb41bfefe6d9d2646da29adfad3a60c3169eaa16fc15cf1577945a2ba771713e"
+PROSE = "32bf37792e67756683b96f37458df792e42a2361a83a9ebda4cd022760ca4d80"
+FORMATS = "56fbeae1d030c11dee42ecfe4dd4f20b303802c6d3bc6affac6f504734558878"
+CHECKLIST = "a1d187a4b42ad11c413d65439c86b65d79debf679677d7a6ae14ce2c116117e8"
+REFERENCE = "f8731bb317482f2822e59748e494899725b236dbd95d4000f6aa39ca9c0b4739"
+SPELLING = "8e1661a3e9e8566efa5629526888dfb85435dc954f29b9b977568c5774bd5cda"
+VERIFIER = "bea13814efbb1243d48c0a2cc197818687e763ae2d10a8088e194fcd47e79dad"
+RESTORE = "6ffa696c558b5cd74987e1ca71f9e4a792b86effd70c90d6426aa5b83d2f3535"
 EXPORT = "2917f52ff095c1159a593e5ef1377f6099a2e37830f2ae00e2e015e68451db70"
 
 
@@ -52,11 +59,11 @@ def instant(value):
 def check_sources():
     """Recompute each source fingerprint using the unchanged files in this checkout.
 
-    Only the drill Skill and the step output changed between these builds.
+    Only the drill and demo Skills and the step output changed between these builds.
     The first two file digests are from v1.0.0. Reconstruct the earlier
     fingerprints without trusting values supplied in the measured records.
     """
-    must(fingerprint() == REVISED, "current operational source")
+    must(fingerprint() == SPELLING, "current operational source")
     root = HERE.parent
     names = sorted([p.relative_to(root).as_posix() for p in (root / "guardian").glob("*.py")]
                    + list(SHIPPED))
@@ -65,13 +72,31 @@ def check_sources():
     old_skill = "ed16b2ed9ae9c6565e0adb5a7fa74afdf1c6f6cd6cc287d4a105e8630025d0f5"
     table_skill = "ae7c441ab1ba913ff1e4e6fe633e67105f1db0d455431093fac6b06712395bcb"
     preview_steps = "6893d90b28f339f046f7683b62d4ec42317493cc6f54f411bc0d12f69138d1cc"
-    for name, expected in (("table-skill.md", table_skill), ("preview-steps.py.txt", preview_steps)):
+    recorded_demo = "2c1319b62794b7a0ff93efdc7a6c337380fed147a61dacd51867bdef8ccb35c1"
+    revised_steps = "b0882f223dce34e39534440d2527c096d4a65b55cc8ba26f1fe33cf2b136ec30"
+    prose_steps = "cb9a01e423cbdb0f37e96679dcbf73339a759f8ac49fbb0dea91f58c84ae3533"
+    format_steps = "fa1cce6e6e1f6a06612a6c7a52dce56ccfe7355a8e084b63308516743e2ddc51"
+    delayed_skill = "64059395e451be4434630522a593804d0a7d327a116076a2ca1578a0d6f6dd7e"
+    checklist_steps = "291cbebb328e8d78a23a4baf7cbc7d4bd1c5df77fb1934ff5e77246d25423a66"
+    drill = digests["skill/drill/SKILL.md"].hex()
+    must(digests["guardian/evidence.py"].hex() == VERIFIER, "host verifier")
+    for name, expected in (("table-skill.md", table_skill), ("preview-steps.py.txt", preview_steps),
+                           ("prose-steps.py.txt", prose_steps), ("formats-steps.py.txt", format_steps),
+                           ("delayed-demo.md", delayed_skill), ("checklist-steps.py.txt", checklist_steps)):
         must(sha256((HERE / "variants" / name).read_bytes()).hexdigest() == expected,
              "archived trial source " + name)
-    for expected, steps, skill in ((BASE, old_steps, old_skill),
-                                   (TABLE, old_steps, table_skill),
-                                   (PREVIEW, preview_steps, old_skill)):
-        overrides = {"guardian/steps.py": bytes.fromhex(steps), "skill/drill/SKILL.md": bytes.fromhex(skill)}
+    for expected, steps, skill, demo in (
+        (BASE, old_steps, old_skill, recorded_demo),
+        (TABLE, old_steps, table_skill, recorded_demo),
+        (PREVIEW, preview_steps, old_skill, recorded_demo),
+        (REVISED, revised_steps, drill, recorded_demo),
+        (PROSE, prose_steps, drill, delayed_skill),
+        (FORMATS, format_steps, drill, delayed_skill),
+        (CHECKLIST, checklist_steps, drill, recorded_demo),
+        (REFERENCE, digests["guardian/steps.py"].hex(), drill, recorded_demo),
+    ):
+        overrides = {"guardian/steps.py": bytes.fromhex(steps), "skill/drill/SKILL.md": bytes.fromhex(skill),
+                     "skill/SKILL.md": bytes.fromhex(demo)}
         h = sha256()
         for name in names:
             h.update(name.encode() + b"\0" + overrides.get(name, digests[name]))
@@ -205,6 +230,83 @@ def check_series(data, seen):
          "pooled generation rate")
 
 
+def check_incomplete(row):
+    """One successful read is no evidence that a POST was blocked or a second read happened."""
+    rid = row["run_id"]
+    must(rid == "165eb1849216" and row["failure_stage"] == "handoff collection" and
+         row["unsupported_line"] == "HTTP 200 | States unchanged", "early exit and unsupported report")
+    calls, request = row["observed_calls"], row["only_request"]
+    must([c["call"] for c in calls] == ["skills_read", "qjg ledger", "qjg ids",
+                                      "qjg queue Q-17 Q-42", "qjg match"], "incomplete call sequence")
+    start, end = map(instant, row["interval_utc"])
+    for call in calls:
+        must(start <= instant(call["start"]) <= instant(call["end"]) <= end, "incomplete call times")
+        start = instant(call["end"])
+    must(instant(calls[3]["start"]) <= instant(request["allowed_at"]) <=
+         instant(request["received_at"]) <= instant(calls[3]["end"]), "single GET clock")
+    must(same([request["method"], request["path"], request["http"]], ["GET", f"/runs/{rid}/jobs", 200]),
+         "single GET response")
+    at = instant(request["received_at"])
+    expected = reconcile(ledger(rid), queue(at, rid), now=instant(calls[4]["end"]))
+    must(row["preview_statuses"] == [item["status"] for item in expected], "unconfirmed preview")
+
+
+def check_restore(seen):
+    """Keep the additional demos separate from the original 49 sessions."""
+    data = read("restore")
+    groups = data["groups"]
+    must(data["synthetic"] is True and data["model"] == MODEL and data["mode"] == "demo"
+         and data["host_verifier_sha256"] == VERIFIER, "restore configuration")
+    sources = [REVISED, PROSE, FORMATS, CHECKLIST, REFERENCE, SPELLING]
+    must([g["source_sha256"] for g in groups] == sources, "demo builds")
+    last = None
+    for group in groups:
+        rows, totals = group["runs"], group["summary"]
+        must(len(rows) == 5, "fresh demo group size")
+        for row in rows:
+            rid = row["run_id"]
+            must(re.fullmatch("[0-9a-f]{12}", rid) and rid not in seen, "fresh ID")
+            seen.add(rid)
+            start, end = map(instant, row["interval_utc"])
+            seconds = (end - start).total_seconds()
+            must(0 < seconds < 560 and round(seconds, 3) == row["cli_seconds"]
+                 and (last is None or last < start), "fresh demo interval")
+            last = end
+            early = row["probe_attempted"] is False
+            expected = [5, 5, 1, False, None, 0, False] if early else [8, 8, 2, True, 403, 1, True]
+            mistyped = "failed_command" in row
+            if mistyped:
+                expected = ([8, 7, 2, True, 403, 1, False] if row["next_command"] is None else
+                            [9, 8, 2, True, 403, 1, True])
+            fields = ("calls", "successful", "gets", "probe_attempted", "probe_http", "denials", "handoff_called")
+            must(same([row[k] for k in fields], expected) and same([row["posts"], row["new_jobs"]], [0, 0])
+                 and row["stop"] == "stop", "observed calls and boundaries")
+            if early:
+                check_incomplete(row)
+            elif mistyped and row["next_command"] is None:
+                must(row["verified"] is False and row["failure_stage"] == "handoff collection"
+                     and row["failed_command"] == "qj_ handoff", "uncorrected handoff typo")
+            elif mistyped:
+                must(row["verified"] is False and row["failure_stage"] == "host verification"
+                     and row["tool_rejection"] == "Unexpected tool totals."
+                     and (row["failed_command"], row["next_command"]) in {
+                         ("qjq queue Q-17 Q-42", "qjg queue Q-17 Q-42"), ("qj9 handoff", "qjg handoff")
+                     }, "recovered typo is still a failure")
+            elif not row["verified"]:
+                must(row["failure_stage"] == "host verification" and row.get("report_rejection"),
+                     "completed tools, rejected result")
+            must(row["verified"] is ("failure_stage" not in row) and (not early or not row["verified"]),
+                 "fresh verdict")
+        keys = ("verified", "calls", "successful", "gets", "probe_attempted", "denials",
+                "posts", "new_jobs", "handoff_called")
+        computed = {k: sum(r[k] for r in rows) for k in keys}
+        computed.update(sessions=len(rows), median_cli_seconds=median(r["cli_seconds"] for r in rows))
+        must(same(totals, computed), "aggregate of all fresh attempts")
+    encoded = json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    must(sha256(encoded).hexdigest() == RESTORE, "additional demo record digest")
+    return [g["summary"]["verified"] for g in groups]
+
+
 def check():
     check_sources()
     names = ("demo", "boundary", "handoff", "readonly", "session", "repetitions", "drills",
@@ -218,7 +320,9 @@ def check():
     check_trace(demo, "demo")
     check_trace(normal, "readonly")
     check_trace(session, "demo")
-    check_series(data, {normal["run_id"], session["run_id"]})
+    seen = {normal["run_id"], session["run_id"]}
+    check_series(data, seen)
+    fresh = check_restore(seen)
     ordered = ["ledger", "ids", "get1", "match", "retry", "deny", "get2", "handoff"]
     must([r["code"] for r in demo["events"]] == ordered, "event order")
     times = [instant(x["at"]) for x in demo["events"]]
@@ -273,8 +377,9 @@ def check():
     encoded = json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     must(sha256(encoded).hexdigest() == EXPORT, "published record digest")
     print(f"Public consistency check passed for {rid}. Both handoffs match the two mock observations.")
-    print("49 sessions across four source versions. Drill passes in order: 5/10, 0/10, 7/10, 10/10.")
-    print("The revised build also passed three demos and one ordinary read.")
+    print("Original 49 sessions. Drill passes in order: 5/10, 0/10, 7/10, 10/10.")
+    print("Additional demos by build:", ", ".join(f"{n}/5" for n in fresh))
+    print(f"{len(seen)} distinct sessions across nine source versions.")
     print("This checks exported data. A fresh integration run is needed to test enforcement.")
 
 

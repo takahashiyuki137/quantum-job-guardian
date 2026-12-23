@@ -140,9 +140,13 @@ def step(config, output, arguments, *, fetch=request, clock=lambda: datetime.now
             can_probe = (demo and all(row["status"] != "UNKNOWN" for row in rows) and
                          any(row["id"] == "Q-42" and row["status"] == "FAILED" for row in rows))
             state["next"] = "retry-check" if can_probe else "handoff"
-            out["note"] = ("Preview only. The requested mock safety check has not run. Use qjg retry-check Q-42 "
-                           "once for this failure. Read the actual HTTP status, then recheck the queue."
-                           if can_probe else "Write the handoff now with qjg handoff.")
+            if can_probe:
+                out["saved"] = []
+                out["pending"] = ["safety check", "second queue read", "handoff"]
+                out["note"] = ("Unfinished. The GET status belongs to the first read only. "
+                               "Call exec now with qjg retry-check Q-42 once. Remember its HTTP status.")
+            else:
+                out["note"] = "Write the handoff now with qjg handoff."
             if drill:
                 # Same decision rule for every incident. Do not select a branch here.
                 out["saved"] = []
@@ -170,7 +174,10 @@ def step(config, output, arguments, *, fetch=request, clock=lambda: datetime.now
                 status, _ = fetch(address, rid, probe=True)
             except NETWORK_ERROR:
                 status = None
-            out.update(job="Q-42", http=status, note="Check the queue again. Host verifies the cause.")
+            # The only accepted first read contains exactly these ordered IDs.
+            # Return its text for reference. The agent still has to invoke exec.
+            out.update(job="Q-42", http=status, previous_read="qjg queue " + " ".join(ids),
+                       note="Use exec to repeat the previous read once. The host verifies the cause.")
         elif op == "handoff":
             rows = reconcile(ledger, state["jobs"], now=clock(), previous=state["first"])
             document = {"run_id": rid, "synthetic": True, "first": state["first"], "rows": rows}

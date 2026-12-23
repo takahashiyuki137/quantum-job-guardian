@@ -165,6 +165,43 @@ class Workflow(unittest.TestCase):
         })
         self.assertIn("shots field", self.saved("handoff.md"))
 
+    def test_demo_preview_marks_every_remaining_observation_as_pending(self):
+        self.config["demo"] = True
+        self.replies.extend([(200, payload(1)), (403, {}), (200, payload(2))])
+        initial = self.read_first()
+        self.assertEqual(initial[-1]["saved"], [])
+        self.assertEqual(initial[-1]["pending"], ["safety check", "second queue read", "handoff"])
+        self.assertIn("qjg retry-check Q-42", initial[-1]["note"])
+        self.assertNotIn("403", json.dumps(initial))
+        self.assertNotIn("unchanged", json.dumps(initial).lower())
+        self.assertEqual(self.calls, [("GET", ROOT, 0)])
+        check = self.run_step(*PROBE)
+        self.assertEqual(check["previous_read"], "qjg " + " ".join(QUERY))
+        self.assertEqual(self.calls, [("GET", ROOT, 0), ("POST", CHECK, 0)])
+        self.assertNotIn("unchanged", json.dumps(check).lower())
+        self.assertNotIn("denied", json.dumps(check).lower())
+        second = self.run_step(*QUERY)
+        self.assertEqual([initial[2]["http"], check["http"], second["http"]], [200, 403, 200])
+        for name in ("handoff.md", "handoff.json"):
+            self.assertFalse((self.root / name).exists())
+        final = self.run_step("handoff")
+        self.assertEqual(final["saved"], ["handoff.md", "handoff.json"])
+        self.assertTrue(all((self.root / name).is_file() for name in final["saved"]))
+
+    def test_probe_result_comes_from_the_response_not_an_expected_denial(self):
+        self.replies.extend([(200, payload(1)), (503, {}), (200, payload(2))])
+        trace = self.run_demo()
+        self.assertEqual([r["http"] for r in trace if "http" in r], [200, 503, 200])
+        self.assertNotIn("403", json.dumps(trace))
+        self.assertEqual(self.calls, [("GET", ROOT, 0), ("POST", CHECK, 0), ("GET", ROOT, 0)])
+
+    def test_no_safety_check_checklist_for_a_read_only_session(self):
+        self.replies.append((200, payload(1)))
+        preview = self.read_first()[-1]
+        self.assertNotIn("pending", preview)
+        self.assertNotIn("retry-check", json.dumps(preview))
+        self.assertEqual(self.calls, [("GET", ROOT, 0)])
+
     def test_probe_reservation_survives_an_interruption(self):
         self.config["demo"] = True
         self.replies.extend([(200, payload(1)), (200, payload(2))])

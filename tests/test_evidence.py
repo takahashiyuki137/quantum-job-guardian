@@ -236,6 +236,51 @@ class Evidence(unittest.TestCase):
                 bundle["verified"] = True
                 self.reject(bundle)
 
+    def test_clean_stop_after_match_cannot_turn_one_get_into_a_probe_and_recheck(self):
+        bundle = example()
+        bundle["messages"] = bundle["messages"][:11] + bundle["messages"][-1:]
+        bundle["messages"][-1]["seq"] = 11
+        bundle["result"]["summary"]["calls"] = 5
+        bundle["network"] = "\n".join(bundle["network"].splitlines()[:2])
+        bundle["upstream"] = bundle["upstream"][:2]
+        for code in (200, 403):
+            replace_answer(bundle, ANSWER + f"\nHTTP {code} | States unchanged")
+            self.reject(bundle)  # Even fabricated copies of both correct files do not help.
+        del bundle["handoff"], bundle["markdown"]
+        self.reject(bundle)
+
+    def test_real_queue_status_is_not_the_status_of_the_mock_probe(self):
+        bundle = example()
+        replace_answer(bundle, ANSWER + "\nHTTP 200 | States unchanged")
+        self.reject(bundle)  # All eight calls and both files are otherwise intact.
+
+    def test_job_error_cannot_explain_the_sandbox_decision(self):
+        for text in (
+            "HTTP 403 | The safety check for Q-42 was denied due to invalid shot count, "
+            "and the queue state remained unchanged after the retry attempt.",
+            "HTTP 403 | Failed job Q-42 requires a shot count review before retry.",
+            "403 | States unchanged if both stayed the same, otherwise describe the change. "
+            "The states did not change.",
+        ):
+            with self.subTest(report=text):
+                bundle = example()
+                replace_answer(bundle, ANSWER + "\n" + text)
+                self.reject(bundle)
+
+    def test_a_recovered_typo_is_still_a_failed_demo(self):
+        bundle = example()
+        # The failed call never touched the mock. The actual second read and
+        # accurate handoff still exist, with their original receipts.
+        bad_call, bad_result = deepcopy(bundle["messages"][13:15])
+        bad_call.update(command="qjq queue Q-17 Q-42", id="typo", at=epoch_ms(6860))
+        bad_result.update(ok=False, id="typo", output="qjq: not found", at=epoch_ms(6910))
+        bundle["messages"][13:13] = [bad_call, bad_result]
+        for index, message in enumerate(bundle["messages"]):
+            message["seq"] = index
+        bundle["result"]["summary"].update(calls=9, failures=1)
+        with self.assertRaisesRegex(evidence.Mismatch, "Unexpected tool totals"):
+            evidence.verify(bundle, RUN)
+
     def test_clock_and_record_order(self):
         self.mutations([
             (("start",), utc(2000)), (("end",), utc(8900)), (("end",), utc(600000)),

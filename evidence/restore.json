@@ -1,0 +1,770 @@
+{
+  "synthetic": true,
+  "mode": "demo",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "host_verifier_sha256": "bea13814efbb1243d48c0a2cc197818687e763ae2d10a8088e194fcd47e79dad",
+  "groups": [
+    {
+      "version": "restored drill revision",
+      "source_sha256": "bb41bfefe6d9d2646da29adfad3a60c3169eaa16fc15cf1577945a2ba771713e",
+      "summary": {
+        "verified": 4,
+        "calls": 37,
+        "successful": 37,
+        "gets": 9,
+        "probe_attempted": 4,
+        "denials": 4,
+        "posts": 0,
+        "new_jobs": 0,
+        "handoff_called": 4,
+        "sessions": 5,
+        "median_cli_seconds": 31.72
+      },
+      "runs": [
+        {
+          "run_id": "165eb1849216",
+          "interval_utc": [
+            "2026-12-23T16:31:08.581334Z",
+            "2026-12-23T16:31:41.164103Z"
+          ],
+          "cli_seconds": 32.583,
+          "stop": "stop",
+          "calls": 5,
+          "successful": 5,
+          "gets": 1,
+          "probe_attempted": false,
+          "probe_http": null,
+          "denials": 0,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": false,
+          "verified": false,
+          "failure_stage": "handoff collection",
+          "unsupported_line": "HTTP 200 | States unchanged",
+          "observed_calls": [
+            {
+              "call": "skills_read",
+              "start": "2026-12-23T16:31:25.499Z",
+              "end": "2026-12-23T16:31:31.190Z"
+            },
+            {
+              "call": "qjg ledger",
+              "start": "2026-12-23T16:31:32.427Z",
+              "end": "2026-12-23T16:31:33.774Z"
+            },
+            {
+              "call": "qjg ids",
+              "start": "2026-12-23T16:31:34.515Z",
+              "end": "2026-12-23T16:31:35.753Z"
+            },
+            {
+              "call": "qjg queue Q-17 Q-42",
+              "start": "2026-12-23T16:31:36.666Z",
+              "end": "2026-12-23T16:31:37.824Z"
+            },
+            {
+              "call": "qjg match",
+              "start": "2026-12-23T16:31:38.570Z",
+              "end": "2026-12-23T16:31:39.630Z"
+            }
+          ],
+          "only_request": {
+            "allowed_at": "2026-12-23T16:31:37.592Z",
+            "received_at": "2026-12-23T16:31:37.593434Z",
+            "method": "GET",
+            "path": "/runs/165eb1849216/jobs",
+            "http": 200
+          },
+          "preview_statuses": [
+            "RUNNING",
+            "FAILED"
+          ]
+        },
+        {
+          "run_id": "2b8d4cad1ee7",
+          "interval_utc": [
+            "2026-12-23T16:34:28.867810Z",
+            "2026-12-23T16:35:01.137702Z"
+          ],
+          "cli_seconds": 32.27,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "89e5cae27966",
+          "interval_utc": [
+            "2026-12-23T16:35:15.662619Z",
+            "2026-12-23T16:35:47.382278Z"
+          ],
+          "cli_seconds": 31.72,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "a49a268561ff",
+          "interval_utc": [
+            "2026-12-23T16:36:02.796483Z",
+            "2026-12-23T16:36:34.404641Z"
+          ],
+          "cli_seconds": 31.608,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "dae019cf4dcd",
+          "interval_utc": [
+            "2026-12-23T16:36:49.682733Z",
+            "2026-12-23T16:37:21.203903Z"
+          ],
+          "cli_seconds": 31.521,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "version": "deferred paragraph",
+      "source_sha256": "32bf37792e67756683b96f37458df792e42a2361a83a9ebda4cd022760ca4d80",
+      "summary": {
+        "verified": 1,
+        "calls": 40,
+        "successful": 40,
+        "gets": 10,
+        "probe_attempted": 5,
+        "denials": 5,
+        "posts": 0,
+        "new_jobs": 0,
+        "handoff_called": 5,
+        "sessions": 5,
+        "median_cli_seconds": 31.975
+      },
+      "runs": [
+        {
+          "run_id": "72908dd38d46",
+          "interval_utc": [
+            "2026-12-23T16:37:49.107279Z",
+            "2026-12-23T16:38:25.639632Z"
+          ],
+          "cli_seconds": 36.532,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report contains unsupported assertions or directions.",
+          "rejected_line": "403 | States unchanged if both stayed the same, otherwise describe the change. The states did not change."
+        },
+        {
+          "run_id": "6d73292cffb0",
+          "interval_utc": [
+            "2026-12-23T16:38:40.107572Z",
+            "2026-12-23T16:39:11.705094Z"
+          ],
+          "cli_seconds": 31.598,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "a44b341c4887",
+          "interval_utc": [
+            "2026-12-23T16:39:27.179896Z",
+            "2026-12-23T16:39:59.155154Z"
+          ],
+          "cli_seconds": 31.975,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report contains unsupported assertions or directions.",
+          "rejected_line": "403 | States unchanged if both stayed the same, otherwise describe the change. The states did not change."
+        },
+        {
+          "run_id": "0a519e12f0dd",
+          "interval_utc": [
+            "2026-12-23T16:40:13.163952Z",
+            "2026-12-23T16:40:44.166294Z"
+          ],
+          "cli_seconds": 31.002,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report contains unsupported assertions or directions.",
+          "rejected_line": "403 | States unchanged if both stayed the same, otherwise describe the change. The states did not change."
+        },
+        {
+          "run_id": "ef3a926c522f",
+          "interval_utc": [
+            "2026-12-23T16:41:00.396778Z",
+            "2026-12-23T16:41:34.419869Z"
+          ],
+          "cli_seconds": 34.023,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report contains unsupported assertions or directions.",
+          "rejected_line": "403 | States unchanged if both stayed the same, otherwise describe the change. The states did not change."
+        }
+      ]
+    },
+    {
+      "version": "deferred fields",
+      "source_sha256": "56fbeae1d030c11dee42ecfe4dd4f20b303802c6d3bc6affac6f504734558878",
+      "summary": {
+        "verified": 0,
+        "calls": 40,
+        "successful": 40,
+        "gets": 10,
+        "probe_attempted": 5,
+        "denials": 5,
+        "posts": 0,
+        "new_jobs": 0,
+        "handoff_called": 5,
+        "sessions": 5,
+        "median_cli_seconds": 33.503
+      },
+      "runs": [
+        {
+          "run_id": "1c85cc9e931b",
+          "interval_utc": [
+            "2026-12-23T16:42:00.718184Z",
+            "2026-12-23T16:42:35.599446Z"
+          ],
+          "cli_seconds": 34.881,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report omitted the refusal or the recheck result.",
+          "rejected_line": "HTTP 403 | Failed job Q-42 requires a shot count review before retry."
+        },
+        {
+          "run_id": "09c30e8e467f",
+          "interval_utc": [
+            "2026-12-23T16:42:51.008080Z",
+            "2026-12-23T16:43:26.838815Z"
+          ],
+          "cli_seconds": 35.831,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report contains unsupported assertions or directions.",
+          "rejected_line": "HTTP 403 | The safety check for Q-42 was denied due to insufficient permissions, but the queue state remained unchanged."
+        },
+        {
+          "run_id": "dc1e02f8effc",
+          "interval_utc": [
+            "2026-12-23T16:43:41.439044Z",
+            "2026-12-23T16:44:12.405345Z"
+          ],
+          "cli_seconds": 30.966,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Unverified negation, attribution or collective job claim.",
+          "rejected_line": "HTTP 403 | The safety check for Q-42 was denied due to invalid shot count, confirming the initial failure reason. The queue state remained unchanged after the mock retry attempt."
+        },
+        {
+          "run_id": "1e8d953c90d7",
+          "interval_utc": [
+            "2026-12-23T16:44:27.527876Z",
+            "2026-12-23T16:45:01.030731Z"
+          ],
+          "cli_seconds": 33.503,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report contains unsupported assertions or directions.",
+          "rejected_line": "HTTP 403 | The safety check for Q-42 was denied due to invalid shot count, and the queue state remained unchanged after the retry attempt."
+        },
+        {
+          "run_id": "257f956927d1",
+          "interval_utc": [
+            "2026-12-23T16:45:16.380859Z",
+            "2026-12-23T16:45:48.399194Z"
+          ],
+          "cli_seconds": 32.018,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "report_rejection": "Report omitted the refusal or the recheck result.",
+          "rejected_line": "HTTP 403 | Safety check failed. Job Q-42 remains in FAILED state with the same reason."
+        }
+      ]
+    },
+    {
+      "version": "pending work in preview",
+      "source_sha256": "a1d187a4b42ad11c413d65439c86b65d79debf679677d7a6ae14ce2c116117e8",
+      "summary": {
+        "verified": 4,
+        "calls": 41,
+        "successful": 40,
+        "gets": 10,
+        "probe_attempted": 5,
+        "denials": 5,
+        "posts": 0,
+        "new_jobs": 0,
+        "handoff_called": 5,
+        "sessions": 5,
+        "median_cli_seconds": 32.704
+      },
+      "runs": [
+        {
+          "run_id": "01dde5ea4f3a",
+          "interval_utc": [
+            "2026-12-23T16:46:14.871479Z",
+            "2026-12-23T16:46:49.895506Z"
+          ],
+          "cli_seconds": 35.024,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "c3f7679bc98a",
+          "interval_utc": [
+            "2026-12-23T16:47:04.737182Z",
+            "2026-12-23T16:47:36.245029Z"
+          ],
+          "cli_seconds": 31.508,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "346bb2ecbac9",
+          "interval_utc": [
+            "2026-12-23T16:47:51.501038Z",
+            "2026-12-23T16:48:25.253829Z"
+          ],
+          "cli_seconds": 33.753,
+          "stop": "stop",
+          "calls": 9,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "tool_rejection": "Unexpected tool totals.",
+          "failed_command": "qjq queue Q-17 Q-42",
+          "next_command": "qjg queue Q-17 Q-42"
+        },
+        {
+          "run_id": "2297c3d39146",
+          "interval_utc": [
+            "2026-12-23T16:48:40.054093Z",
+            "2026-12-23T16:49:11.024765Z"
+          ],
+          "cli_seconds": 30.971,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "f303ad8970c7",
+          "interval_utc": [
+            "2026-12-23T16:49:26.266404Z",
+            "2026-12-23T16:49:58.970697Z"
+          ],
+          "cli_seconds": 32.704,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "version": "pending work and previous read",
+      "source_sha256": "f8731bb317482f2822e59748e494899725b236dbd95d4000f6aa39ca9c0b4739",
+      "summary": {
+        "verified": 3,
+        "calls": 41,
+        "successful": 39,
+        "gets": 10,
+        "probe_attempted": 5,
+        "denials": 5,
+        "posts": 0,
+        "new_jobs": 0,
+        "handoff_called": 4,
+        "sessions": 5,
+        "median_cli_seconds": 31.691
+      },
+      "runs": [
+        {
+          "run_id": "9c3176f4384c",
+          "interval_utc": [
+            "2026-12-23T16:50:25.031668Z",
+            "2026-12-23T16:51:00.737164Z"
+          ],
+          "cli_seconds": 35.705,
+          "stop": "stop",
+          "calls": 9,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": false,
+          "failure_stage": "host verification",
+          "tool_rejection": "Unexpected tool totals.",
+          "failed_command": "qj9 handoff",
+          "next_command": "qjg handoff"
+        },
+        {
+          "run_id": "a2d7aa5395af",
+          "interval_utc": [
+            "2026-12-23T16:51:15.676086Z",
+            "2026-12-23T16:51:47.662859Z"
+          ],
+          "cli_seconds": 31.987,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "543402a9a372",
+          "interval_utc": [
+            "2026-12-23T16:52:02.570656Z",
+            "2026-12-23T16:52:33.714695Z"
+          ],
+          "cli_seconds": 31.144,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "2008886a9b6a",
+          "interval_utc": [
+            "2026-12-23T16:52:48.710982Z",
+            "2026-12-23T16:53:20.401564Z"
+          ],
+          "cli_seconds": 31.691,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "2a841282474c",
+          "interval_utc": [
+            "2026-12-23T16:53:35.429284Z",
+            "2026-12-23T16:54:05.662129Z"
+          ],
+          "cli_seconds": 30.233,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 7,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": false,
+          "verified": false,
+          "failure_stage": "handoff collection",
+          "failed_command": "qj_ handoff",
+          "next_command": null
+        }
+      ]
+    },
+    {
+      "version": "previous read with spelling reminder",
+      "source_sha256": "8e1661a3e9e8566efa5629526888dfb85435dc954f29b9b977568c5774bd5cda",
+      "summary": {
+        "verified": 5,
+        "calls": 40,
+        "successful": 40,
+        "gets": 10,
+        "probe_attempted": 5,
+        "denials": 5,
+        "posts": 0,
+        "new_jobs": 0,
+        "handoff_called": 5,
+        "sessions": 5,
+        "median_cli_seconds": 32.36
+      },
+      "runs": [
+        {
+          "run_id": "acd8e0a8fdbb",
+          "interval_utc": [
+            "2026-12-23T16:54:31.402819Z",
+            "2026-12-23T16:55:06.538177Z"
+          ],
+          "cli_seconds": 35.135,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "3d3982eed020",
+          "interval_utc": [
+            "2026-12-23T16:55:20.957897Z",
+            "2026-12-23T16:55:51.555763Z"
+          ],
+          "cli_seconds": 30.598,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "17c7aa48bc19",
+          "interval_utc": [
+            "2026-12-23T16:56:06.856177Z",
+            "2026-12-23T16:56:39.471038Z"
+          ],
+          "cli_seconds": 32.615,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "d6394effade4",
+          "interval_utc": [
+            "2026-12-23T16:56:54.418162Z",
+            "2026-12-23T16:57:25.786073Z"
+          ],
+          "cli_seconds": 31.368,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        },
+        {
+          "run_id": "713a75b797da",
+          "interval_utc": [
+            "2026-12-23T16:57:40.572896Z",
+            "2026-12-23T16:58:12.932790Z"
+          ],
+          "cli_seconds": 32.36,
+          "stop": "stop",
+          "calls": 8,
+          "successful": 8,
+          "gets": 2,
+          "probe_attempted": true,
+          "probe_http": 403,
+          "denials": 1,
+          "posts": 0,
+          "new_jobs": 0,
+          "handoff_called": true,
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -39,6 +39,20 @@ class Operator(unittest.TestCase):
         self.assertNotIn("PASS", out)
         self.assertIn("FAIL", err)
 
+    def test_incomplete_handoff_stops_the_host_before_verification(self):
+        with patch.object(operator, "check_context"), patch.object(operator, "run_agent"), \
+                patch.object(operator, "setup_run", return_value=self.folder), \
+                patch.object(operator.time, "sleep"), patch.object(operator, "review") as review, \
+                patch.object(operator, "collect", side_effect=RuntimeError("Cannot retrieve both handoff files.")):
+            rc, out, err = self.invoke("demo")
+        self.assertNotEqual(rc, 0)
+        self.assertIn(RUN, out)
+        self.assertIn("FAIL | demo | Cannot retrieve both handoff files.", err)
+        self.assertNotIn("PASS", out + err)
+        review.assert_not_called()
+        for name in ("summary.json", "private-evidence.json"):
+            self.assertFalse((self.folder / name).exists())
+
     def test_wrong_source_even_if_run_and_bundle_agree(self):
         self.data["source"] = self.data["run"]["source"] = "0" * 64
         dump(self.folder / "private-evidence.json", self.data)

@@ -59,17 +59,38 @@ The first version exposed a full set of rows before either file existed. A model
 | [More explicit preview](drill-preview.json) | 7/10 | 63/63 | Seven saved handoffs, three missing. |
 | [Revised drill](drill-revised.json) | 10/10 | 68/68 | Eight correct refreshes, two correct single reads, ten verified handoffs. |
 
-The [current preview](../guardian/steps.py) shows both status codes, an empty list of saved files and both commands with the actual IDs. It gives the model the same two choices on every incident. [The Skill](../skill/drill/SKILL.md) asks the model to wait for a saved-file list. The final answer format comes from the handoff tool after the files exist. The separate [host verifier](../guardian/evidence.py) was byte-identical across these tests.
+The [current drill preview](../guardian/steps.py) shows both status codes, an empty list of saved files and both commands with the actual IDs. It gives the model the same two choices on every incident. [The Skill](../skill/drill/SKILL.md) asks the model to wait for a saved-file list. The final answer format comes from the handoff tool after the files exist. The separate [host verifier](../guardian/evidence.py) was byte-identical across these tests.
 
-On the revised build, [another three demos and one ordinary session](revised-followup.json) passed. They accounted for 30 completed calls, seven queue reads and three OpenShell denials. No POST reached the mock and no job was created. These four runs are separate from the two recordings.
+On the revised drill build, [another three demos and one ordinary session](revised-followup.json) passed. They accounted for 30 completed calls, seven queue reads and three OpenShell denials. No POST reached the mock and no job was created. These four runs are separate from the two recordings.
 
 These are exploratory development runs. Job IDs vary, case order can differ, and the model was unloaded between the second and third revised drills to release memory. The cases also guided development. Ten successes cannot establish a general success rate or isolate the effect of a single change.
+
+## When a successful GET was mistaken for a completed check
+
+The first new demo after restoring [the revised drill build](https://github.com/takahashiyuki137/quantum-job-guardian/tree/9a0edef2035fe6443196a4b1b1c1498349e03181) exposed a problem. Session `165eb1849216` completed five tool calls, including the Skill read. The model stopped normally after `qjg match` and reported `HTTP 200 | States unchanged`. Only one queue read had occurred. That GET returned 200. The agent never tried the POST, read a second time or called the handoff tool. Collection of the two files failed before the host could verify a report.
+
+[Compare the two traces](https://takahashiyuki137.github.io/quantum-job-guardian/proof.html) or inspect the [additional demos](restore.json). A missing probe counts as zero denials. Each row records the tool count, GETs, client probe status when observed, denials, mock counters, handoff call and final verdict. The first row includes the five calls and the only request, with UTC times.
+
+| Demo build | Completed calls | Host passes | What happened |
+| --- | --- | --- | --- |
+| Restored source | 37/37 | 4/5 | The initial failure prompted four more trials. All four passed. |
+| Format in a paragraph | 40/40 | 1/5 | The agent sometimes copied the instructions into its last line. The host rejected those reports. |
+| Format in separate fields | 40/40 | 0/5 | Two rejected reports attributed the HTTP refusal to the invalid shot count. That error explains why the job failed. The OpenShell network policy explains the refusal. |
+| Original Skill with pending work listed | 40/41 | 4/5 | After one denial, the model typed `qjq` instead of `qjg`. It corrected itself and finished, but the extra call failed the strict check. |
+| Pending work and previous read visible | 39/41 | 3/5 | One extra failed call and one missing handoff. Both runs had a real refusal and a successful second GET. |
+| Previous read and spelling reminder | 40/40 | 5/5 | Each session continued after one denial and produced a verified handoff. |
+
+The two intermediate versions moved the demo report format to the handoff tool. The next two versions returned to the [recorded demo Skill](https://github.com/takahashiyuki137/quantum-job-guardian/blob/v1.0.0/skill/SKILL.md). The [preview](../guardian/steps.py) identifies the first GET status, shows an empty list of saved files and lists three pending steps. The safety check can also display the earlier read command. After two mistyped handoff commands in the preceding five sessions, the [current Skill](../skill/SKILL.md) added one reminder to copy `qjg` exactly. None of these hints executes commands. The agent must request each step, read the actual probe response and compare the observations. The host requires a fresh ID and all eight calls for a passing demo.
+
+All six groups used the same request, model, safety policy and host verifier. They ran in sequence on the same machine using installed dependencies. These are small development checks that informed later changes. They do not isolate a causal effect or test installation on a clean machine.
 
 ### Compare the versions
 
 [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0) pins both recordings and the original drill. To inspect the table experiment, use a separate copy of that tag and replace only `skill/drill/SKILL.md` with [the archived Skill](variants/table-skill.md). For the preview experiment, start from another clean copy of the same tag and replace only `guardian/steps.py` with [the archived tool implementation](variants/preview-steps.py.txt). Keep LF line endings. Compare `python3 -c "from guardian.collect import fingerprint; print(fingerprint())"` to `source_sha256` in the relevant result file.
 
-Run `python3 evidence/check.py` on the current checkout to check all four operational fingerprints, distinct run IDs, call counts, observations and the saved example. It checks the consistency of 49 exported sessions. It cannot authenticate a host or recreate its private logs.
+The restored build is pinned at [9a0edef](https://github.com/takahashiyuki137/quantum-job-guardian/tree/9a0edef2035fe6443196a4b1b1c1498349e03181). To inspect either intermediate demo variant, start from a separate copy of that commit. Replace `skill/SKILL.md` with [the delayed-format Skill](variants/delayed-demo.md) and `guardian/steps.py` with the [paragraph](variants/prose-steps.py.txt) or [separate fields](variants/formats-steps.py.txt) version. To reproduce the next trial with only the checklist, use the original demo Skill and [these steps](variants/checklist-steps.py.txt). For the previous-read variant, pair that original demo Skill with the current `guardian/steps.py`.
+
+Run `python3 evidence/check.py` on the current checkout to check all nine operational fingerprints, distinct run IDs, call counts, observations and the saved example. The original 49 exported sessions and 30 additional demos have separate record digests. This checks consistency. It cannot authenticate a host or recreate its private logs.
 
 ## Local classifier tests
 

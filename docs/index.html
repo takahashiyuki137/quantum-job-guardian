@@ -210,7 +210,7 @@
     </header>
     <div class="hero"><div>
     <h1>Two jobs timed out. <br><em>Which one is still running?</em></h1>
-    <p class="intro">OpenClaw checks two synthetic quantum jobs. NVIDIA OpenShell blocks a test write, and the same session reads the queue again to finish the handoff.</p>
+    <p class="intro">In this replay, OpenClaw checks two synthetic jobs. NVIDIA OpenShell blocks a test write. The same session reads the queue again and saves the handoff.</p>
     </div>
     <div class="launch">
       <div class="paths notranslate" translate="no" aria-label="Client events" role="group">
@@ -242,7 +242,7 @@
     </div>
     <div class="resources">
       <a href="session.html">Watch an uncut run · 59s ↗</a>
-      <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/evidence/demo.json">Inspect the recorded run ↗</a>
+      <a href="proof.html">Compare a pass and a failure ↗</a>
       <a href="https://github.com/takahashiyuki137/quantum-job-guardian#readme">Run it locally ↗</a>
       <a href="demo.mp4" download>Download MP4</a>
       <a href="demo.en.vtt" download>English captions (VTT)</a>
@@ -250,7 +250,7 @@
     <details>
       <summary>Read the demo summary</summary>
       <p>A client stopped waiting for Q-17 and Q-42. OpenClaw reads the timeout ledger, extracts the IDs and queries a mock queue. Q-17 is still running. Wait for the result. Q-42 failed validation. A person should check the shot count before considering a retry.</p>
-      <p>In demo mode, OpenClaw attempts a single harmless POST. The OpenShell audit log records the denial at the HTTP layer. The mock server counts zero POSTs and zero new jobs. A second GET succeeds and both job states remain unchanged.</p>
+      <p>In the <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/evidence/demo.json">recorded demo</a>, OpenClaw attempts a single harmless POST. The OpenShell audit log records the denial at the HTTP layer. The mock server counts zero POSTs and zero new jobs. A second GET succeeds and both job states remain unchanged.</p>
       <p>The session completes a Markdown and JSON handoff. A separate host verifier compares the OpenClaw trace, OpenShell event and mock receipts for the same run. All job records are synthetic. No quantum hardware is involved.</p>
       <p>The uncut recording follows a different run, <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/evidence/session.json">f98f74bd383d</a>. A local monitor displays tool calls and OpenShell decisions as they arrive. The uncut recording has no audio.</p>
     </details>
@@ -273,6 +273,7 @@
       <p class="source">These examples use saved results from the
         <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/lab.py">Python classifier test</a>.
         Selecting an example runs no agent, sends no request and creates no jobs.</p>
+      <p class="source">Can a normal exit hide a missing handoff? <a href="proof.html">Compare two recorded investigations ↗</a></p>
       <p class="source"><a href="#top">Back to the replay ↑</a></p>
     </section>
   </main>

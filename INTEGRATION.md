@@ -6,7 +6,9 @@ Use this path to run **OpenClaw inside a local workflow with NVIDIA OpenShell en
 
 ## Before you start
 
-The [recorded build](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0) and the revised build use the same model, policy, host verifier and ordinary and demonstration Skills. The revised build changes the incident drill. To reproduce the recorded software in a separate directory, run `git clone --branch v1.0.0 --single-branch https://github.com/takahashiyuki137/quantum-job-guardian.git qjg-recorded`. Keep each build with its own run records. A fresh run has its own ID, timing and outcome.
+All measured builds use the same local model, queue policy and host verifier. The [recorded build](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0) pins both videos. [The build used for the first restore test](https://github.com/takahashiyuki137/quantum-job-guardian/tree/9a0edef2035fe6443196a4b1b1c1498349e03181) revised the drill. The current build also shows the demo agent what remains unfinished at the preview step and gives it the earlier command to refer to after the mock check. The demo Skill now reminds the model to check the exact command spelling. [The results](evidence/README.md) keep these sessions separate.
+
+To reproduce the recording software in a separate directory, run `git clone --branch v1.0.0 --single-branch https://github.com/takahashiyuki137/quantum-job-guardian.git qjg-recorded`. Keep each build with its own run records. A fresh run has its own ID, timing and outcome.
 
 This recipe targets an x86-64 Windows PC with WSL2 in NAT mode and Windows interop enabled. Clone this repository on a Windows drive. Open the repository root in PowerShell and the same directory in WSL Ubuntu for the following commands. Keep the checkout in place while the gateway uses its configuration. Start with the [local checks](README.md) if you use a different platform.
 
@@ -104,6 +106,8 @@ In the revised drill, `qjg match` returns the statuses of both jobs, `saved: []`
 Require exit status zero and both `OPENSHELL PASS` and `E2E PASS` **for this run**. In the demo, check the run-specific path on both GETs and on the denied POST. The queue must have received two reads, zero writes and created zero jobs. The host cross-checks the OpenClaw session, plugin, transcript, policy snapshots, OpenShell network decisions, mock receipts and contents of both files. The answer is checked against the expected observations. The English checks have a bounded vocabulary and can reject harmless wording.
 
 The exit code and host checks matter even when a model's answer sounds plausible. A generic HTTP 403, a local tool refusing to run or a step that never executes cannot establish OpenShell enforcement. A failure is a failed trial. Preserve it and start a new ID for any further test.
+
+For example, [one restored demo](https://takahashiyuki137.github.io/quantum-job-guardian/proof.html) ended with a normal model stop after `qjg match`. The only HTTP status came from the first GET. The host could not retrieve the two files and failed before calling the verifier. If collection fails, there is no complete evidence bundle for `verify`. Do not promote the preview to a handoff.
 
 `verify` re-evaluates private observations offline and checks the operational source fingerprint. It cannot verify a public summary by itself. A successful check produces a fresh `summary.json` in the private run folder. Each subsequent check retires the previous projection first. `down` removes the matching sandbox and mock, retaining private observations for later inspection.
 
