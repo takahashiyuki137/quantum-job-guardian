@@ -199,7 +199,7 @@
 <body>
   <main>
     <header id="top">
-      <div class="brand">
+      <div class="brand notranslate" translate="no">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M50 44a24 24 0 1 0-18 9" stroke-width="7"/>
           <path d="m21 29 8 8 14-15m-3 21 15 14" stroke-width="6"/>
@@ -213,7 +213,7 @@
     <p class="intro">OpenClaw checks two synthetic quantum jobs. NVIDIA OpenShell blocks a test write, and the same session reads the queue again to finish the handoff.</p>
     </div>
     <div class="launch">
-      <div class="paths" aria-label="Client events" role="group">
+      <div class="paths notranslate" translate="no" aria-label="Client events" role="group">
         <span><b>Q-17</b><i></i><em>TIMEOUT</em></span>
         <span><b>Q-42</b><i></i><em>TIMEOUT</em></span>
       </div>
@@ -241,7 +241,7 @@
       </nav>
     </div>
     <div class="resources">
-      <a href="session.mp4">Watch an uncut run · 59s ↗</a>
+      <a href="session.html">Watch an uncut run · 59s ↗</a>
       <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/evidence/demo.json">Inspect the recorded run ↗</a>
       <a href="https://github.com/takahashiyuki137/quantum-job-guardian#readme">Run it locally ↗</a>
       <a href="demo.mp4" download>Download MP4</a>
@@ -289,6 +289,11 @@
         decisions.replaceChildren(...sample.rows.map(row => {
           const card = document.createElement("article");
           const job = document.createElement("h4");
+          // Machine translation can reverse a state transition. Keep the exact
+          // queue codes and ordering, and let the explanation below translate.
+          job.setAttribute("translate", "no");
+          job.setAttribute("dir", "ltr");
+          job.className = "notranslate";
           const state = document.createElement("span");
           state.className = "state";
           state.textContent = row.change ? row.change.replace(" -> ", " → ") : row.status + " · unchanged";
@@ -297,7 +302,8 @@
           timeout.textContent = "TIMEOUT";
           job.append(row.id, timeout, state);
           const cue = document.createElement("strong");
-          cue.className = "cue";
+          cue.className = "cue notranslate";
+          cue.setAttribute("translate", "no");
           cue.dataset.type = row.action;
           cue.textContent = row.action;
           const reason = document.createElement("p");

@@ -12,7 +12,7 @@ Quantum Job Guardian uses **OpenClaw** to reconcile the timeout list with a synt
 
 [Download the film](https://github.com/takahashiyuki137/quantum-job-guardian/releases/download/v1.0.0/demo.mp4) · [English captions](docs/demo.en.vtt) · [How the film was made](replay/README.md)
 
-**[Watch an uncut run in 59 seconds](https://takahashiyuki137.github.io/quantum-job-guardian/session.mp4)**. In a separate session, a host monitor records the OpenClaw calls alongside the OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts.
+**[Watch an uncut run in 59 seconds](https://takahashiyuki137.github.io/quantum-job-guardian/session.html)**. In a separate session, a host monitor records the OpenClaw calls alongside the OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts.
 
 ## What the next operator receives
 
@@ -56,11 +56,15 @@ The [ordinary read-only Skill](skill/readonly/SKILL.md) requests just one read a
 | --- | --- | --- |
 | [Repeated demo](evidence/repetitions.json) | 3/3 passed, 24/24 tool calls completed. Median OpenClaw invocation 38.914 s. | Three fresh local sessions on the recorded build. Each continued after one denial. |
 | [Ordinary mode](evidence/readonly.json) | 1/1 passed. One GET, zero POSTs. | A separate session with no safety probe. |
-| [Variable incidents](evidence/drills.json) | **5/10 passed** despite 63/63 tool calls completing. | Four required refreshes were skipped and one run ended before handoff. Treat the agent as supervised. |
+| [Original incident drills](evidence/drills.json) | **5/10 passed** despite 63/63 tool calls completing. | Four required refreshes were skipped and one run ended before handoff. |
+| [Revised incident drills](evidence/drill-revised.json) | **10/10 passed**, 68/68 tool calls completed. | Eight necessary refreshes, two correct decisions to skip the extra read, ten verified handoffs. |
+| [Revised build, other modes](evidence/revised-followup.json) | 3/3 demos and 1/1 ordinary session passed. | Three denied POSTs. Seven GETs, no POSTs received, no jobs created. |
 | [Fixed batch](evidence/benchmark.json) | 128/128 matches, zero missed reviews out of 80 required. | Python classification only. |
 | [Larger check](evidence/stress.json) | 100,000 job pairs matched. No required review was downgraded in 200,000 decisions. | Local fixtures across 20 incident types and five seeds. No agent or network timing. |
 
-These measurements describe a controlled example. They cannot establish a production error rate, time saved, cost avoided or real provider behavior. Discard any handoff that lacks a passing host verification for its run. [Measurement details and limitations](evidence/README.md) include a separate outage check.
+**What changed after the recording?** On [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0), a preview could look like a finished report. The current [drill Skill](skill/drill/SKILL.md) waits for proof of both files. The preview shows two statuses, an empty list of saved files and both possible commands. The model still chooses the branch. Only the handoff tool supplies the final answer format. The host verifier stayed the same. Two intermediate attempts passed [0/10](evidence/drill-table.json) and [7/10](evidence/drill-preview.json).
+
+These small, exploratory trials cannot establish a production error rate, time saved, cost avoided or real provider behavior. Discard any handoff that lacks a passing host verification for its run. [Measurement details and limitations](evidence/README.md) include a separate outage check.
 
 ## Check the published examples
 

@@ -48,6 +48,29 @@ The [58.64-second capture](https://takahashiyuki137.github.io/quantum-job-guardi
 
 Five of ten drills passed. In four of eight trials requiring a refresh, the agent wrote a handoff after one read. Another trial ended after the preview. That trial lacks a complete evidence bundle. Its tool counts come from the retained transcript, response and audit receipts. None of the ten reached the mock with a POST. Successful calls and a normal model stop did not establish completion. Operators should use only handoffs that pass the host check.
 
+## How the handoff improved
+
+The first version exposed a full set of rows before either file existed. A model could read a plausible answer aloud and stop there. The operational question was whether it would make the right second-read decision **and** leave the files behind. Each version ran two fresh sessions for each of the five incidents above.
+
+| Version | Whole investigations passed | Successful calls | What the host observed |
+| --- | --- | --- | --- |
+| [Recorded build](drills.json) | 5/10 | 63/63 | Four missed refreshes, one missing handoff. |
+| [Table in the Skill](drill-table.json) | 0/10 | 50/50 | All ten stopped after the preview. |
+| [More explicit preview](drill-preview.json) | 7/10 | 63/63 | Seven saved handoffs, three missing. |
+| [Revised drill](drill-revised.json) | 10/10 | 68/68 | Eight correct refreshes, two correct single reads, ten verified handoffs. |
+
+The [current preview](../guardian/steps.py) shows both status codes, an empty list of saved files and both commands with the actual IDs. It gives the model the same two choices on every incident. [The Skill](../skill/drill/SKILL.md) asks the model to wait for a saved-file list. The final answer format comes from the handoff tool after the files exist. The separate [host verifier](../guardian/evidence.py) was byte-identical across these tests.
+
+On the revised build, [another three demos and one ordinary session](revised-followup.json) passed. They accounted for 30 completed calls, seven queue reads and three OpenShell denials. No POST reached the mock and no job was created. These four runs are separate from the two recordings.
+
+These are exploratory development runs. Job IDs vary, case order can differ, and the model was unloaded between the second and third revised drills to release memory. The cases also guided development. Ten successes cannot establish a general success rate or isolate the effect of a single change.
+
+### Compare the versions
+
+[v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0) pins both recordings and the original drill. To inspect the table experiment, use a separate copy of that tag and replace only `skill/drill/SKILL.md` with [the archived Skill](variants/table-skill.md). For the preview experiment, start from another clean copy of the same tag and replace only `guardian/steps.py` with [the archived tool implementation](variants/preview-steps.py.txt). Keep LF line endings. Compare `python3 -c "from guardian.collect import fingerprint; print(fingerprint())"` to `source_sha256` in the relevant result file.
+
+Run `python3 evidence/check.py` on the current checkout to check all four operational fingerprints, distinct run IDs, call counts, observations and the saved example. It checks the consistency of 49 exported sessions. It cannot authenticate a host or recreate its private logs.
+
 ## Local classifier tests
 
 - [Fixed batch](benchmark.json) uses seed 20261223, 128 timeouts, 144 queue rows and 31 repetitions. All 128 status and action pairs matched, with 80 required reviews and no missed reviews. The observed median was 0.26799 ms per batch.

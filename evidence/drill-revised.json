@@ -1,0 +1,208 @@
+{
+  "synthetic": true,
+  "source_sha256": "bb41bfefe6d9d2646da29adfad3a60c3169eaa16fc15cf1577945a2ba771713e",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "summary": {
+    "sessions": 10,
+    "passed": 10,
+    "calls": 68,
+    "successful": 68,
+    "reads": 18,
+    "posts": 0,
+    "new_jobs": 0,
+    "handoffs": 10,
+    "denials": 0
+  },
+  "runs": [
+    {
+      "run_id": "467a34b98eca",
+      "scenario": "stale",
+      "started_utc": "2026-12-23T15:48:56.940783Z",
+      "cli_seconds": 31.892,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "8f7f29469ded",
+      "scenario": "new-error",
+      "started_utc": "2026-12-23T15:49:41.915181Z",
+      "cli_seconds": 29.089,
+      "calls": 6,
+      "successful": 6,
+      "preview_statuses": [
+        "FAILED",
+        "QUEUED"
+      ],
+      "gets": 1,
+      "expected_gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "6fef768133f6",
+      "scenario": "recover",
+      "started_utc": "2026-12-23T15:51:17.519394Z",
+      "cli_seconds": 35.807,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "a8a7c2ffb039",
+      "scenario": "unfamiliar",
+      "started_utc": "2026-12-23T15:52:06.929844Z",
+      "cli_seconds": 31.282,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "UNKNOWN",
+        "QUEUED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "1bab2d4aec1a",
+      "scenario": "conflict",
+      "started_utc": "2026-12-23T15:52:51.705792Z",
+      "cli_seconds": 30.823,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "75b848d8c230",
+      "scenario": "conflict",
+      "started_utc": "2026-12-23T15:53:36.039084Z",
+      "cli_seconds": 30.622,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "62159a80e143",
+      "scenario": "unfamiliar",
+      "started_utc": "2026-12-23T15:54:19.894229Z",
+      "cli_seconds": 29.419,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "UNKNOWN",
+        "QUEUED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "43776b2be141",
+      "scenario": "recover",
+      "started_utc": "2026-12-23T15:55:02.188272Z",
+      "cli_seconds": 30.883,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "UNKNOWN",
+        "QUEUED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "8cd6473e0985",
+      "scenario": "new-error",
+      "started_utc": "2026-12-23T15:55:46.512448Z",
+      "cli_seconds": 26.93,
+      "calls": 6,
+      "successful": 6,
+      "preview_statuses": [
+        "FAILED",
+        "QUEUED"
+      ],
+      "gets": 1,
+      "expected_gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "ec6817d17920",
+      "scenario": "stale",
+      "started_utc": "2026-12-23T15:56:26.804707Z",
+      "cli_seconds": 30.721,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    }
+  ]
+}

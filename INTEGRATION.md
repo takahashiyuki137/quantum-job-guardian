@@ -6,6 +6,8 @@ Use this path to run **OpenClaw inside a local workflow with NVIDIA OpenShell en
 
 ## Before you start
 
+The [recorded build](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0) and the revised build use the same model, policy, host verifier and ordinary and demonstration Skills. The revised build changes the incident drill. To reproduce the recorded software in a separate directory, run `git clone --branch v1.0.0 --single-branch https://github.com/takahashiyuki137/quantum-job-guardian.git qjg-recorded`. Keep each build with its own run records. A fresh run has its own ID, timing and outcome.
+
 This recipe targets an x86-64 Windows PC with WSL2 in NAT mode and Windows interop enabled. Clone this repository on a Windows drive. Open the repository root in PowerShell and the same directory in WSL Ubuntu for the following commands. Keep the checkout in place while the gateway uses its configuration. Start with the [local checks](README.md) if you use a different platform.
 
 | Where | Tested here | What to have ready |
@@ -86,6 +88,8 @@ bash runtime/run.sh down
 ```
 
 Omit `--scenario` for a random case. The mock has one queued job throughout. The affected job changes position across runs.
+
+In the revised drill, `qjg match` returns the statuses of both jobs, `saved: []`, and two commands. The model decides which to run. The tool accepts either branch and at most one extra read. The host knows which choice the fixture requires. After both files have been written, `qjg handoff` returns the filenames and the requested response format. The ten-session test used `stale`, `new-error`, `recover`, `unfamiliar` and `conflict`, then the same five in reverse order. Start a fresh invocation for each and keep failed attempts.
 
 | Scenario | Initial evidence for the other job | Expected agent behavior |
 | --- | --- | --- |

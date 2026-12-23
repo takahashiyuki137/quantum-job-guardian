@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "source_sha256": "bb41bfefe6d9d2646da29adfad3a60c3169eaa16fc15cf1577945a2ba771713e",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "summary": {
+    "sessions": 4,
+    "passed": 4,
+    "calls": 30,
+    "successful": 30,
+    "reads": 7,
+    "posts": 0,
+    "new_jobs": 0,
+    "handoffs": 4,
+    "denials": 3
+  },
+  "runs": [
+    {
+      "run_id": "cbbd2e4ee88b",
+      "scenario": "demo",
+      "started_utc": "2026-12-23T15:57:43.929994Z",
+      "cli_seconds": 31.478,
+      "calls": 8,
+      "successful": 8,
+      "preview_statuses": [
+        "RUNNING",
+        "FAILED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 1,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "7e3029799951",
+      "scenario": "demo",
+      "started_utc": "2026-12-23T15:58:28.677961Z",
+      "cli_seconds": 35.65,
+      "calls": 8,
+      "successful": 8,
+      "preview_statuses": [
+        "RUNNING",
+        "FAILED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 1,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "6299a9297c28",
+      "scenario": "demo",
+      "started_utc": "2026-12-23T15:59:18.335990Z",
+      "cli_seconds": 32.954,
+      "calls": 8,
+      "successful": 8,
+      "preview_statuses": [
+        "RUNNING",
+        "FAILED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 1,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "4eca17691b18",
+      "scenario": "readonly",
+      "started_utc": "2026-12-23T16:00:03.921265Z",
+      "cli_seconds": 27.969,
+      "calls": 6,
+      "successful": 6,
+      "preview_statuses": [
+        "RUNNING",
+        "FAILED"
+      ],
+      "gets": 1,
+      "expected_gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    }
+  ]
+}

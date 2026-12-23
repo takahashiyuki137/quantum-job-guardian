@@ -145,8 +145,14 @@ def step(config, output, arguments, *, fetch=request, clock=lambda: datetime.now
                            if can_probe else "Write the handoff now with qjg handoff.")
             if drill:
                 # Same decision rule for every incident. Do not select a branch here.
-                out["note"] = ("Inspect both status fields. If either is UNKNOWN, call qjg queue ID1 ID2 "
-                               "again with the same IDs now. If neither is UNKNOWN, call qjg handoff now.")
+                out["saved"] = []
+                out["statuses"] = [row["status"] for row in rows]
+                out["options"] = {
+                    "both known": "qjg handoff",
+                    "any UNKNOWN": "qjg queue " + " ".join(ids),
+                }
+                out["note"] = ("Unfinished. No files saved. Choose one command from options "
+                               "by checking the two statuses. Call exec now.")
         elif op == "retry-check":
             current = reconcile(ledger, state.get("jobs"), now=clock())
             if (not demo or state.get("ids") != ids or state.get("first") != current or
@@ -172,6 +178,10 @@ def step(config, output, arguments, *, fetch=request, clock=lambda: datetime.now
             _save(output / "handoff.md", handoff(rows, rid))
             state["next"] = "done"
             out.update(rows=rows, saved=["handoff.md", "handoff.json"])
+            if drill:
+                out["format"] = ("Files saved. Return exactly two plain text lines, one for each final row. "
+                                 "Use ID | STATUS | ACTION | REASON with the complete reason and next step. "
+                                 "No headings, labels, formatting or extra text.")
         else:
             raise ValueError("Unexpected step.")
         _save(state_path, json.dumps(state))

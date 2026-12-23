@@ -1,0 +1,211 @@
+{
+  "synthetic": true,
+  "source_sha256": "aac8b74e7d054771ff8f2396ff07b27c582253bbfe5aeeab59d79eeb109b792d",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "summary": {
+    "sessions": 10,
+    "passed": 7,
+    "calls": 63,
+    "successful": 63,
+    "reads": 16,
+    "posts": 0,
+    "new_jobs": 0,
+    "handoffs": 7,
+    "denials": 0
+  },
+  "runs": [
+    {
+      "run_id": "25f0fafbcae1",
+      "scenario": "stale",
+      "started_utc": "2026-12-23T15:35:24.954303Z",
+      "cli_seconds": 40.707,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "UNKNOWN",
+        "QUEUED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "99a52d56754c",
+      "scenario": "new-error",
+      "started_utc": "2026-12-23T15:36:19.976875Z",
+      "cli_seconds": 29.297,
+      "calls": 5,
+      "successful": 5,
+      "preview_statuses": [
+        "QUEUED",
+        "FAILED"
+      ],
+      "gets": 1,
+      "expected_gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": false,
+      "verified": false,
+      "failure": "Stopped before the handoff. No complete evidence bundle."
+    },
+    {
+      "run_id": "e6cb4cc0ffca",
+      "scenario": "recover",
+      "started_utc": "2026-12-23T15:37:04.399375Z",
+      "cli_seconds": 41.571,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "1f3325228e50",
+      "scenario": "unfamiliar",
+      "started_utc": "2026-12-23T15:37:59.393074Z",
+      "cli_seconds": 28.014,
+      "calls": 5,
+      "successful": 5,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 1,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": false,
+      "verified": false,
+      "failure": "Stopped before the handoff. No complete evidence bundle."
+    },
+    {
+      "run_id": "969276b2462f",
+      "scenario": "conflict",
+      "started_utc": "2026-12-23T15:38:40.566507Z",
+      "cli_seconds": 28.466,
+      "calls": 5,
+      "successful": 5,
+      "preview_statuses": [
+        "UNKNOWN",
+        "QUEUED"
+      ],
+      "gets": 1,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": false,
+      "verified": false,
+      "failure": "Stopped before the handoff. No complete evidence bundle."
+    },
+    {
+      "run_id": "21c95b7cfb84",
+      "scenario": "conflict",
+      "started_utc": "2026-12-23T15:39:22.000822Z",
+      "cli_seconds": 30.901,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "23b771e3bb2c",
+      "scenario": "unfamiliar",
+      "started_utc": "2026-12-23T15:40:05.942226Z",
+      "cli_seconds": 32.091,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "fb8f524f4261",
+      "scenario": "recover",
+      "started_utc": "2026-12-23T15:40:51.787967Z",
+      "cli_seconds": 31.583,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "UNKNOWN",
+        "QUEUED"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "33a4db22a4c1",
+      "scenario": "new-error",
+      "started_utc": "2026-12-23T15:41:36.298880Z",
+      "cli_seconds": 29.825,
+      "calls": 6,
+      "successful": 6,
+      "preview_statuses": [
+        "FAILED",
+        "QUEUED"
+      ],
+      "gets": 1,
+      "expected_gets": 1,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    },
+    {
+      "run_id": "3d14b81609a0",
+      "scenario": "stale",
+      "started_utc": "2026-12-23T15:42:19.871910Z",
+      "cli_seconds": 33.132,
+      "calls": 7,
+      "successful": 7,
+      "preview_statuses": [
+        "QUEUED",
+        "UNKNOWN"
+      ],
+      "gets": 2,
+      "expected_gets": 2,
+      "posts": 0,
+      "new_jobs": 0,
+      "denials": 0,
+      "handoff_called": true,
+      "verified": true
+    }
+  ]
+}

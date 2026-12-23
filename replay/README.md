@@ -29,6 +29,8 @@ The [stage](stage.js) is driven by cue data. [frames.py](frames.py) steps its an
 
 ## Record a new integration run
 
+The [uncut player](https://takahashiyuki137.github.io/quantum-job-guardian/session.html) uses a still from 50 seconds into the original `session.mp4`. The recording retains the two opening frames while the monitor initialized. To extract the same poster from a local copy, use `ffmpeg -ss 50 -i session.mp4 -frames:v 1 -q:v 2 -map_metadata -1 -update 1 session-poster.jpg`.
+
 The separate [session monitor](live.html) uses actual events as they arrive. It has no playback mode. After [setting up the isolated integration](../INTEGRATION.md), leave the bridge, model and gateway running. Close previous runs first. In Windows PowerShell with Playwright and Edge available, run the following from the checkout.
 
 ```powershell

@@ -94,6 +94,15 @@ class Drills(unittest.TestCase):
                     call("queue", *ids)
                     observation = call("match")
                     prompts.add(observation["note"])
+                    self.assertEqual(observation["statuses"], [row["status"] for row in observation["rows"]])
+                    self.assertEqual(observation["saved"], [])
+                    self.assertEqual(observation["options"], {
+                        "both known": "qjg handoff",
+                        "any UNKNOWN": "qjg queue " + " ".join(ids),
+                    })
+                    self.assertNotIn("format", observation)
+                    for suffix in ("md", "json"):
+                        self.assertFalse((Path(d) / f"handoff.{suffix}").exists())
                     with self.assertRaises(ValueError):
                         call("retry-check", "Q-42")
                     if refresh:
@@ -101,6 +110,10 @@ class Drills(unittest.TestCase):
                         with self.assertRaises(ValueError):
                             call("queue", *ids)
                     response = call("handoff")
+                    self.assertIn("ID | STATUS | ACTION | REASON", response["format"])
+                    self.assertNotIn("options", response)
+                    for suffix in ("md", "json"):
+                        self.assertTrue((Path(d) / f"handoff.{suffix}").is_file())
                     self.assertEqual(len(reads), 2 if refresh else 1)
                     self.assertEqual(response["saved"], ["handoff.md", "handoff.json"])
                     for path in Path(d).glob("*.json"):

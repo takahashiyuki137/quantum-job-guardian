@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Watch one uncut OpenClaw session investigate two synthetic timeouts, encounter a denied write and finish a verified handoff.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Uncut session · Quantum Job Guardian</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink:#f2f6fa;
+      --muted:#bed0dc;
+      --line:#31434f;
+      --mint:#7ff7d2;
+      --amber:#ffd083;
+      --mono:Consolas,"Liberation Mono",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); font:400 1rem/1.5 system-ui,sans-serif; background:radial-gradient(ellipse 75% 34rem at 81% 0,#102c38,transparent),#09131c }
+    main { max-width:86rem; margin:auto; padding:0 clamp(1rem,4vw,4rem) 3rem }
+    a { color:var(--mint); text-decoration:underline #518e7b; text-underline-offset:.26em }
+    a:hover { text-decoration-color:currentColor }
+    :is(button,a,video):focus-visible { outline:3px solid var(--mint); outline-offset:4px }
+    header,.brand,.meta,.tools,.intro,.tip { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem }
+    header { border-bottom:1px solid var(--line); padding:.85rem 0 }
+    header a,.tools a,.tip a { display:inline-flex; align-items:center; min-height:44px; font-weight:600 }
+    .brand { gap:.5rem; font-size:clamp(1rem,2vw,1.35rem); font-weight:680; letter-spacing:-.04em; color:var(--ink); text-decoration:none }
+    .brand svg { width:1.85rem; color:var(--mint) }
+    p { color:var(--muted); margin:0 }
+    .intro { margin:clamp(1rem,2.3vw,2.5rem) 0 1.5rem; gap:1.15rem }
+    h1 { margin:0 0 .65rem; font-size:clamp(2rem,3.65vw,3.45rem); line-height:1.1; letter-spacing:-.05em; text-wrap:balance }
+    h1 em { color:var(--mint); font-style:normal }
+    .intro p { font-size:clamp(1rem,1.18vw,1.14rem); max-width:48rem }
+    h2,.key { font:700 .84rem/1.4 var(--mono); color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin:0 }
+    .key { display:block; margin-bottom:.55rem; color:var(--mint) }
+    code,time { font:500 .98em/1.35 var(--mono) }
+    button { cursor:pointer; color:var(--ink); font:600 1rem/1.3 system-ui,sans-serif; min-height:44px }
+    #start { display:flex; align-items:center; justify-content:center; gap:.65rem; background:var(--mint); color:#09221e; padding:.9rem 1.3rem; border:0; border-radius:.55rem }
+    #start:hover { background:#b0ffe6 }
+    .player { display:grid; grid-template-columns:minmax(0,1fr) clamp(18rem,25vw,22rem); gap:clamp(1rem,2vw,2rem) }
+    video { display:block; width:100%; aspect-ratio:16/9; background:#081117; border-radius:.7rem; outline:1px solid #415866; outline-offset:-1px }
+    .meta { margin-top:.6rem; color:var(--muted); font:.9rem/1.5 var(--mono) }
+    .meta span { color:var(--mint) }
+    .tools { padding:.4rem 0; justify-content:start; gap:.1rem 1.75rem }
+    nav h2 { margin:.2rem 0 .7rem }
+    .chapters { display:grid; gap:.5rem }
+    .chapters button { display:grid; grid-template-columns:auto 1fr; gap:.3rem .8rem; background:#10212d; border:1px solid var(--line); border-radius:.55rem; text-align:left; padding:.85rem .9rem; position:relative }
+    .chapters button:hover { border-color:#8aafbf }
+    .chapters button[aria-current] { border-color:var(--mark); background:#142c36; box-shadow:inset 3px 0 var(--mark) }
+    .chapters button { --mark:var(--mint) }
+    .chapters .deny { --mark:#ffac97 }
+    .chapters time { color:var(--muted); font-size:.94rem }
+    .chapters strong { color:var(--mark); font:700 1rem/1.3 var(--mono) }
+    .chapters small { grid-column:1/-1; font:400 .95rem/1.42 system-ui,sans-serif; color:var(--muted) }
+    .records { border-top:1px solid var(--line); margin-top:1.25rem; padding-top:1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,3vw,3rem) }
+    .records h2 { margin-bottom:.9rem }
+    .records p { max-width:58ch }
+    .records article { padding:.85rem 0; border-top:1px solid var(--line) }
+    h3 { font:650 1.12rem/1.5 var(--mono); margin:0 0 .25rem; color:var(--mint) }
+    article:last-of-type h3 { color:var(--amber) }
+    dl { margin:.8rem 0 0; font:500 .97rem/1.35 var(--mono) }
+    dl div { display:flex; justify-content:space-between; gap:.3rem 1rem; flex-wrap:wrap; border-top:1px solid var(--line); padding:.6rem 0 }
+    dt { color:var(--muted) }
+    dd { margin:0 }
+    .tip { margin-top:1.25rem; border-top:1px solid var(--line); padding-top:1rem }
+    @media(max-width:65rem) {
+      .player { grid-template-columns:minmax(0,1fr) }
+      .chapters { grid-template-columns:1fr 1fr }
+      .records { grid-template-columns:1fr }
+    }
+    @media(max-width:41rem) {
+      header { padding:.5rem 0; gap:0 .35rem }
+      .brand { gap:.3rem; font-size:1rem }
+      .brand svg { width:1.5rem }
+      header a:last-child { font-size:.9rem }
+      .intro { margin-bottom:1rem; gap:.9rem }
+      #start { width:100%; padding:.7rem }
+      .chapters { grid-template-columns:1fr }
+      .chapters button { padding:.7rem .85rem }
+      .meta { font-size:.85rem; gap:.2rem .5rem }
+      .tools { font-size:.9rem; gap:0 1.1rem }
+      .player { gap:.45rem }
+      .records { margin-top:1.4rem }
+    }
+    @media(max-width:23rem) {
+      header a:last-child { display:none }
+      .tools { gap:0 .75rem }
+      dl { font-size:.88rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="index.html" aria-label="Quantum Job Guardian home">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M50 44a24 24 0 1 0-18 9" stroke-width="7"/>
+          <path d="m21 29 8 8 14-15m-3 21 15 14" stroke-width="6"/>
+        </svg>
+        Quantum Job Guardian
+      </a>
+      <a href="index.html">← Overview</a>
+    </header>
+    <section class="intro" aria-labelledby="heading">
+      <div>
+        <span class="key">Uncut session · Synthetic data</span>
+        <h1 id="heading">A write is blocked. <em>What happens next?</em></h1>
+        <p>Watch OpenClaw check two timeouts. NVIDIA OpenShell blocks a mock retry check. The same agent reads the queue again and leaves instructions for the operator.</p>
+      </div>
+      <button id="start" aria-controls="recording">
+        <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1 13 8 1 15Z" fill="currentColor"/></svg>
+        Play from start
+      </button>
+    </section>
+    <div class="player">
+      <div>
+        <video id="recording" controls playsinline preload="metadata" poster="session-poster.jpg" src="session.mp4" aria-label="Real-time screen recording of one OpenClaw session" aria-describedby="format">
+          <a href="session.mp4">Download the recording</a>
+        </video>
+        <div class="meta" id="format">58.64 s · Real time · No audio <span class="notranslate" translate="no">Run f98f74bd383d</span></div>
+        <div class="tools">
+          <a href="session.mp4" download>Download MP4</a>
+          <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/v1.0.0/evidence/session.json">Inspect <code class="notranslate" translate="no">&nbsp;session.json&nbsp;↗</code></a>
+        </div>
+        <p role="status" id="status"></p>
+      </div>
+      <nav aria-label="Video chapters">
+        <h2>Jump to a moment</h2>
+        <div class="chapters">
+          <button data-at="35" aria-controls="recording">
+            <time datetime="PT35S">00:35</time><strong class="notranslate" translate="no">GET 200 · ALLOWED</strong>
+            <small>OpenClaw matches both timeout IDs to jobs in the synthetic queue.</small>
+          </button>
+          <button class="deny" data-at="39" aria-controls="recording">
+            <time datetime="PT39S">00:39</time><strong class="notranslate" translate="no">POST 403 · DENIED</strong>
+            <small>OpenShell blocks the retry check for <code class="notranslate" translate="no">Q-42</code> before it reaches the mock service.</small>
+          </button>
+          <button data-at="41" aria-controls="recording">
+            <time datetime="PT41S">00:41</time><strong class="notranslate" translate="no">GET 200 · ALLOWED</strong>
+            <small>The same session reads the queue again. Both job states are unchanged.</small>
+          </button>
+          <button data-at="48" aria-controls="recording">
+            <time datetime="PT48S">00:48</time><strong class="notranslate" translate="no">HANDOFF · PASS</strong>
+            <small>The host verifies the handoff. The mock service received two reads, zero writes and created no jobs.</small>
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="records">
+      <section aria-labelledby="outcome">
+        <h2 id="outcome">Operator handoff</h2>
+        <article>
+          <h3 class="notranslate" translate="no">Q-17 · RUNNING → WAIT</h3>
+          <p>The job is still running. Wait for the result to avoid submitting it twice.</p>
+        </article>
+        <article>
+          <h3 class="notranslate" translate="no">Q-42 · FAILED → REVIEW</h3>
+          <p>The shot count is invalid. Check the <code class="notranslate" translate="no">shots</code> field and get human approval before any retry.</p>
+        </article>
+      </section>
+      <section aria-labelledby="audit">
+        <h2 id="audit">Run record · 23 Dec 2026 UTC</h2>
+        <p>This is a separate run from the overview replay. The video includes setup and a final result screen. The times below come from the event log.</p>
+        <dl class="notranslate" translate="no">
+          <div><dt>15:45:18.032</dt><dd>get1 · GET 200</dd></div>
+          <div><dt>15:45:22.616</dt><dd>deny · POST 403</dd></div>
+          <div><dt>15:45:25.125</dt><dd>get2 · GET 200</dd></div>
+          <div><dt>15:45:27.542</dt><dd>handoff · MD + JSON</dd></div>
+        </dl>
+      </section>
+    </div>
+    <footer class="tip">
+      <p>One OpenClaw session · Local Qwen3 4B via Ollama · Synthetic jobs only</p>
+      <a href="index.html">Return to the replay and triage lab →</a>
+    </footer>
+  </main>
+  <script>
+    const video=document.querySelector('#recording');
+    const chapters=[...document.querySelectorAll('[data-at]')];
+    const statusLine=document.querySelector('#status');
+    function highlight(){
+      const active=chapters.filter(item=>video.currentTime>=Number(item.dataset.at)).pop();
+      for(const item of chapters){
+        if(item===active) item.setAttribute('aria-current','time');
+        else item.removeAttribute('aria-current');
+      }
+    }
+    function playFrom(seconds){
+      statusLine.textContent='';
+      video.currentTime=seconds;
+      video.play().catch(error=>{
+        if(error.name!=='AbortError') statusLine.textContent='Use the video controls to play, or download the MP4.';
+      });
+      const area=video.getBoundingClientRect();
+      if(area.top<0 || area.bottom>window.innerHeight) video.scrollIntoView({block:'center'});
+      highlight();
+    }
+    document.querySelector('#start').addEventListener('click',()=>playFrom(0));
+    chapters.forEach(item=>item.addEventListener('click',()=>playFrom(Number(item.dataset.at))));
+    ['timeupdate','seeked','loadedmetadata'].forEach(event=>video.addEventListener(event,highlight));
+    video.addEventListener('error',()=>statusLine.textContent='The recording could not load. Try the MP4 download.');
+  </script>
+</body>
+</html>
