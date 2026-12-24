@@ -30,4 +30,6 @@ The Sound plugin generated an original instrumental track and two sets of mechan
 
 [Playwright for Python](https://github.com/microsoft/playwright-python/blob/main/LICENSE) (Apache-2.0) supports [recording](https://playwright.dev/python/docs/videos) with [Microsoft Edge](https://playwright.dev/python/docs/browsers) under [Microsoft’s terms](https://www.microsoft.com/en-us/edge/terms). The new replay capture used Playwright 1.60.0 and [Chromium](https://chromium.googlesource.com/chromium/src/+/main/LICENSE) in an offline context. The Windows [FFmpeg 8.1.1 full build](https://www.gyan.dev/ffmpeg/builds/) reports GPL-3.0-or-later. [FFmpeg licensing varies by build](https://ffmpeg.org/legal.html).
 
+The [supplementary chat recording](https://takahashiyuki137.github.io/quantum-job-guardian/chat.html) used [xterm.js 5.5.0 (MIT)](https://github.com/xtermjs/xterm.js/blob/5.5.0/LICENSE) to display two live terminals in Edge. Playwright typed the request into the OpenClaw terminal interface. A local, authenticated command for this recording launched the same synthetic demo and returned its verified report. FFmpeg encoded the capture at real speed. No terminal software is bundled with the video.
+
 Each upstream license applies to its respective component. This document grants no project-wide license.

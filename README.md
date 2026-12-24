@@ -20,6 +20,8 @@ In a [three-policy comparison](https://takahashiyuki137.github.io/quantum-job-gu
 
 In the [uncut run](https://takahashiyuki137.github.io/quantum-job-guardian/session.html), a host monitor records OpenClaw calls alongside OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts. It and the [original 88-second walkthrough](https://takahashiyuki137.github.io/quantum-job-guardian/) use [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/releases/tag/v1.0.0). The film combines mechanical illustrations with real browser footage of a saved investigation. See the [request at 0:18](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=18), the [second read at 0:48](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=48) and the [handoff at 1:08](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=68). Its timing is edited.
 
+[**Watch the OpenClaw terminal chat · 64 s**](https://takahashiyuki137.github.io/quantum-job-guardian/chat.html). A dedicated `/guardian` command launches a separate OpenClaw run on the same synthetic case. The host checks the [run record](evidence/chat.json) before returning the agent’s answer to chat. The page includes the exact request, the reply and a timing guide.
+
 [One hardware observation](https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/README.md#real-quantum-hardware-validation) · [Setup](INTEGRATION.md) · [Failed runs](evidence/README.md)
 
 ## What the next operator receives

@@ -1,0 +1,48 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+OpenClaw chat on the left.
+A host monitor on the right.
+
+00:00:03.600 --> 00:00:08.200
+The request asks about two timeouts,
+a mock safety check and a second read.
+
+00:00:08.300 --> 00:00:13.800
+The request is sent.
+The host waits for a fresh run.
+
+00:00:14.600 --> 00:00:20.000
+The host displays the run ID.
+The separate investigation starts up.
+
+00:00:25.950 --> 00:00:30.200
+OpenClaw records the request.
+
+00:00:30.700 --> 00:00:34.800
+The OpenShell policy is in effect.
+
+00:00:37.100 --> 00:00:41.400
+OpenClaw reads the ledger
+and extracts both job IDs.
+
+00:00:41.600 --> 00:00:45.900
+The queue returns HTTP 200.
+The agent matches the records.
+
+00:00:46.200 --> 00:00:48.600
+The test POST returns HTTP 403.
+
+00:00:48.800 --> 00:00:51.100
+The second GET succeeds.
+
+00:00:51.400 --> 00:00:55.200
+OpenClaw reports saving both files.
+
+00:00:55.400 --> 00:00:58.700
+The audit confirms an OpenShell denial.
+The mock received no POSTs.
+
+00:00:58.800 --> 00:01:03.650
+The host verifies both files.
+Wait for Q-17. Review Q-42.
