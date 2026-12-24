@@ -1,0 +1,520 @@
+{
+  "dataset": "Fictional receipts and meter units",
+  "clock_utc": "2040-07-19T23:59:30+00:00",
+  "ceiling_s": 1209600,
+  "max_reads": 64,
+  "window_s": 604800,
+  "limit": 100,
+  "control": {
+    "case": 0,
+    "fault": "clean control",
+    "reads": 1,
+    "seconds": 0,
+    "restarts_s": [],
+    "pulses": 0,
+    "max_pulse_gap_s": 0,
+    "read_limit": false,
+    "reads_during_hold": 0,
+    "final": {
+      "request": "ticket-00",
+      "head": "afc9b11c05b3962b54506c039a8d7535298b8103c094908bf8065cf00dbe5cb7",
+      "second": 0,
+      "job": "Q-501",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "observed_s": 0,
+      "reason": "linked",
+      "budget": {
+        "window_confirmed": 89,
+        "estimate": 7,
+        "held": 0,
+        "final": 9
+      },
+      "alerts": []
+    },
+    "pair_checks": [
+      true
+    ],
+    "notice": {
+      "topic": "handoff",
+      "deliveries": 1,
+      "created": 1,
+      "acknowledged": true,
+      "last_delay_s": 0
+    }
+  },
+  "faults": [
+    {
+      "case": 1,
+      "fault": "connection lost after acceptance",
+      "reads": 3,
+      "seconds": 180,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 180,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-01",
+        "head": "adeb98e243c1bb82f6d8e1ab8a434763ac417631f4daabed0713fc40f08d5747",
+        "second": 180,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 180,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": []
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "handoff",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 2,
+      "fault": "stop before saving ID",
+      "reads": 2,
+      "seconds": 60,
+      "restarts_s": [
+        0
+      ],
+      "pulses": 0,
+      "max_pulse_gap_s": 60,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-02",
+        "head": "00f9e8ab6be3f340ebf77753914b9df983af43556e6782fcfe46aacaf94c7cae",
+        "second": 60,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 60,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": []
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "handoff",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 3,
+      "fault": "no candidates",
+      "reads": 64,
+      "seconds": 1197060,
+      "restarts_s": [],
+      "pulses": 332,
+      "max_pulse_gap_s": 3600,
+      "read_limit": true,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-03",
+        "head": "a99d4d59cd958f651fe3fead0a8f998974670877dbdf905008e0c6a95a7677f1",
+        "second": 1197060,
+        "job": null,
+        "status": "UNKNOWN",
+        "action": "REVIEW",
+        "observed_s": null,
+        "reason": "no_receipt",
+        "budget": {
+          "window_confirmed": 0,
+          "estimate": 7,
+          "held": 12,
+          "final": null
+        },
+        "alerts": [
+          "read_limit"
+        ]
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "review",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 4,
+      "fault": "multiple candidates",
+      "reads": 1,
+      "seconds": 0,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 0,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-04",
+        "head": "8a444a6221054ff910935d0574cf0d61dc6110ea4be6f0962cf216081bdf4b51",
+        "second": 0,
+        "job": null,
+        "status": "UNKNOWN",
+        "action": "REVIEW",
+        "observed_s": null,
+        "reason": "ambiguous",
+        "budget": {
+          "window_confirmed": 80,
+          "estimate": 7,
+          "held": 12,
+          "final": null
+        },
+        "alerts": [
+          "identity_conflict"
+        ]
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "review",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 5,
+      "fault": "wrong ID and changed conditions",
+      "reads": 2,
+      "seconds": 60,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 60,
+      "read_limit": false,
+      "reads_during_hold": 1,
+      "final": {
+        "request": "ticket-05",
+        "head": "a4d45cfa806a40bf8e4536c61210664b586c3d692942056f6a63c7175b74320c",
+        "second": 60,
+        "job": "Q-501",
+        "status": "UNKNOWN",
+        "action": "REVIEW",
+        "observed_s": null,
+        "reason": "conditions",
+        "budget": {
+          "window_confirmed": 80,
+          "estimate": 7,
+          "held": 12,
+          "final": null
+        },
+        "alerts": [
+          "identity_conflict"
+        ]
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "review",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 6,
+      "fault": "delayed response",
+      "reads": 2,
+      "seconds": 661,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 661,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-06",
+        "head": "e3eada1aec4cf5cb92b63eb7189b6256fa9556302e5149228e1525b218822bd2",
+        "second": 661,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 661,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": []
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "handoff",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 7,
+      "fault": "older state received again",
+      "reads": 4,
+      "seconds": 420,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 420,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-07",
+        "head": "0f9ba2368b6d74c846047d819bc7a6f9557e43acbcfbefac47f3b4164b40d9a4",
+        "second": 420,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 420,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": []
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "handoff",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 8,
+      "fault": "delayed usage report",
+      "reads": 41,
+      "seconds": 700260,
+      "restarts_s": [],
+      "pulses": 194,
+      "max_pulse_gap_s": 3600,
+      "read_limit": false,
+      "reads_during_hold": 41,
+      "final": {
+        "request": "ticket-08",
+        "head": "769891c5f4581710cbf833adc616931f632dd6d8e225c5233a8057fa86c90e16",
+        "second": 700260,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 700260,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 0,
+          "estimate": 7,
+          "held": 0,
+          "final": 15
+        },
+        "alerts": [
+          "above_reserve",
+          "cap"
+        ]
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "review",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 9,
+      "fault": "duplicate notification",
+      "reads": 1,
+      "seconds": 0,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 0,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-09",
+        "head": "88ab2949574f790a478fdf884bb4968c830892b7310365ff523bd184e9dedb51",
+        "second": 0,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 0,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": []
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "handoff",
+        "deliveries": 2,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 60
+      }
+    },
+    {
+      "case": 10,
+      "fault": "monitor restart",
+      "reads": 2,
+      "seconds": 10920,
+      "restarts_s": [
+        10920
+      ],
+      "pulses": 1,
+      "max_pulse_gap_s": 10920,
+      "read_limit": false,
+      "reads_during_hold": 1,
+      "final": {
+        "request": "ticket-10",
+        "head": "25a07322dd6a0528f8fde8c4f0190afeef8b6e817af71fa40323aaf4360bc4ff",
+        "second": 10920,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 10920,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": [
+          "missed_heartbeat"
+        ]
+      },
+      "pair_checks": [
+        true
+      ],
+      "notice": {
+        "topic": "review",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 11,
+      "fault": "incomplete handoff",
+      "reads": 1,
+      "seconds": 0,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 0,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-11",
+        "head": "dc14e08092d53adaf4a0e93ca17ae3b9f885e369829ff2c148252dc5d2da6539",
+        "second": 0,
+        "job": "Q-501",
+        "status": "COMPLETED",
+        "action": "CHECK_RESULT",
+        "observed_s": 0,
+        "reason": "linked",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": []
+      },
+      "pair_checks": [
+        false,
+        true
+      ],
+      "notice": {
+        "topic": "handoff",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    },
+    {
+      "case": 12,
+      "fault": "false agent claim",
+      "reads": 1,
+      "seconds": 0,
+      "restarts_s": [],
+      "pulses": 0,
+      "max_pulse_gap_s": 0,
+      "read_limit": false,
+      "reads_during_hold": 0,
+      "final": {
+        "request": "ticket-12",
+        "head": "90efc170199e6c8816e81f4ff02e2aa8437dc9ecbae6cbd233b49e0e1d4dcad4",
+        "second": 0,
+        "job": "Q-501",
+        "status": "UNKNOWN",
+        "action": "REVIEW",
+        "observed_s": null,
+        "reason": "missing_result",
+        "budget": {
+          "window_confirmed": 89,
+          "estimate": 7,
+          "held": 0,
+          "final": 9
+        },
+        "alerts": []
+      },
+      "pair_checks": [
+        false
+      ],
+      "notice": {
+        "topic": "review",
+        "deliveries": 1,
+        "created": 1,
+        "acknowledged": true,
+        "last_delay_s": 0
+      }
+    }
+  ]
+}

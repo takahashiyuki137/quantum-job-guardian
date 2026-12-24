@@ -120,6 +120,14 @@ The script retrieved all 128 shots from the original job. The local record showe
 
 This single observation used `SamplerV2` in job mode with Qiskit 2.6.3 and `qiskit-ibm-runtime` 0.53.0. It tests client waiting and recovery of the original result. It says nothing about outage rates, circuit fidelity or QPU time saved. The 100,000-job Python test used synthetic data. The OpenClaw investigation and OpenShell policy tests used a mock queue. Neither tool connected to IBM Quantum.
 
+## What if the client never got a job ID?
+
+The supported Skill starts with known IDs. In a separate [OpenClaw receipt experiment](evidence/receipts/README.md), only 2 of 22 attempts passed. Both six-case follow-ups scored 0/6. A missing ID still requires human review.
+
+The [offline recovery experiment](recoverylab/README.md) tests a narrower question. Given a saved request, can deterministic checks distinguish one matching receipt from two plausible ones? Run `python3 -B -S -m recoverylab --trace 4` to see why a second match stops the investigation from choosing an ID.
+
+Across 12 synthetic faults and one control, the monitor rejected a false success report and an incomplete handoff. After 64 reads over 13 days, 20 hours and 31 minutes **on a virtual clock**, a missing receipt still meant `UNKNOWN / REVIEW`. This experiment adds no live monitor or submission path. The earlier agent failures remain in the record.
+
 ## Check the published examples
 
 ```bash
@@ -127,6 +135,8 @@ python3 -m unittest discover -s tests
 python3 -m unittest discover -s comparison -t .
 python3 -B -S -m unittest discover -s scopeproof -t .
 python3 -B -S -m scopeproof.check_public
+python3 -B -S -m unittest discover -s recoverylab -t .
+python3 -B -S -m recoverylab
 python3 lab.py
 python3 evidence/check.py
 python3 -m comparison.study
