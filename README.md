@@ -2,7 +2,7 @@
 
 **Two jobs timed out. Which one is still running?**
 
-A client can stop waiting while the processor keeps working. A blind retry risks spending scarce compute time on a second copy. In a [one-job hardware check](#real-quantum-hardware-validation), the original job was running 3.637 seconds after a deliberate client timeout.
+A client can stop waiting while the processor keeps working. A blind retry risks spending scarce compute time on a second copy. In the [first hardware test](#real-quantum-hardware-validation), the original job was running 3.637 seconds after a deliberate client timeout.
 
 In the synthetic demo, **NVIDIA OpenShell** blocked a test write. **OpenClaw** read the queue again and saved both handoff files. A person decides whether to retry.
 
@@ -20,9 +20,9 @@ In a [three-policy comparison](https://takahashiyuki137.github.io/quantum-job-gu
 
 In the [uncut run](https://takahashiyuki137.github.io/quantum-job-guardian/session.html), a host monitor records OpenClaw calls alongside OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts. It and the [original 88-second walkthrough](https://takahashiyuki137.github.io/quantum-job-guardian/) use [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/releases/tag/v1.0.0). The film combines mechanical illustrations with real browser footage of a saved investigation. See the [request at 0:18](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=18), the [second read at 0:48](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=48) and the [handoff at 1:08](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=68). Its timing is edited.
 
-[**Watch the OpenClaw terminal chat · 64 s**](https://takahashiyuki137.github.io/quantum-job-guardian/chat.html). A dedicated `/guardian` command launches a separate OpenClaw run on the same synthetic case. The host checks the [run record](evidence/chat.json) before returning the agent’s answer to chat. The page includes the exact request, the reply and a timing guide.
+[**Watch the OpenClaw terminal chat · 64 s**](https://takahashiyuki137.github.io/quantum-job-guardian/chat.html). For this recording, a custom `/guardian` command launched a separate OpenClaw run on the same synthetic case. The host verified the handoff before returning the reply. [View the run record](evidence/chat.json).
 
-[One hardware observation](https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/README.md#real-quantum-hardware-validation) · [Setup](INTEGRATION.md) · [Failed runs](evidence/README.md)
+[15 hardware jobs](https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/README.md#real-quantum-hardware-validation) · [Setup](INTEGRATION.md) · [Failed runs](evidence/README.md)
 
 ## What the next operator receives
 
@@ -130,7 +130,9 @@ These small, synthetic trials cannot establish a production error rate, time sav
 
 ## Real Quantum Hardware Validation
 
-Could a job still run after the client gave up waiting? A separate script submitted one two-qubit Bell-state circuit for 128 shots on an IBM Quantum processor. The script deliberately set a 50 ms limit on the client wait and left the QPU execution limit unchanged. The SDK raised `RuntimeJobTimeoutError` after 0.313 s, including the status poll.
+**15 deliberate client timeouts, 15 original results recovered, zero resubmissions.** A separate Python script used an IBM Quantum processor. Each planned job ran a two-qubit Bell circuit for 128 shots.
+
+**First job.** The script deliberately set a 50 ms limit on the client wait and left the QPU execution limit unchanged. The SDK raised `RuntimeJobTimeoutError` after 0.313 s, including the status poll.
 
 The script queried the original job ID three times. A local adapter passed a pseudonym and each timestamped observation to Guardian’s unchanged [reconciliation function](guardian/logic.py). Times below mark client observations. The transitions could have happened between reads.
 
@@ -142,7 +144,11 @@ The script queried the original job ID three times. A local adapter passed a pse
 
 The script retrieved all 128 shots from the original job. The local record showed one job submission, and the unique tag matched only that job. No retry was needed.
 
-This single observation used `SamplerV2` in job mode with Qiskit 2.6.3 and `qiskit-ibm-runtime` 0.53.0. It tests client waiting and recovery of the original result. It says nothing about outage rates, circuit fidelity or QPU time saved. The 100,000-job Python test used synthetic data. The OpenClaw investigation and OpenShell policy tests used a mock queue. Neither tool connected to IBM Quantum.
+**14 further jobs.** On the same processor that day, the script repeated the test one job at a time with a distinct tag for each planned run. It kept the 50 ms client limit and added a separate 120 s execution ceiling as a budget safeguard. The first read after each timeout showed 11 `QUEUED`, 3 `RUNNING`. The client wait calls took 267–410 ms, including polling, with a median of 295 ms.
+
+For each job, the receipt, timestamped reads and result belonged to the same ID. A separate check matched one job per tag, verified all 128 shots per job and checked Guardian’s recommendations. The public figures are anonymized summaries. Provider records remain private.
+
+All jobs used `SamplerV2` in job mode with Qiskit 2.6.3 and `qiskit-ibm-runtime` 0.53.0. This small, same-day series tests recovery after a deliberate wait limit. It cannot establish network outage rates, circuit fidelity or QPU time saved. The 100,000-job Python test used synthetic data. The OpenClaw investigation and OpenShell policy tests used a mock queue. Neither tool connected to IBM Quantum.
 
 ## What if the client never got a job ID?
 
