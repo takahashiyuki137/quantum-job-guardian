@@ -2,7 +2,7 @@
 
 **Two jobs timed out. Which one is still running?**
 
-A timeout tells you when a client gave up waiting. It says very little about the job. Resubmitting everything on the timeout list could put a second copy of a running job in the queue.
+A client can give up waiting while a processor keeps working. A blind retry risks spending scarce compute time on a second copy. In a [one-job hardware check](#real-quantum-hardware-validation), the original job was running when we checked 3.637 seconds after a deliberate client timeout.
 
 Quantum Job Guardian uses **OpenClaw** to reconcile the timeout list with a synthetic quantum queue. It writes a shift handoff and leaves any retry to a person. **NVIDIA OpenShell** restricts the sandbox to a single queue read path. In demo mode, a harmless write tests that boundary while the rest of the investigation continues.
 
@@ -37,7 +37,7 @@ python3 -m guardian --scenario changed
 python3 -m guardian --scenario missing
 ```
 
-For the agent and security demonstration, follow [the separate WSL2 setup](INTEGRATION.md). It uses a dedicated local Ollama server, Docker Desktop, OpenClaw and its OpenShell sandbox plugin. Read the Docker socket and trust assumptions there first. Everything in this repository uses synthetic records. There is no adapter that can submit, cancel or retry a quantum job.
+For the agent and security demonstration, follow [the separate WSL2 setup](INTEGRATION.md). It uses a dedicated local Ollama server, Docker Desktop, OpenClaw and its OpenShell sandbox plugin. Read the Docker socket and trust assumptions there first. The demo and test suite use synthetic records. The published code has no adapter that can submit, cancel or retry a quantum job.
 
 ## One request, seven commands in the recorded run
 
@@ -102,7 +102,23 @@ A [fresh demo from the restored checkout](evidence/restored-demo.json) passed th
 
 </details>
 
-These small, exploratory trials cannot establish a production error rate, time saved, cost avoided or real provider behavior. Discard any handoff that lacks a fresh passing host verification for its own run. The [archive](evidence/README.md) includes 79 earlier sessions across nine builds and a separate outage check. The 100,000-job stress test covers local Python classification. The measured OpenClaw investigations used two jobs each.
+These small, synthetic trials cannot establish a production error rate, time saved, cost avoided or real provider behavior. Discard any handoff that lacks a fresh passing host verification for its own run. The [archive](evidence/README.md) includes 79 earlier sessions across nine builds and a separate outage check. The 100,000-job stress test covers local Python classification. The measured OpenClaw investigations used two jobs each.
+
+## Real Quantum Hardware Validation
+
+Could a job still run after the client gave up waiting? A separate script submitted one Bell circuit on two logical qubits for 128 shots on an IBM Quantum processor. The script deliberately set a 50 ms limit on the client wait and left the QPU execution limit unchanged. The SDK raised `RuntimeJobTimeoutError` after 0.313 s, including the status poll.
+
+The script queried the original job ID three times. A local adapter passed a pseudonym and each timestamped observation to Guardian’s unchanged [reconciliation function](guardian/logic.py). Times below mark client observations. The transitions could have happened between reads.
+
+| Time after the client timeout | SDK status | Guardian state | Recommendation |
+| ---: | --- | --- | --- |
+| +0.316 s | `QUEUED` | `QUEUED` | `WAIT` |
+| +3.637 s | `RUNNING` | `RUNNING` | `WAIT` |
+| +7.016 s | `DONE` | `COMPLETED` | `CHECK_RESULT` |
+
+The script retrieved all 128 shots from the original job. The local record showed one job submission, and the unique tag matched only that job. No retry was needed.
+
+This single observation used `SamplerV2` in job mode with Qiskit 2.6.3 and `qiskit-ibm-runtime` 0.53.0. It tests client waiting and recovery of the original result. It says nothing about outage rates, circuit fidelity or QPU time saved. The 100,000-job Python test used synthetic data. The OpenClaw investigation and OpenShell policy tests used a mock queue. Neither tool connected to IBM Quantum.
 
 ## Check the published examples
 
