@@ -20,16 +20,17 @@ PAPER=('opening','boundary','return')
 ACTIVE=('signal','fork','witness','batch','decision')
 CHANGES={'requestUI':[(540,'request'),(681,'ledger'),(731,'ids'),(774,'get1'),(845,'match')],
          'proofUI':[(1428,'get2')],'reportUI':[(2040,'handoff')]}
-# x, y, width on a 1280 x 720 CSS pixel viewport. No UI copy is retyped.
+# x, y, width on a 1280 x 720 CSS pixel viewport. The type above each
+# close-up is editorial. The browser supplies the tickets and command line.
 PATHS={
-    'requestUI':[(540,210,187,860),(564,0,0,1280),(588,0,0,1280),
-                 (612,212,183,837),(662,212,183,837),(686,0,0,1280),(729,0,0,1280),
-                 (766,211,110,901),(839,211,110,901),(865,211,110,901),
-                 (895,0,0,1280),(909,0,0,1280),(930,213,239,460)],
-    'proofUI':[(1440,0,0,1280),(1458,0,0,1280),
-               (1479,845,477,421),(1501,845,477,421)],
-    'reportUI':[(2040,212,191,862),(2074,212,191,862),(2105,0,0,1280),
-                (2185,0,0,1280),(2220,641,281,608),(2268,641,281,608),(2284,641,281,608)]
+    # Match the size and spacing of the 3D tickets to the browser view.
+    # Push into the actual operator request, keeping both jobs on one axis.
+    'requestUI':[(540,132,94,1016),(546,132,94,1016),(625,204,133,872),
+                 (903,204,133,872),(931,216,151,848)],
+    'proofUI':[(1440,0,0,1280),(1463,0,0,1280),
+               (1481,845,477,421),(1501,845,477,421)],
+    'reportUI':[(2040,204,133,872),(2085,204,133,872),(2119,0,0,1280),
+                (2185,0,0,1280),(2220,628,244,652),(2280,628,244,652)]
 }
 
 def camera(which,n):
@@ -85,7 +86,14 @@ class Cut:
 
     @lru_cache(maxsize=3)
     def ui(self,name):
-        with Image.open(self.a.ledger/name) as im:return im.convert('RGB')
+        with Image.open(self.a.ledger/name) as im:frame=im.convert('RGB')
+        if name=='request.png':
+            # Matte off the two edge columns and transport during the close-up.
+            # The middle column is the operator's verbatim request.
+            scale=frame.width/1280
+            for rect in ((0,540,213,640),(1067,540,1280,640),(0,630,1280,720)):
+                frame.paste('#f6f3eb',tuple(round(x*scale) for x in rect))
+        return frame
 
     def live(self,which,n):
         lo,item=max((start,key) for start,key in CHANGES[which] if start<=n)
@@ -97,9 +105,21 @@ class Cut:
         h=w*9./16.
         if not (x>=0 and y>=0 and x+w<=1280.01 and y+h<=720.01):raise ValueError((n,x,y,w))
         box=(s*x,s*y,s*(x+w),s*(y+h))
-        title=gate(n,605,668,7) if which=='requestUI' else 0
-        cover=gate(n,591,682,12) if which=='requestUI' else 0
-        key=image_name,box,title,cover
+        header=None
+        if which=='requestUI':
+            if n<609:header=('“Tell me what needs attention.”', 'OPERATOR REQUEST   /   RETIMED REPLAY   v1.0.0')
+            elif n<681:header=('One request. Seven commands.', 'OPENCLAW   /   LOCAL QWEN3 4B')
+            elif n<731:header=('Read the ledger.', 'OPENCLAW   /   CLIENT RECORD')
+            elif n<774:header=('Find both IDs.', 'Q-17   THEN   Q-42')
+            elif n<845:header=('The queue replies in reverse.', 'Q-42   THEN   Q-17')
+            else:header=('Match by ID.', 'PYTHON TOOL   /   LEDGER ORDER')
+        cover=1 if header else 0
+        title=gate(n,542,909,9) if header else 0
+        if which=='reportUI' and n<2117:
+            header=('No automatic retry.', 'OPENCLAW   /   HANDOFF')
+            cover=1-smooth(n,2102,2117)
+            title=gate(n,2041,2094,8)
+        key=image_name,box,title,cover,header
         if self.lastview==key and n==self.at+1:return self.last
         self.lastview=key
         # Band-limit fine print on a downsample. The marks come from the real page.
@@ -107,10 +127,15 @@ class Cut:
             out=img.resize(self.size,Image.Resampling.LANCZOS,box=box,reducing_gap=2)
         else:
             out=img.transform(self.size,Image.Transform.EXTENT,box,Image.Resampling.BICUBIC)
+        if which=='reportUI' and n>2184:
+            # Leave the action and receipt legible as the headline leaves frame.
+            shade(out,'header',smooth(n,2184,2197),(223-y)*13.75/h,'#f6f3eb')
         if cover:
-            shade(out,'header',cover,1.87,'#f6f3eb')
-            label(out,'OpenClaw Skill   /   Qwen3 4B',960,55,60,BLACK,'headline',title,'cm',1370)
-            label(out,'RUN REPLAY   v1.0.0    ·    RETIMED    ·    7 COMMANDS IN ONE SANDBOX',960,124,37,BLUE,'bold',title,'cm',1760)
+            depth=(226-y)*13.75/h
+            shade(out,'header',cover,depth,'#f6f3eb')
+            line=(250-y)*1080/h
+            label(out,header[0],960,line*.36+12*(1-title),79,BLACK,'headline',title,'cm',1670)
+            label(out,header[1],960,line*.73,42,BLUE,'bold',title,'cm',1680)
         return out
 
     def picture(self,shot,f,n):

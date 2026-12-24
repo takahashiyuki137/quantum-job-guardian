@@ -12,9 +12,9 @@ Quantum Job Guardian uses **OpenClaw** to reconcile the timeout list with a synt
 
 **Both mock queues received zero POSTs. Only one run tested the security boundary.** In one run the agent stopped after reading the queue. In the other, OpenShell denied a test write. The agent read again and saved both files. [See the counters at 0:50](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=50) or [compare the two sessions](https://takahashiyuki137.github.io/quantum-job-guardian/proof.html). The runs used different builds.
 
-[Download the film](https://takahashiyuki137.github.io/quantum-job-guardian/director.mp4) · [English captions](docs/director.en.vtt) · [Scenes, sources and production code](cinema/README.md)
+[Download the film](https://takahashiyuki137.github.io/quantum-job-guardian/investigation.mp4) · [English captions](docs/investigation.en.vtt) · [Scenes, sources and production code](cinema/README.md)
 
-**[Watch an uncut run in 59 seconds](https://takahashiyuki137.github.io/quantum-job-guardian/session.html)**. In a separate session, a host monitor records the OpenClaw calls alongside the OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts. It and the [original 88-second walkthrough](https://takahashiyuki137.github.io/quantum-job-guardian/) use [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/releases/tag/v1.0.0). The new film illustrates the original demo, a later early stop and a separate read-only study. It uses edited timing.
+**[Watch an uncut run in 59 seconds](https://takahashiyuki137.github.io/quantum-job-guardian/session.html)**. In a separate session, a host monitor records the OpenClaw calls alongside the OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts. It and the [original 88-second walkthrough](https://takahashiyuki137.github.io/quantum-job-guardian/) use [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/releases/tag/v1.0.0). The film combines mechanical illustrations with real browser footage of a saved investigation. See the [request at 0:18](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=18), the [second read at 0:48](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=48) and the [handoff at 1:08](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=68). Its timing is edited.
 
 ## What the next operator receives
 
@@ -106,7 +106,7 @@ These small, synthetic trials cannot establish a production error rate, time sav
 
 ## Real Quantum Hardware Validation
 
-Could a job still run after the client gave up waiting? A separate script submitted one Bell circuit on two logical qubits for 128 shots on an IBM Quantum processor. The script deliberately set a 50 ms limit on the client wait and left the QPU execution limit unchanged. The SDK raised `RuntimeJobTimeoutError` after 0.313 s, including the status poll.
+Could a job still run after the client gave up waiting? A separate script submitted one two-qubit Bell-state circuit for 128 shots on an IBM Quantum processor. The script deliberately set a 50 ms limit on the client wait and left the QPU execution limit unchanged. The SDK raised `RuntimeJobTimeoutError` after 0.313 s, including the status poll.
 
 The script queried the original job ID three times. A local adapter passed a pseudonym and each timestamped observation to Guardian’s unchanged [reconciliation function](guardian/logic.py). Times below mark client observations. The transitions could have happened between reads.
 

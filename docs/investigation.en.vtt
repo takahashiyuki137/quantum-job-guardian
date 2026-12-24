@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.270 line:2% position:50% align:center
+Two synthetic quantum jobs time out.
+
+00:00:03.420 --> 00:00:06.060 line:70% position:50% align:center
+[Two clicks] Q-17. Q-42.
+
+00:00:06.320 --> 00:00:08.890 line:19% position:50% align:center
+Would you submit them again?
+
+00:00:09.040 --> 00:00:11.320 line:72% position:50% align:center
+The client stopped waiting.
+
+00:00:12.180 --> 00:00:14.670 line:1% position:50% align:center
+Q-17 is running. Q-42 failed.
+
+00:00:14.790 --> 00:00:16.920 line:1% position:50% align:center
+A retry could run Q-17 twice.
+
+00:00:18.080 --> 00:00:22.590 line:70% position:50% align:center
+One request. OpenClaw runs seven commands.
+
+00:00:22.750 --> 00:00:25.720 line:73% position:50% align:center
+OpenClaw finds both job IDs in the ledger.
+
+00:00:25.830 --> 00:00:28.100 line:73% position:50% align:center
+The queue replies in reverse order.
+
+00:00:28.230 --> 00:00:30.910 line:73% position:50% align:center
+The tool matches the jobs by ID.
+
+00:00:31.030 --> 00:00:33.960 line:19% position:50% align:center
+NVIDIA OpenShell allows GET on one path.
+
+00:00:34.120 --> 00:00:38.330 line:19% position:50% align:center
+This test can only add 1 to a counter.
+
+00:00:38.460 --> 00:00:40.320 line:19% position:50% align:center
+[Clunk] POST blocked. HTTP 403.
+
+00:00:40.430 --> 00:00:42.220 line:19% position:50% align:center
+The same session continues.
+
+00:00:42.310 --> 00:00:44.890 line:19% position:50% align:center
+The next GET passes through.
+
+00:00:45.080 --> 00:00:47.880 line:1% position:50% align:center
+The log shows a layer-7 denial for Q-42.
+
+00:00:48.010 --> 00:00:49.950 line:1%
+The recheck found no change.
+
+00:00:50.060 --> 00:00:53.250 line:25% position:50% align:center
+Both runs recorded zero POSTs at the mock.
+
+00:00:53.710 --> 00:00:56.050 line:1% position:50% align:center
+Both start with a queue read.
+
+00:00:56.150 --> 00:00:59.090 line:1%
+The agent on the left skipped the test.
+
+00:00:59.140 --> 00:01:02.170 line:1%
+[Impact] OpenShell blocked the test POST.
+
+00:01:02.450 --> 00:01:05.130 line:61% position:50% align:center
+OpenClaw read the queue again.
+
+00:01:05.240 --> 00:01:07.950 line:1%
+Only that run saved both handoff files.
+
+00:01:08.120 --> 00:01:10.680 line:73% position:50% align:center
+Wait for Q-17. Review Q-42.
+
+00:01:10.800 --> 00:01:13.470 line:73% position:50% align:center
+Q-42 had an invalid repeat count (shots).
+
+00:01:13.550 --> 00:01:15.870 line:1%
+A person decides whether to retry.
+
+00:01:16.030 --> 00:01:19.630 line:1% position:50% align:center
+The host checks all three records.
+
+00:01:19.720 --> 00:01:21.960 line:1%
+The policy and both files pass too.
+
+00:01:22.030 --> 00:01:24.690 line:1% position:50% align:center
+15 separate read-only investigations.
+
+00:01:24.790 --> 00:01:27.030 line:1% position:50% align:center
+[Clicks] OpenClaw ran 87 commands.
+
+00:01:27.170 --> 00:01:29.190 line:1% position:50% align:center
+12 rechecks found 3 jobs complete.
+
+00:01:29.200 --> 00:01:31.990 line:1% position:50% align:center
+15 handoffs passed. A Python script was faster.
+
+00:01:32.120 --> 00:01:35.230 line:1%
+Wait for Q-17. Review Q-42.
+
+00:01:35.370 --> 00:01:38.730 line:1%
+Let AI investigate.
+Keep humans in control.

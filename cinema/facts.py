@@ -17,6 +17,7 @@ def validate(repo,ledger=None):
     require([(r['id'],r['status'],r['action']) for r in verified['rows']]==
             [('Q-17','RUNNING','WAIT'),('Q-42','FAILED','REVIEW')])
     require('Invalid shot count.' in verified['rows'][-1]['reason'])
+    require('Tell me what needs attention.' in verified['request'])
     seq=verified['events']
     require([e['code'] for e in seq]==['ledger','ids','get1','match','retry','deny','get2','handoff'])
     require(seq[4]['detail']=='qjg retry-check Q-42' and seq[4]['at'].endswith('11:47:15.995Z'))
@@ -39,6 +40,11 @@ def validate(repo,ledger=None):
                                   r['posts']==r['new_jobs']==0 for r in runs))
     # Four non-queue exec calls and one or two queue calls. Skill load is separate.
     require(sum(4+r['gets'] for r in runs)==87)
+    # The blue completion imprints are tied to the run order, not the empty pin holes.
+    require([(i,b[0]) for i,r in enumerate(runs) if r['gets']==2
+             for a,b in zip(r['preview'],r['final'])
+             if a[0]==b[0] and a[1]=='UNKNOWN' and b[1:]==['COMPLETED','CHECK_RESULT']]
+            ==[(0,'Q-363'),(8,'Q-631'),(11,'Q-445')])
     require([i for i,r in enumerate(runs) if r['gets']==1]==[3,6,14])
     require(sum(r['gets']==2 for r in runs)==12)
     require(sum(1 for r in runs if r['gets']==2 and any(

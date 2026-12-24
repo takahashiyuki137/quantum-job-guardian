@@ -92,6 +92,9 @@ def signal():
         rise=ease(t,1.63,2.97)
         slide=ease(t,6.54,8.59)
         push=ease(t,7.21,9.2)
+        # Return the caller pair to the registration marks on the replay page.
+        # Hold the queue on its lower rail while the reader tracks up to the client.
+        align=ease(t,7.20,8.96)
         for ob,base in rack:ob.location=base+Vector((.15*travel,0,-2.65*sink))
         tray.location=(0,5.2*(1-travel),-.82*(1-rise)-.11)
         for i,wh in enumerate(wheels):
@@ -99,20 +102,22 @@ def signal():
             wh.rotation_euler.z=(1 if i else -1)*(t*.9+rise*2.3)
         for i,s in enumerate([-1,1]):
             c=caller[i]
-            c.location=(s*(.8455+.0745*travel),.67*travel+.48*slide,
+            c.location=(s*(.8455+.0745*travel-.0635*align),.67*travel+.48*slide,
                         .636+.153*ease(t,0,1.2)-.268*rise+spring(t-2.97))
             mark_ticket(marks,c.name,*c.location)
             begin=1.54+i*.64
             p=ease(t,begin,begin+1.63)
             q=queue[i]
-            q.location=(s*(.92+3.92*(1-p)),.67*-1+.599*slide,
-                        .521-.399*(1-rise)+.137*slide+spring(t-begin-1.63))
+            q.location=(s*(.92+3.92*(1-p)),-.67+.599*slide*(1-align),
+                        .521-.399*(1-rise)+.137*slide*(1-align)+spring(t-begin-1.63))
             mark_ticket(marks,'queue'+str(i),*q.location)
         for k,y in [('client',.67),('queue',-.67)]:
             rect(marks,k+'Label',-2.64,y,.06+tray.location.z,.91,.244)
         look=(mix(0,-.377,elevate)+.375*push,mix(0,.017,elevate)-.138*push,.614-.212*elevate+.223*push)
-        camera(look,6.87+3.13*elevate-3.05*push,-5.66+5.66*elevate,66+21*elevate+2.4*push,
-               (0,-.3*slide,.636-.105*rise+.116*push),.192+.191*elevate-.153*slide)
+        eye=tuple(mix(a,b,align) for a,b in zip(look,(0.,1.15,.521)))
+        focus=(0,mix(-.3*slide,1.15,align),mix(.636-.105*rise+.116*push,.521,align))
+        camera(eye,mix(6.87+3.13*elevate-3.05*push,6.84,align),-5.66+5.66*elevate,
+               mix(66+21*elevate+2.4*push,89.8,align),focus,.192+.191*elevate-.153*slide)
         return marks
     return pose
 

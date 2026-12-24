@@ -80,6 +80,11 @@ def edit(folder,out):
     spot('turn',12.32,-21,.33,.9)
     spot('sheet',12.17,-19,-.33)
     spot('ink',12.81,-18,.25)
+    # A short carbon slip runs out of the left slot and goes back unissued.
+    spot('slide',13.655,-24,-.46,1.08)
+    spot('latch',14.115,-22,-.62,1.15)
+    spot('swish',15.925,-25,-.37,.85)
+    spot('key',16.357,-23,-.24,.92)
     spot('servo',17.32,-26,0,.8)
     spot('slide',17.92,-24)
     spot('sheet',18.04,-21)
