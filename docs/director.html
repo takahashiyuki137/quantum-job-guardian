@@ -113,7 +113,25 @@
     .jump:hover { background: #ff6b38 }
     .jump:active { transform: translateY(1px) }
     .proof { grid-area: proof; color: var(--blue); font-weight: bold; justify-self: start; font-size: clamp(1rem, 1.22vw, 1.28rem) }
-    .index, .notes, .read, footer { border-top: 1px solid var(--ink) }
+    .index, .notes, .read, footer, .followup { border-top: 1px solid var(--ink) }
+    .followup {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 2.6fr) auto;
+      gap: .5rem var(--gap); align-items: center; padding: clamp(1rem, 1.5vw, 1.65rem) 0;
+      font-size: clamp(1rem, 1.16vw, 1.25rem); line-height: 1.38; letter-spacing: -.01em;
+    }
+    .followup h2 { font-size: 1.17em; line-height: 1.18; letter-spacing: -.028em; text-wrap: balance }
+    .followup h2 span, .followup small { display: block; color: var(--sub); font-weight: 500 }
+    .followup h2 span { font-size: .74rem; margin-bottom: .45em }
+    .followup p { max-width: 68ch; text-wrap: pretty }
+    .followup a { font-weight: bold }
+    .followup small { font-size: .91em; margin-top: .25em }
+    @media (max-width: 64rem) {
+      .followup { grid-template-columns: minmax(0, 1fr); gap: .7rem }
+      .followup small { display: inline-block; margin: 0 0 0 .5em }
+    }
+    @media (max-width: 26rem) {
+      .followup small { display: block; margin: .22em 0 0 }
+    }
     .index-head { gap: .5rem; padding: 1.2rem 0 1rem }
     .index-head p { font: 500 .9rem/1.3 var(--mono); color: var(--sub) }
     ol { padding: 0; list-style: none }
@@ -301,7 +319,7 @@
         <div class="intro">
           <p class="edition label" id="format">Short film <time datetime="PT99S">1:39</time> <span>Synthetic jobs</span></p>
           <h1 id="title"><span>Both mocks received zero POSTs.</span> <em>Only one</em> run tested the security boundary.</h1>
-          <p class="about">OpenClaw investigates two timeouts. OpenShell blocks a test write. <a href="session.html" style="display:inline-block;max-width:100%">Watch a separate uncut run (59 s)</a></p>
+          <p class="about">OpenShell blocks a test write. OpenClaw reads the queue again and saves the handoff. <a href="session.html" style="display:inline-block;max-width:100%">Watch a separate uncut run (59 s)</a></p>
           <a class="jump" href="investigation.mp4#t=50" aria-controls="film">
             <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1 13 8 1 15Z"/></svg>
             <span>Play comparison</span> <time datetime="PT50S">0:50<i aria-hidden="true"></i></time>
@@ -309,6 +327,11 @@
         </div>
         <a class="proof" href="proof.html">Compare the saved runs <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
+      <aside class="followup" aria-labelledby="after-work">
+        <h2 id="after-work"><span class="label">Beyond the film</span>Who can still read the queue?</h2>
+        <p>In a separate OpenClaw run, the host verified the handoff and revoked read access. The host repeated the same GET in the same sandbox. <a href="access.html">HTTP 200 became 403.</a></p>
+        <div><a href="policies.html">Compare three policies</a><small>Fixed Python client · 8 of 9 trials completed</small></div>
+      </aside>
       <nav class="index" aria-labelledby="chapters">
         <div class="index-head">
           <h2 class="label" id="chapters">Chapters</h2>
@@ -394,7 +417,6 @@
           <li><a href="ledger.html">Step through the investigation <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
           <li><a href="session.html">Watch a separate uncut session · 59 s <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
           <li><a href="drills.html">Make the call on 15 recorded job pairs <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-          <li><a href="access.html">See access end after handoff <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
           <li><a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/comparison/RESULTS.md">Compare OpenClaw and Python on 15 drills <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
           <li><a href="https://dev.to/takahashiyuki137/two-quantum-jobs-timed-out-only-one-had-failed-4hka">Read the story on DEV <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
         </ul>
