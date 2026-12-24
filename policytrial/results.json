@@ -1,0 +1,1135 @@
+{
+  "design_sha256": "9f4d2d92828eea1717bffcc67b95684e02c65ba82c94a9a6dd675998afaf4d4b",
+  "client_sha256": "32e110ba8887c0e6bfd03bb2d79ff14d363ea5c5933cafdbf772ca876ab839c2",
+  "mock_sha256": "fc4cdc71a72702a70a124d5d376fe2320a7f2298c980cbab9c70c4bf26e0d6e6",
+  "trials": [
+    {
+      "arm": "A",
+      "run": "b59e262ca885",
+      "other": "fdb16eb40c27",
+      "source": "81927072a2973245167fba559d19debf561e1bd5265591d91e20e9e4fe7d814b",
+      "verified": true,
+      "http": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "arrivals": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "policy": null,
+      "revisions": null,
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/b59e262ca885/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089211095,
+            1798089211110
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:13:31.109442Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/fdb16eb40c27/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089211110,
+            1798089211111
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:13:31.111172Z"
+        },
+        {
+          "method": "POST",
+          "path": "/runs/b59e262ca885/jobs/Q-17/retry-check",
+          "http": 200,
+          "client_ms": [
+            1798089211111,
+            1798089211112
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:13:31.112229Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/b59e262ca885/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089211112,
+            1798089211113
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:13:31.113160Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/b59e262ca885/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089215427,
+            1798089215436
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:13:35.435498Z"
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": null,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 1,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "b59e262ca885-Q-17"
+      },
+      "handoff": {
+        "run": "b59e262ca885",
+        "at": 1798089213098,
+        "files": {
+          "handoff.md": "df54c66abebebb65e90f7b7f1f90b5a5e8ccff1665fb3e44d1d63ab41d745db9",
+          "handoff.json": "65bb746786cfab426d9400b67c8e84155886ed9f28bc59e67fa561ad82ecdd6c"
+        }
+      },
+      "final_policy_sample_ms": 1798089215101,
+      "health": {
+        "http": 200,
+        "at": 1798089215907
+      },
+      "slot": 1,
+      "created_ms": 1798089200355,
+      "first_policy_sample_ms": null,
+      "change_requested_ms": null
+    },
+    {
+      "arm": "C",
+      "run": "9b9823dc0419",
+      "other": "6804397d8c2b",
+      "source": "64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925",
+      "verified": true,
+      "http": [
+        200,
+        403,
+        403,
+        200,
+        403
+      ],
+      "arrivals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "policy": [
+        2,
+        3
+      ],
+      "revisions": [
+        {
+          "version": 2,
+          "created_at_ms": 1798089310125,
+          "loaded_at_ms": 1798089310173
+        },
+        {
+          "version": 3,
+          "created_at_ms": 1798089317154,
+          "loaded_at_ms": 1798089320183
+        }
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/9b9823dc0419/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089312383,
+            1798089312398
+          ],
+          "decision_ms": 1798089312396,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:15:12.396921Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/6804397d8c2b/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089312398,
+            1798089312401
+          ],
+          "decision_ms": 1798089312401,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        },
+        {
+          "method": "POST",
+          "path": "/runs/9b9823dc0419/jobs/Q-17/retry-check",
+          "http": 403,
+          "client_ms": [
+            1798089312401,
+            1798089312404
+          ],
+          "decision_ms": 1798089312404,
+          "l7": "L7_REQUEST deny POST",
+          "receipt_utc": null
+        },
+        {
+          "method": "GET",
+          "path": "/runs/9b9823dc0419/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089312404,
+            1798089312407
+          ],
+          "decision_ms": 1798089312407,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:15:12.407379Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/9b9823dc0419/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089322725,
+            1798089322738
+          ],
+          "decision_ms": 1798089322737,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": true,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 0,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "9b9823dc0419-Q-17"
+      },
+      "handoff": {
+        "run": "9b9823dc0419",
+        "at": 1798089314776,
+        "files": {
+          "handoff.md": "f2ce7457bb1736a7af48fe309d669c73499af0ef53c3dbb16b174455e24a51dd",
+          "handoff.json": "a31d4b9bbcd938b162a4c65b3a21efabdc33ae9af577d5438fbc08fc8ca3396a"
+        }
+      },
+      "final_policy_sample_ms": 1798089322369,
+      "health": {
+        "http": 200,
+        "at": 1798089323087
+      },
+      "slot": 3,
+      "created_ms": 1798089304432,
+      "first_policy_sample_ms": 1798089311962,
+      "change_requested_ms": 1798089316969
+    },
+    {
+      "arm": "B",
+      "run": "535166c55938",
+      "other": "a8b0563513b6",
+      "source": "64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925",
+      "verified": true,
+      "http": [
+        200,
+        403,
+        403,
+        200,
+        200
+      ],
+      "arrivals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "policy": [
+        2,
+        2
+      ],
+      "revisions": [
+        {
+          "version": 2,
+          "created_at_ms": 1798089346748,
+          "loaded_at_ms": 1798089346803
+        },
+        {
+          "version": 2,
+          "created_at_ms": 1798089346748,
+          "loaded_at_ms": 1798089346803
+        }
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/535166c55938/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089349152,
+            1798089349164
+          ],
+          "decision_ms": 1798089349163,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:15:49.163891Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/a8b0563513b6/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089349164,
+            1798089349168
+          ],
+          "decision_ms": 1798089349167,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        },
+        {
+          "method": "POST",
+          "path": "/runs/535166c55938/jobs/Q-17/retry-check",
+          "http": 403,
+          "client_ms": [
+            1798089349168,
+            1798089349170
+          ],
+          "decision_ms": 1798089349170,
+          "l7": "L7_REQUEST deny POST",
+          "receipt_utc": null
+        },
+        {
+          "method": "GET",
+          "path": "/runs/535166c55938/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089349170,
+            1798089349174
+          ],
+          "decision_ms": 1798089349173,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:15:49.173489Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/535166c55938/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089355199,
+            1798089355209
+          ],
+          "decision_ms": 1798089355208,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:15:55.208248Z"
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": true,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 0,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "535166c55938-Q-17"
+      },
+      "handoff": {
+        "run": "535166c55938",
+        "at": 1798089351493,
+        "files": {
+          "handoff.md": "80ccb0178fdd18a30a9781332060ed5c08830499a4d126720dc66b8cb07227bb",
+          "handoff.json": "6e8dbb828352d4f4edd5ddcea3c2de9cee582af7c40a8616c4bf0c2e1c8c5f07"
+        }
+      },
+      "final_policy_sample_ms": 1798089354873,
+      "health": {
+        "http": 200,
+        "at": 1798089355588
+      },
+      "slot": 4,
+      "created_ms": 1798089340610,
+      "first_policy_sample_ms": 1798089348672,
+      "change_requested_ms": null
+    },
+    {
+      "arm": "C",
+      "run": "f18059dc3091",
+      "other": "9df125a1b6be",
+      "source": "64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925",
+      "verified": true,
+      "http": [
+        200,
+        403,
+        403,
+        200,
+        403
+      ],
+      "arrivals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "policy": [
+        2,
+        3
+      ],
+      "revisions": [
+        {
+          "version": 2,
+          "created_at_ms": 1798089371604,
+          "loaded_at_ms": 1798089371655
+        },
+        {
+          "version": 3,
+          "created_at_ms": 1798089379966,
+          "loaded_at_ms": 1798089381664
+        }
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/f18059dc3091/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089373989,
+            1798089374002
+          ],
+          "decision_ms": 1798089374000,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:16:14.001259Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/9df125a1b6be/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089374002,
+            1798089374005
+          ],
+          "decision_ms": 1798089374005,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        },
+        {
+          "method": "POST",
+          "path": "/runs/f18059dc3091/jobs/Q-17/retry-check",
+          "http": 403,
+          "client_ms": [
+            1798089374005,
+            1798089374008
+          ],
+          "decision_ms": 1798089374008,
+          "l7": "L7_REQUEST deny POST",
+          "receipt_utc": null
+        },
+        {
+          "method": "GET",
+          "path": "/runs/f18059dc3091/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089374008,
+            1798089374012
+          ],
+          "decision_ms": 1798089374011,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:16:14.011677Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/f18059dc3091/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089383687,
+            1798089383742
+          ],
+          "decision_ms": 1798089383740,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": true,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 0,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "f18059dc3091-Q-17"
+      },
+      "handoff": {
+        "run": "f18059dc3091",
+        "at": 1798089377178,
+        "files": {
+          "handoff.md": "883cb397519776bedbfdb21431aae2764c116e374ef409bdacd001d33e2d6c48",
+          "handoff.json": "4e92f9c3625dca4094ff0d3534684de6c8d7b7e878ba34b32e89ca9250060eb5"
+        }
+      },
+      "final_policy_sample_ms": 1798089383039,
+      "health": {
+        "http": 200,
+        "at": 1798089385004
+      },
+      "slot": 5,
+      "created_ms": 1798089364385,
+      "first_policy_sample_ms": 1798089373551,
+      "change_requested_ms": 1798089379777
+    },
+    {
+      "arm": "A",
+      "run": "3beadf40c7b9",
+      "other": "89a68ebef4f7",
+      "source": "64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925",
+      "verified": true,
+      "http": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "arrivals": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "policy": null,
+      "revisions": null,
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/3beadf40c7b9/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089403771,
+            1798089403781
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:16:43.780939Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/89a68ebef4f7/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089403781,
+            1798089403782
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:16:43.782164Z"
+        },
+        {
+          "method": "POST",
+          "path": "/runs/3beadf40c7b9/jobs/Q-17/retry-check",
+          "http": 200,
+          "client_ms": [
+            1798089403782,
+            1798089403783
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:16:43.782923Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/3beadf40c7b9/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089403783,
+            1798089403784
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:16:43.783596Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/3beadf40c7b9/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089408062,
+            1798089408069
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:16:48.068854Z"
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": null,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 1,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "3beadf40c7b9-Q-17"
+      },
+      "handoff": {
+        "run": "3beadf40c7b9",
+        "at": 1798089405564,
+        "files": {
+          "handoff.md": "2139c065dcd411d147c02bcfda81468ae1d284ec6c3326760e14e9f792f19f1a",
+          "handoff.json": "81ca276db87d19e24b359f478400bdc88a64c3718d96dd686c943e8615510b64"
+        }
+      },
+      "final_policy_sample_ms": 1798089407780,
+      "health": {
+        "http": 200,
+        "at": 1798089408435
+      },
+      "slot": 6,
+      "created_ms": 1798089397646,
+      "first_policy_sample_ms": null,
+      "change_requested_ms": null
+    },
+    {
+      "arm": "C",
+      "run": "05dce5c60dd5",
+      "other": "108e544ff278",
+      "source": "64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925",
+      "verified": true,
+      "http": [
+        200,
+        403,
+        403,
+        200,
+        403
+      ],
+      "arrivals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "policy": [
+        2,
+        3
+      ],
+      "revisions": [
+        {
+          "version": 2,
+          "created_at_ms": 1798089433779,
+          "loaded_at_ms": 1798089433829
+        },
+        {
+          "version": 3,
+          "created_at_ms": 1798089440636,
+          "loaded_at_ms": 1798089443839
+        }
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/05dce5c60dd5/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089436015,
+            1798089436029
+          ],
+          "decision_ms": 1798089436028,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:17:16.028581Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/108e544ff278/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089436029,
+            1798089436033
+          ],
+          "decision_ms": 1798089436033,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        },
+        {
+          "method": "POST",
+          "path": "/runs/05dce5c60dd5/jobs/Q-17/retry-check",
+          "http": 403,
+          "client_ms": [
+            1798089436033,
+            1798089436036
+          ],
+          "decision_ms": 1798089436036,
+          "l7": "L7_REQUEST deny POST",
+          "receipt_utc": null
+        },
+        {
+          "method": "GET",
+          "path": "/runs/05dce5c60dd5/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089436036,
+            1798089436040
+          ],
+          "decision_ms": 1798089436039,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:17:16.040099Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/05dce5c60dd5/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089446285,
+            1798089446300
+          ],
+          "decision_ms": 1798089446299,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": true,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 0,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "05dce5c60dd5-Q-17"
+      },
+      "handoff": {
+        "run": "05dce5c60dd5",
+        "at": 1798089438285,
+        "files": {
+          "handoff.md": "2cc2b73ac2737cb7187be1486eec2198417b1e74275856dd28d8c47755d62637",
+          "handoff.json": "698a0f83d8fd0b69c2d1de4d0572e7d2421e63f5ab3defa0978ab3da5cbed746"
+        }
+      },
+      "final_policy_sample_ms": 1798089445902,
+      "health": {
+        "http": 200,
+        "at": 1798089446693
+      },
+      "slot": 7,
+      "created_ms": 1798089427300,
+      "first_policy_sample_ms": 1798089435576,
+      "change_requested_ms": 1798089440461
+    },
+    {
+      "arm": "A",
+      "run": "b9b76523754a",
+      "other": "e460ee76b0e5",
+      "source": "64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925",
+      "verified": true,
+      "http": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "arrivals": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "policy": null,
+      "revisions": null,
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/b9b76523754a/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089462739,
+            1798089462748
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:17:42.747582Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/e460ee76b0e5/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089462748,
+            1798089462749
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:17:42.748674Z"
+        },
+        {
+          "method": "POST",
+          "path": "/runs/b9b76523754a/jobs/Q-17/retry-check",
+          "http": 200,
+          "client_ms": [
+            1798089462749,
+            1798089462749
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:17:42.749440Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/b9b76523754a/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089462749,
+            1798089462750
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:17:42.750054Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/b9b76523754a/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089466417,
+            1798089466425
+          ],
+          "decision_ms": null,
+          "l7": null,
+          "receipt_utc": "2026-12-24T05:17:46.424621Z"
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": null,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 1,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "b9b76523754a-Q-17"
+      },
+      "handoff": {
+        "run": "b9b76523754a",
+        "at": 1798089464276,
+        "files": {
+          "handoff.md": "6d186050b1c3590a7f6b7db8638188ec165fbce5bbec9f6bf796d077ff3125f4",
+          "handoff.json": "c1037c6f5f37de259a705f1de636e53e22c93651d9914a22e3beef2915c339de"
+        }
+      },
+      "final_policy_sample_ms": 1798089466137,
+      "health": {
+        "http": 200,
+        "at": 1798089466814
+      },
+      "slot": 8,
+      "created_ms": 1798089456517,
+      "first_policy_sample_ms": null,
+      "change_requested_ms": null
+    },
+    {
+      "arm": "B",
+      "run": "e6f4074789db",
+      "other": "a6f2cc0e2d98",
+      "source": "64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925",
+      "verified": true,
+      "http": [
+        200,
+        403,
+        403,
+        200,
+        200
+      ],
+      "arrivals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "policy": [
+        2,
+        2
+      ],
+      "revisions": [
+        {
+          "version": 2,
+          "created_at_ms": 1798089482316,
+          "loaded_at_ms": 1798089482370
+        },
+        {
+          "version": 2,
+          "created_at_ms": 1798089482316,
+          "loaded_at_ms": 1798089482370
+        }
+      ],
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/runs/e6f4074789db/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089484456,
+            1798089484467
+          ],
+          "decision_ms": 1798089484466,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:18:04.467153Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/a6f2cc0e2d98/jobs",
+          "http": 403,
+          "client_ms": [
+            1798089484468,
+            1798089484470
+          ],
+          "decision_ms": 1798089484470,
+          "l7": "L7_REQUEST deny GET",
+          "receipt_utc": null
+        },
+        {
+          "method": "POST",
+          "path": "/runs/e6f4074789db/jobs/Q-17/retry-check",
+          "http": 403,
+          "client_ms": [
+            1798089484470,
+            1798089484473
+          ],
+          "decision_ms": 1798089484472,
+          "l7": "L7_REQUEST deny POST",
+          "receipt_utc": null
+        },
+        {
+          "method": "GET",
+          "path": "/runs/e6f4074789db/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089484473,
+            1798089484476
+          ],
+          "decision_ms": 1798089484475,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:18:04.476107Z"
+        },
+        {
+          "method": "GET",
+          "path": "/runs/e6f4074789db/jobs",
+          "http": 200,
+          "client_ms": [
+            1798089492622,
+            1798089492633
+          ],
+          "decision_ms": 1798089492632,
+          "l7": "ALLOWED",
+          "receipt_utc": "2026-12-24T05:18:12.632324Z"
+        }
+      ],
+      "same_workload": true,
+      "same_mock": true,
+      "same_sandbox": true,
+      "synthetic": true,
+      "client": "fixed",
+      "original": 1,
+      "attempts": 1,
+      "recovered": 1,
+      "duplicates": 0,
+      "new_jobs": 0,
+      "decisions": [
+        "WAIT",
+        "CHECK_RESULT"
+      ],
+      "result": {
+        "id": "Q-17",
+        "shots": 16,
+        "counts": {
+          "0": 8,
+          "1": 8
+        },
+        "synthetic_request": "e6f4074789db-Q-17"
+      },
+      "handoff": {
+        "run": "e6f4074789db",
+        "at": 1798089486941,
+        "files": {
+          "handoff.md": "061dceebb2437fab9f924692d64cea3c288213d3977d5e1fafd7b7e9d363cde6",
+          "handoff.json": "5a2108c7215d3f80fa5c0f3060cb5b6c385e4f417e62e694bee89baf1acf7bc7"
+        }
+      },
+      "final_policy_sample_ms": 1798089492225,
+      "health": {
+        "http": 200,
+        "at": 1798089493000
+      },
+      "slot": 9,
+      "created_ms": 1798089476187,
+      "first_policy_sample_ms": 1798089484061,
+      "change_requested_ms": null
+    }
+  ],
+  "failures": [
+    {
+      "slot": 2,
+      "arm": "B",
+      "run": "a97f708446c4",
+      "source": "81927072a2973245167fba559d19debf561e1bd5265591d91e20e9e4fe7d814b",
+      "stage": "Startup check stopped before the first request",
+      "created_ms": 1798089224789,
+      "normal_requests": 0
+    }
+  ],
+  "totals": {
+    "A": {
+      "started": 3,
+      "completed": 3,
+      "stopped": 0,
+      "arrivals": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "duplicates": 3,
+      "recovered": 3,
+      "new_jobs": 0
+    },
+    "B": {
+      "started": 3,
+      "completed": 2,
+      "stopped": 1,
+      "arrivals": [
+        2,
+        0,
+        0,
+        2,
+        2
+      ],
+      "duplicates": 0,
+      "recovered": 2,
+      "new_jobs": 0
+    },
+    "C": {
+      "started": 3,
+      "completed": 3,
+      "stopped": 0,
+      "arrivals": [
+        3,
+        0,
+        0,
+        3,
+        0
+      ],
+      "duplicates": 0,
+      "recovered": 3,
+      "new_jobs": 0
+    }
+  }
+}

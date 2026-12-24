@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "design": "Matched synthetic records, different disposable namespaces. One client script and one mock script.",
+  "orders": ["ABC", "BCA", "CAB"],
+  "expected": {
+    "A": [200, 200, 200, 200, 200],
+    "B": [200, 403, 403, 200, 200],
+    "C": [200, 403, 403, 200, 403]
+  },
+  "operations": ["assigned read", "other experiment read", "simulated duplicate attempt", "read original result", "read after verified handoff"],
+  "require": "One original, one attempted duplicate, no job creation, same result. Require the matched client, server, handoff and relevant OpenShell observations. Check server health afterwards.",
+  "stop": "Stop an incomplete run and retain it. Never retry a policy change. No replacement trials to improve the success count."
+}

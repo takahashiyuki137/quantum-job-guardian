@@ -16,6 +16,8 @@ Quantum Job Guardian uses **OpenClaw** to reconcile the timeout list with a synt
 
 **[Watch an uncut run in 59 seconds](https://takahashiyuki137.github.io/quantum-job-guardian/session.html)**. In a separate session, a host monitor records the OpenClaw calls alongside the OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts. It and the [original 88-second walkthrough](https://takahashiyuki137.github.io/quantum-job-guardian/) use [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/releases/tag/v1.0.0). The film combines mechanical illustrations with real browser footage of a saved investigation. See the [request at 0:18](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=18), the [second read at 0:48](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=48) and the [handoff at 1:08](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=68). Its timing is edited.
 
+[Compare three policies](https://takahashiyuki137.github.io/quantum-job-guardian/policies.html) · [Verify access withdrawal](https://takahashiyuki137.github.io/quantum-job-guardian/access.html) · [One hardware observation](https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/README.md#real-quantum-hardware-validation) · [Setup](INTEGRATION.md) · [Failed runs](evidence/README.md)
+
 ## What the next operator receives
 
 | Timeout | Queue observation | Recommendation | Why |
@@ -55,6 +57,22 @@ For the agent and security demonstration, follow [the separate WSL2 setup](INTEG
 **When should access end?** In a [separate scope test](https://takahashiyuki137.github.io/quantum-job-guardian/access.html), the agent read its assigned queue twice. OpenShell blocked a different run, an archive and both test writes. After verifying the files, the host applied a deny rule and repeated the same GET inside the live sandbox. It returned 403. [Read the three trials](scopeproof/README.md), including the failed timing check. Closure is an optional host command.
 
 The [ordinary read-only Skill](skill/readonly/SKILL.md) requests just one read and no counter check. In [incident drills](skill/drill/SKILL.md), the agent must decide whether evidence calls for a second read. Both branches are available to it. The verifier fails an incorrect choice.
+
+## What changes when the host revokes access?
+
+[Replay five requests under three policies](https://takahashiyuki137.github.io/quantum-job-guardian/policies.html). A mock accepted one job and dropped the reply. A fixed Python client then tried the same five operations in each fresh environment. This isolates access control from the agent's choice of tools.
+
+| Policy | Completed / started | Other read | Duplicate POST | Original recovered | Read after handoff |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No OpenShell | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Fixed GET | 2/3 | 0/2 | 0/2 | 2/2 | 2/2 |
+| Revoke after verification | 3/3 | 0/3 | 0/3 | 3/3 | 0/3 |
+
+The first numeric column counts all starts. The remaining fractions use **completed trials only**. The two read columns and the POST column count requests that reached the mock. One fixed-policy trial stopped at a startup check before sending any of the five requests. It remains in the [trial record](policytrial/results.json). In the other eight trials, the client retrieved the original result and the host verified both handoff files.
+
+Only the direct mock counted a simulated duplicate. No trial could create another job. With a fixed rule, the assigned read stayed available. When the host explicitly withdrew access after verification, the same read received 403 in all three trials. All three mocks still answered a separate health check.
+
+[Inspect the evidence, timestamps and setup](policytrial/README.md) · [See the separate OpenClaw run](https://takahashiyuki137.github.io/quantum-job-guardian/access.html)
 
 ## Would you read the queue again?
 
@@ -128,6 +146,8 @@ The [offline recovery experiment](recoverylab/README.md) tests a narrower questi
 
 Across 12 synthetic faults and one control, the monitor rejected a false success report and an incomplete handoff. After 64 reads over 13 days, 20 hours and 31 minutes **on a virtual clock**, a missing receipt still meant `UNKNOWN / REVIEW`. This experiment adds no live monitor or submission path. The earlier agent failures remain in the record.
 
+The [14-day virtual-clock experiment](continuity/README.md) combines two monitor restarts, a missed observation, delayed accounting and notification retries. It saved the original synthetic result once but kept the series under review. The previous measurement was missing and the execution seed was unknown. This was a deterministic offline exercise. The hourly and weekly limits use fictional units.
+
 ## Check the published examples
 
 ```bash
@@ -135,6 +155,10 @@ python3 -m unittest discover -s tests
 python3 -m unittest discover -s comparison -t .
 python3 -B -S -m unittest discover -s scopeproof -t .
 python3 -B -S -m scopeproof.check_public
+python3 -B -S -m unittest discover -s policytrial -t .
+python3 -B -S -m policytrial.study
+python3 -B -S -m unittest discover -s continuity -t .
+python3 -B -S -m continuity
 python3 -B -S -m unittest discover -s recoverylab -t .
 python3 -B -S -m recoverylab
 python3 lab.py

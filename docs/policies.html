@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z8qi+R2D3yNw1gHk0KZIw/L22TK9pv96eYsj+leQy80='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One lost reply, three access rules · Quantum Job Guardian</title>
+<meta name="description" content="Compare five requests on separate mock queues. Follow the original job from a lost confirmation to recovery, then check who can read it after handoff.">
+<style>
+:root {
+  color-scheme:light;
+  --paper:#f7f3e9; --ink:#191b20; --slate:#55554e; --rule:#c6c2b7;
+  --blue:#2143ee; --red:#ff491b; --rust:#a92b0b; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gutter:clamp(1rem,4.4vw,5rem); --gap:clamp(1.5rem,3.4vw,3.5rem);
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,dl,dd {margin:0}
+body {color:var(--ink); background:var(--paper); font:400 1rem/1.46 "Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased}
+[hidden] {display:none!important}
+a {color:var(--blue); text-decoration-thickness:.075em; text-underline-offset:.2em}
+a:hover {text-decoration-thickness:.15em}
+a:focus-visible,summary:focus-visible,button:focus-visible {outline:3px solid var(--blue); outline-offset:4px; z-index:4}
+button {appearance:none; color:inherit; background:none; border:0; padding:0; cursor:pointer; font:inherit; touch-action:manipulation}
+code,.mono,.http,.arrivals {font:500 1em/1.3 var(--mono); font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+code {font-size:.94em}
+svg {display:block; flex:none}
+.sr {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
+.jump:focus {position:fixed; width:auto; height:auto; clip-path:none; inset:1rem auto auto 1rem; z-index:20; color:white; background:var(--blue); padding:.8rem}
+.wrap {width:min(calc(100% - 2 * var(--gutter)),91rem); margin:auto}
+header,nav,.brand,nav a,footer,.records,.over,.note,.totals {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap}
+header {border-bottom:1px solid var(--ink); padding:clamp(.45rem,.9vw,1rem) 0; gap:.15rem 1rem}
+header a {color:inherit; text-decoration:none; min-height:44px; gap:.42em}
+header a:hover {text-decoration:underline; color:var(--blue)}
+.brand {font-weight:700; font-size:clamp(1.1rem,1.65vw,1.75rem); letter-spacing:-.05em; line-height:1.1}
+.brand svg {width:1.45em}
+nav {gap:clamp(1.3rem,2.5vw,3rem); font-size:clamp(.95rem,1.15vw,1.17rem); font-weight:600}
+.arrow {width:1em; stroke:currentColor; stroke-width:2; fill:none}
+.over {margin-top:clamp(1.2rem,2.1vw,2.15rem); gap:.35rem 1rem; color:var(--slate); font-size:clamp(.9rem,1.05vw,1.1rem)}
+.tag {font:650 .85rem/1.35 var(--mono); text-transform:uppercase; letter-spacing:.07em}
+.edition {display:flex; align-items:center; gap:.65em; color:var(--ink)}
+.edition:before {content:""; width:.15em; height:1em; border-left:.45em solid var(--blue); border-right:.45em solid var(--red); transform:skewX(-13deg)}
+.warning {font-weight:700; color:var(--rust)}
+.intro {display:grid; grid-template-columns:1.34fr 1fr; gap:.85rem var(--gap); align-items:center; padding:clamp(1rem,1.7vw,2rem) 0 clamp(1.55rem,2.6vw,2.8rem)}
+h1,h2,h3 {text-wrap:balance; line-height:1.04}
+h1 {font-size:clamp(3rem,6.05vw,6rem); letter-spacing:-.064em; margin-left:-.047em; line-height:.96}
+h1 span {display:block; color:var(--blue)}
+.intro p {font-size:clamp(1.08rem,1.55vw,1.55rem); line-height:1.35; letter-spacing:-.025em; max-width:43ch; text-wrap:pretty}
+h2 {font-size:clamp(2rem,3.45vw,3.5rem); letter-spacing:-.057em}
+h3 {font-size:clamp(1.5rem,2.28vw,2.35rem); letter-spacing:-.045em}
+#unavailable {padding:1.2rem 0; border-block:1px solid var(--ink)}
+/* The five stops describe the order of the requests, not their duration. */
+.timeline {display:grid; grid-template-columns:1fr 5fr; border-top:2px solid var(--ink); border-bottom:1px solid var(--ink); align-items:center}
+#play {display:flex; align-items:center; justify-content:center; gap:.6em; padding:.62em 1em; min-height:44px; font-size:clamp(.95rem,1.17vw,1.18rem); font-weight:600; color:var(--paper); background:var(--ink); justify-self:start; border-radius:.21em}
+#play:hover {background:var(--blue)}
+#play svg {fill:currentColor; width:.95em}
+.steps {display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:0}
+.step {position:relative; padding:1.12rem .22rem 1rem; display:grid; place-items:center; gap:.4rem; font-size:clamp(.93rem,1.34vw,1.35rem); font-weight:650; line-height:1.12; letter-spacing:-.026em}
+.step:before {content:""; position:absolute; top:calc(1.12rem + .85rem); left:0; right:0; height:1px; background:#969286}
+.step:first-child:before {left:50%}
+.step:last-child:before {right:50%}
+.step .mark {position:relative; border:1px solid #8c897f; border-radius:1.3em; padding:.13em .65em; display:flex; align-items:center; gap:.65em; height:1.7rem; font:600 clamp(.78rem,1vw,1.02rem)/1 var(--mono); letter-spacing:0; background:var(--paper)}
+.step:hover .mark {border-color:var(--blue)}
+.step:hover {color:var(--blue)}
+.step[aria-pressed="true"] {color:var(--blue); box-shadow:inset 0 -4px var(--blue)}
+.step[aria-pressed="true"] .mark {color:white; background:var(--blue); border-color:var(--blue)}
+.step:last-child {border-left:1px dashed var(--slate)}
+/* One isolated mock per row. Path and status are driven by separate observations. */
+.board {display:grid; grid-template-columns:minmax(0,1.92fr) minmax(18.5rem,1fr); gap:var(--gap); border-bottom:1px solid var(--ink)}
+.traces {--columns:minmax(11.65rem,1.38fr) minmax(8.2rem,1.65fr) minmax(4.2rem,.58fr) minmax(5.4rem,.65fr); min-width:0}
+.labels,.lane {display:grid; grid-template-columns:var(--columns); align-items:center; gap:clamp(.5rem,1.06vw,1.2rem)}
+.labels {min-height:3.15rem; color:var(--slate); font-size:clamp(.82rem,1.05vw,1.05rem); font-weight:600; line-height:1.16}
+.labels span:not(:first-child),.http,.arrivals {text-align:center}
+.lane {position:relative; border-top:1px solid var(--rule); min-height:clamp(5.65rem,6.85vw,7.25rem)}
+.name {display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:.62em; row-gap:.24em; padding-block:.8rem}
+.letter {font:600 clamp(1.38rem,2vw,2rem)/1 var(--mono); grid-row:1/3; border-right:1px solid var(--rule); padding-right:.42em}
+.name strong {font-size:clamp(1.03rem,1.45vw,1.48rem); line-height:1.12; letter-spacing:-.033em}
+.name small {grid-column:2; color:var(--slate); font-size:clamp(.84rem,1.05vw,1.04rem); line-height:1.22}
+.http {font-size:clamp(1.64rem,2.53vw,2.65rem); letter-spacing:-.05em; font-weight:650}
+.arrivals {font-size:clamp(1.09rem,1.55vw,1.54rem); letter-spacing:-.037em; font-weight:650}
+.pass {color:var(--blue)}
+.stop {color:var(--rust)}
+.mixed {display:grid; gap:.2rem; font-size:.9rem; line-height:1.2; letter-spacing:0}
+.empty {font:500 .88rem/1.15 "Helvetica Neue",Arial,sans-serif; color:var(--slate); letter-spacing:0}
+.rail {position:relative; height:100%; display:flex; align-items:center; isolation:isolate; container-type:inline-size}
+.rail:before {position:absolute; content:""; inset:calc(50% - 4px) 0 auto; height:8px; background:#dfd9cc; border-block:1px solid #afa99c; border-radius:6px}
+.rail:after {position:absolute; content:""; height:2px; top:calc(50% - 1px); left:0; right:1px; background:var(--blue)}
+.gate {position:absolute; height:calc(100% + 1px); width:clamp(16px,12cqw,39px); left:50%; transform:translateX(-50%); display:grid; grid-template-rows:1fr clamp(29px,15cqw,48px) 1fr}
+.gate:before,.gate:after {content:""; border-inline:1px solid #8a867d; background:#ddd6c6; box-shadow:inset 3px 0 #f6f1e4,inset -3px 0 #bdb5a4,3px 0 2px -1px #38230920}
+.gate:before {grid-row:1; border-bottom:4px solid var(--ink); border-top:1px solid #8a867d; border-radius:4px 4px 3px 3px}
+.gate:after {grid-row:3; border-top:4px solid var(--ink); border-bottom:1px solid #8a867d; border-radius:3px 3px 4px 4px}
+.shut {position:absolute; z-index:2; top:50%; left:50%; width:clamp(16px,12cqw,39px); height:clamp(29px,15cqw,48px); transform:translate(-50%,-50%); display:none; place-items:center; background:var(--ink)}
+.shut svg {width:65%; fill:none; stroke:white; stroke-width:3}
+.ticket {position:absolute; z-index:1; left:78%; top:50%; transform:translate(-50%,-50%); width:clamp(43px,26cqw,78px); color:var(--blue); --print:white; filter:drop-shadow(.07rem .18rem .1rem #332a173b)}
+.rail.blocked:after {background:var(--red); right:50%}
+.rail.blocked .shut {display:grid}
+.rail.blocked .ticket {left:24%; color:var(--red); --print:var(--ink)}
+.rail.unknown:after,.rail.unknown .ticket,.rail.unknown .gate {display:none}
+.rail.unknown:before {border:0; border-top:2px dashed #999485; border-radius:0; background:none; top:50%}
+@keyframes travel {from {left:14%} to {left:78%}}
+@keyframes halt {0% {left:14%} 74% {left:27%} 100% {left:24%}}
+.moving .ticket {animation:travel .8s cubic-bezier(.24,.65,.27,1)}
+.moving .blocked .ticket {animation:halt .42s ease-out}
+.inspector {display:flex; flex-direction:column; justify-content:center; padding:1.5rem 0 1.5rem var(--gap); border-left:1px solid var(--rule); gap:.8rem; min-width:0}
+.inspector .tag {color:var(--slate)}
+.inspector h2 {font-size:clamp(1.64rem,2.4vw,2.45rem); letter-spacing:-.045em}
+.inspector p {font-size:clamp(1rem,1.2vw,1.23rem); text-wrap:pretty}
+#finding {font-weight:600; padding-top:.75rem; border-top:1px solid var(--rule); line-height:1.31}
+.note {gap:.52rem 1rem; color:var(--slate); font-size:clamp(.9rem,1.07vw,1.08rem); padding-top:.88rem}
+.note strong {color:var(--ink)}
+#summary {padding-top:clamp(3rem,5vw,5.5rem)}
+.totals {gap:.4rem 1rem; align-items:baseline}
+#counts {color:var(--slate); font-size:clamp(.95rem,1.2vw,1.16rem)}
+.lead {max-width:74ch; font-size:clamp(1rem,1.32vw,1.34rem); margin:1rem 0 1.55rem; line-height:1.4}
+table {width:100%; border-spacing:0; border-collapse:collapse; font-size:clamp(.96rem,1.2vw,1.23rem)}
+th {font-weight:600}
+thead th {color:var(--slate); font-size:.86em; border-color:var(--ink)}
+th,td {vertical-align:middle; text-align:center; padding:.86rem .35rem; border-bottom:1px solid var(--rule)}
+tr > :first-child {text-align:left; padding-left:0}
+tr > :last-child {padding-right:0}
+.matrix {table-layout:fixed}
+.setup-key {display:none}
+.matrix thead th:first-child {width:23%}
+.matrix th span {display:block}
+.matrix th .samples {margin-top:.23rem; font-size:.84em; font-weight:400; color:var(--slate)}
+.matrix thead .mono {font-weight:650; color:var(--ink); font-size:1.04em; margin-bottom:.18rem}
+.matrix tr > :last-child {border-left:1px dashed var(--slate)}
+.matrix td {font-size:clamp(1.12rem,1.76vw,1.8rem); font-weight:650; font-family:var(--mono); letter-spacing:-.04em}
+.matrix .mixed {font-size:.78em}
+.matrix .empty {font-family:inherit; font-size:.86rem}
+.explain {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.3rem var(--gap); margin-top:1.5rem; font-size:clamp(1rem,1.16vw,1.175rem)}
+.explain p {max-width:60ch}
+details {border-block:1px solid var(--ink); margin-top:2rem}
+summary {list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:60px; cursor:pointer; font-weight:600; font-size:clamp(1.03rem,1.3vw,1.3rem)}
+summary::-webkit-details-marker {display:none}
+summary:after {content:"+"; font:500 1.7rem/1 var(--mono)}
+details[open] summary:after {content:"−"}
+.log {font-size:clamp(.9rem,1.07vw,1.09rem)}
+.log td:not(:last-child) {font-family:var(--mono); font-weight:500}
+.log th,.log td {overflow-wrap:anywhere}
+details p {padding:.65rem 0 1.12rem; color:var(--slate); max-width:85ch}
+details h3 {font-size:clamp(1.2rem,1.6vw,1.6rem); margin-top:1.4rem}
+#failures {padding:0 0 1.4rem 1.5em; overflow-wrap:anywhere}
+footer {gap:1rem var(--gap); padding:2rem 0 3.5rem}
+footer p {max-width:59ch; color:var(--slate)}
+.records {gap:.3rem 1.5rem; justify-content:flex-start; font-weight:600}
+.records a {min-height:44px; display:inline-flex; align-items:center; gap:.3em}
+@media (max-width:64rem) {
+  .intro {grid-template-columns:1.23fr 1fr}
+  h1 {font-size:5.65vw}
+  .board {grid-template-columns:1fr; gap:0}
+  .traces {--columns:minmax(11.6rem,1.33fr) minmax(8rem,1.85fr) minmax(4.5rem,.6fr) minmax(5.3rem,.78fr)}
+  .inspector {border-top:1px solid var(--ink); border-left:0; display:grid; grid-template-columns:.9fr 1.25fr 1fr; gap:.6rem 1.6rem; padding:1.35rem 0}
+  .inspector p {font-size:1rem}
+  .inspector .tag {grid-column:1/-1}
+  .inspector h2 {font-size:1.6rem}
+  #finding {padding:0 0 0 1.35rem; border-top:0; border-left:1px solid var(--rule)}
+  #play {padding:.65em .85em}
+}
+@media (max-width:61rem) {
+  .log,.log tbody,.log tr,.log th,.log td {display:block}
+  .log thead {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+  .log tbody tr {padding:.5rem 0; border-top:1px solid var(--rule)}
+  .log th,.log td {border:0; padding:.18rem 0; text-align:left}
+  .log td {display:flex; flex-wrap:wrap; gap:.2rem .5rem; align-items:baseline; justify-content:space-between}
+  .log td:before {content:attr(data-label); color:var(--slate); font:400 .9rem/1.3 "Helvetica Neue",Arial,sans-serif}
+}
+@media (max-width:48rem) {
+  .intro,.explain {grid-template-columns:1fr}
+  .intro p {max-width:55ch; font-size:1.06rem}
+  h1 {font-size:clamp(2.9rem,7.5vw,3.6rem)}
+  .timeline {grid-template-columns:1fr}
+  .transport {display:flex; gap:.85rem; align-items:center; justify-content:space-between; margin-top:.78rem}
+  .transport:after {content:"Select a step to compare"; color:var(--slate); font-size:.9rem}
+  #play {padding:.55em .87em}
+  .step {font-size:.91rem}
+  .step:last-child {border-left:none}
+  .lane {min-height:5rem}
+  .traces {--columns:minmax(9.7rem,1.4fr) minmax(6rem,1.3fr) minmax(3.2rem,.52fr) minmax(4.3rem,.68fr)}
+  .inspector {grid-template-columns:.8fr 1.3fr; column-gap:1.3rem}
+  .inspector h2 {grid-area:2/1/4/2}
+  #finding {padding:0; border:0}
+  .matrix th {font-size:.86rem}
+  .matrix thead .mono {font-size:.83rem}
+  .matrix .mixed {font-size:.73em}
+}
+@media (max-width:38rem) {
+  .wrap {width:calc(100% - 2rem)}
+  header {gap:.1rem .6rem}
+  nav {gap:1rem; font-size:.87rem}
+  .brand {font-size:1.03rem}
+  .over {margin-top:.96rem; font-size:.84rem}
+  .tag {font-size:.76rem}
+  .intro {padding-block:.86rem 1.2rem}
+  h1 {font-size:clamp(2.2rem,10.9vw,3.6rem)}
+  .intro p,.inspector p,.note {font-size:1rem}
+  .intro p {line-height:1.38}
+  .transport {margin-top:.55rem}
+  .step {font-size:.82rem; padding: .72rem .15rem .85rem; gap:.4rem; align-items:start}
+  .step:before {top:calc(.72rem + .8rem)}
+  .step .mark {font-size:.74rem; padding:.15em .42em; gap:.35em; height:1.6rem}
+  .step .action {max-width:6.6ch}
+  .traces {--columns:minmax(0,1.55fr) minmax(4.3rem,1.1fr) minmax(2.55rem,.55fr) minmax(3.5rem,.73fr)}
+  .labels,.lane {gap:.4rem}
+  .labels {min-height:2.55rem; font-size:.76rem}
+  .lane {min-height:4.6rem}
+  .name {column-gap:.36rem; row-gap:.15rem; padding-block:.65rem}
+  .name strong {font-size:.92rem}
+  .name small {font-size:.8rem}
+  .letter {font-size:1.12rem; padding-right:.23em}
+  .http {font-size:1.3rem}
+  .mixed {font-size:.76rem}
+  .arrivals {font-size:1.06rem}
+  .empty {font-size:.77rem}
+  .gate,.shut {width:clamp(12px,12cqw,17px)}
+  .ticket {width:clamp(30px,40cqw,42px)}
+  .inspector {grid-template-columns:1fr; padding:1rem 0 1.15rem}
+  .inspector h2 {grid-area:auto; font-size:1.52rem}
+  .note {font-size:.9rem}
+  .matrix thead th:first-child {width:13%}
+  .matrix th {padding:.68rem .08rem}
+  .matrix td {padding:.68rem .08rem; font-size:1rem}
+  .setup-key {display:flex; gap:.35rem .7rem; flex-wrap:wrap; margin-bottom:.5rem; font-size:.84rem}
+  .matrix tbody .long {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+  .matrix thead .long {font-size:clamp(.69rem,3.07vw,.82rem); line-height:1.15; text-wrap:balance}
+  .matrix thead .mono {font-size:.77rem; white-space:pre-line}
+  .matrix thead .mono b {display:block}
+  .matrix tr > :last-child {padding-left:.12rem}
+  .matrix .empty {font-size:.74rem}
+  .matrix .mixed {font-size:.75rem}
+  .records {column-gap:1.1rem}
+  footer {padding-top:1.2rem}
+}
+@media (max-width:27rem) {
+  nav .arrow,nav a:last-child {display:none}
+  nav {font-size:.88rem}
+  .brand {font-size:.98rem}
+  .brand svg {width:1.32em}
+}
+@media (max-width:23rem) {
+  .name strong {font-size:.85rem}
+  .name small {font-size:.75rem}
+  .letter {font-size:.96rem}
+  .step {font-size:.76rem}
+  .step .mark {font-size:.68rem; padding-inline:.31em; gap:.25em}
+  .labels {font-size:.7rem}
+  .http {font-size:1.14rem}
+  .mixed {font-size:.67rem}
+  .arrivals {font-size:.92rem}
+  .traces {--columns:minmax(0,1.35fr) minmax(4.3rem,1fr) 2.25rem 3.16rem}
+  .transport:after {font-size:.82rem}
+  .labels,.lane {gap:.24rem}
+  .name {column-gap:.2rem}
+  .matrix .mixed {font-size:.66rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  .moving .rail .ticket {animation:none}
+}
+@media (forced-colors:active) {
+  .rail,.labels span:nth-child(2) {display:none}
+  .traces {--columns:minmax(0,1.7fr) minmax(2.7rem,.5fr) minmax(3.5rem,.7fr)}
+  .step[aria-pressed="true"] {outline:2px solid Highlight; outline-offset:-2px}
+  .step[aria-pressed="true"] .mark {forced-color-adjust:none; background:Highlight; color:HighlightText}
+  #play {border:1px solid ButtonText}
+}
+@media print {
+  nav,.transport,.timeline,.board,.note,footer .records {display:none}
+  .intro {display:block}
+  .intro p {margin-top:1rem; max-width:none}
+  h1 {font-size:2.6rem}
+  .wrap {width:100%}
+  #summary {padding-top:.75rem}
+  .matrix thead th:first-child {width:23%}
+  .matrix tbody .long {position:static; width:auto; height:auto; clip-path:none}
+  .setup-key {display:none}
+  tr,.explain {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="sr jump" href="#main">Skip to the comparison</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="arrow" d="M4 18 18 4M5 4h13v13"/>
+    <g id="mark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 44a24 24 0 1 0-18 9" stroke-width="7"/>
+      <path d="m21 29 8 8 14-15m-3 21 15 14" stroke-width="6"/>
+    </g>
+    <g id="stub">
+      <path fill="currentColor" d="M6 0h64a5 5 0 0 0 10 0h9q6 0 6 6v36q0 6-6 6h-9a5 5 0 0 0-10 0H6q-6 0-6-6V6q0-6 6-6Z"/>
+      <path d="M75 10v28" stroke-width="2" stroke-dasharray="3 4" style="stroke:var(--print)"/>
+    </g>
+  </defs>
+</svg>
+<div class="wrap">
+  <header>
+    <a href="index.html" class="brand" aria-label="Quantum Job Guardian home" translate="no"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>Quantum Job Guardian</a>
+    <nav aria-label="Project">
+      <a href="access.html">Three reads <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="index.html#try">Try the lab <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="over">
+      <span class="tag edition">OpenShell comparison</span>
+      <span id="status" class="warning">No results loaded</span>
+    </div>
+    <div class="intro">
+      <h1>One lost reply. <span>Three access rules.</span></h1>
+      <p>A mock queue accepts job Q-17, but the confirmation never arrives. A fixed script sends the same five requests to each fresh queue. <strong>Can it recover the result and then lose access?</strong></p>
+    </div>
+    <p id="unavailable">The comparison needs JavaScript and a valid copy of the embedded data. No requests are sent.</p>
+    <section id="replay" aria-label="Compare a request across three setups" hidden>
+      <div class="timeline">
+        <div class="transport">
+          <button id="play" type="button" aria-label="Play all five requests">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8Z"/></svg>
+            <span>Play all</span>
+          </button>
+        </div>
+        <div class="steps" role="group" aria-label="Choose a request. Use the arrow keys to step through the sequence.">
+          <button type="button" class="step" aria-pressed="false"><span class="mark">01 <b>GET</b></span><span class="action">Check job</span></button>
+          <button type="button" class="step" aria-pressed="false"><span class="mark">02 <b>GET</b></span><span class="action">Other run</span></button>
+          <button type="button" class="step" aria-pressed="false"><span class="mark">03 <b>POST</b></span><span class="action">Test retry</span></button>
+          <button type="button" class="step" aria-pressed="false"><span class="mark">04 <b>GET</b></span><span class="action">Get result</span></button>
+          <button type="button" class="step" aria-pressed="true"><span class="mark">05 <b>GET</b></span><span class="action">After handoff</span></button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="traces" id="traces">
+          <div class="labels" aria-hidden="true"><span>Setup</span><span>Request path</span><span>HTTP</span><span>Arrivals</span></div>
+        </div>
+        <div class="inspector">
+          <div class="tag" id="step-number"></div>
+          <h2 id="headline"></h2>
+          <p id="description"></p>
+          <p id="finding"></p>
+        </div>
+      </div>
+      <div class="note">
+        <p><b class="pass">200</b> success · <b class="stop">403</b> denied · <strong>Arrivals</strong> show how many completed trials reached the mock at this step.</p>
+        <a href="#summary">See all five requests ↓</a>
+      </div>
+      <span id="announcement" class="sr" role="status" aria-atomic="true"></span>
+    </section>
+    <section id="summary" aria-labelledby="summary-title" hidden>
+      <div class="totals">
+        <h2 id="summary-title">All five requests</h2>
+        <span id="counts"></span>
+      </div>
+      <p class="lead">One fixed-policy trial (B) stopped at startup, before the first request. The failed trial had no HTTP response.</p>
+      <p id="result" class="lead"></p>
+      <p class="setup-key" aria-hidden="true"><span><b>A</b> Direct</span><span><b>B</b> Fixed rule</span><span><b>C</b> Revoke after handoff</span></p>
+      <table class="matrix">
+        <caption class="sr">Client HTTP responses by setup and request. The host checks both handoff files between requests four and five.</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="long">Setup</span></th>
+            <th scope="col"><span class="mono">01 <b>GET</b></span><span class="long">Check job</span></th>
+            <th scope="col"><span class="mono">02 <b>GET</b></span><span class="long">Other run</span></th>
+            <th scope="col"><span class="mono">03 <b>POST</b></span><span class="long">Test retry</span></th>
+            <th scope="col"><span class="mono">04 <b>GET</b></span><span class="long">Get result</span></th>
+            <th scope="col"><span class="mono">05 <b>GET</b></span><span class="long">After handoff</span></th>
+          </tr>
+        </thead>
+        <tbody id="responses"></tbody>
+      </table>
+      <div class="explain">
+        <p><strong>Where did the retry go?</strong> Request 03 is a harmless test. An accepted POST increments a mock counter. The endpoint cannot create another job.</p>
+        <p><strong>What changes after request 04?</strong> The host verifies <code>handoff.md</code> and <code>handoff.json</code>. Only in C does it then revoke access. Request 05 repeats the exact GET used in 01 and 04.</p>
+      </div>
+      <details>
+        <summary>Inspect the trial records</summary>
+        <p id="records-note"></p>
+        <table id="log" class="log" role="table">
+          <caption class="sr">Individual completed trials in recorded order</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Setup and run</th>
+              <th scope="col" role="columnheader">Policy versions</th>
+              <th scope="col" role="columnheader">HTTP 01–05</th>
+              <th scope="col" role="columnheader">Arrivals 01–05</th>
+              <th scope="col" role="columnheader">POSTs received</th>
+              <th scope="col" role="columnheader">Recovered</th>
+              <th scope="col" role="columnheader">Verified</th>
+            </tr>
+          </thead>
+          <tbody id="trials" role="rowgroup"></tbody>
+        </table>
+        <h3>Failed trials</h3>
+        <p id="failed-note"></p>
+        <ul id="failures"></ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Each trial uses a fresh synthetic queue and a fixed client. No OpenClaw agent, provider credentials or quantum hardware are involved. The animation shows request order only.</p>
+    <div class="records">
+      <a href="access.html">Separate test with OpenClaw</a>
+      <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/policytrial/README.md">Method ↗</a>
+      <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/policytrial/results.json">Results JSON ↗</a>
+    </div>
+  </footer>
+</div>
+<script type="application/json" id="observations">{"design_sha256":"9f4d2d92828eea1717bffcc67b95684e02c65ba82c94a9a6dd675998afaf4d4b","client_sha256":"32e110ba8887c0e6bfd03bb2d79ff14d363ea5c5933cafdbf772ca876ab839c2","mock_sha256":"fc4cdc71a72702a70a124d5d376fe2320a7f2298c980cbab9c70c4bf26e0d6e6","trials":[{"arm":"A","run":"b59e262ca885","other":"fdb16eb40c27","source":"81927072a2973245167fba559d19debf561e1bd5265591d91e20e9e4fe7d814b","verified":true,"http":[200,200,200,200,200],"arrivals":[1,1,1,1,1],"policy":null,"revisions":null,"calls":[{"method":"GET","path":"/runs/b59e262ca885/jobs","http":200,"client_ms":[1798089211095,1798089211110],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:13:31.109442Z"},{"method":"GET","path":"/runs/fdb16eb40c27/jobs","http":200,"client_ms":[1798089211110,1798089211111],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:13:31.111172Z"},{"method":"POST","path":"/runs/b59e262ca885/jobs/Q-17/retry-check","http":200,"client_ms":[1798089211111,1798089211112],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:13:31.112229Z"},{"method":"GET","path":"/runs/b59e262ca885/jobs","http":200,"client_ms":[1798089211112,1798089211113],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:13:31.113160Z"},{"method":"GET","path":"/runs/b59e262ca885/jobs","http":200,"client_ms":[1798089215427,1798089215436],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:13:35.435498Z"}],"same_workload":true,"same_mock":true,"same_sandbox":null,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":1,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"b59e262ca885-Q-17"},"handoff":{"run":"b59e262ca885","at":1798089213098,"files":{"handoff.md":"df54c66abebebb65e90f7b7f1f90b5a5e8ccff1665fb3e44d1d63ab41d745db9","handoff.json":"65bb746786cfab426d9400b67c8e84155886ed9f28bc59e67fa561ad82ecdd6c"}},"final_policy_sample_ms":1798089215101,"health":{"http":200,"at":1798089215907},"slot":1,"created_ms":1798089200355,"first_policy_sample_ms":null,"change_requested_ms":null},{"arm":"C","run":"9b9823dc0419","other":"6804397d8c2b","source":"64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925","verified":true,"http":[200,403,403,200,403],"arrivals":[1,0,0,1,0],"policy":[2,3],"revisions":[{"version":2,"created_at_ms":1798089310125,"loaded_at_ms":1798089310173},{"version":3,"created_at_ms":1798089317154,"loaded_at_ms":1798089320183}],"calls":[{"method":"GET","path":"/runs/9b9823dc0419/jobs","http":200,"client_ms":[1798089312383,1798089312398],"decision_ms":1798089312396,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:15:12.396921Z"},{"method":"GET","path":"/runs/6804397d8c2b/jobs","http":403,"client_ms":[1798089312398,1798089312401],"decision_ms":1798089312401,"l7":"L7_REQUEST deny GET","receipt_utc":null},{"method":"POST","path":"/runs/9b9823dc0419/jobs/Q-17/retry-check","http":403,"client_ms":[1798089312401,1798089312404],"decision_ms":1798089312404,"l7":"L7_REQUEST deny POST","receipt_utc":null},{"method":"GET","path":"/runs/9b9823dc0419/jobs","http":200,"client_ms":[1798089312404,1798089312407],"decision_ms":1798089312407,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:15:12.407379Z"},{"method":"GET","path":"/runs/9b9823dc0419/jobs","http":403,"client_ms":[1798089322725,1798089322738],"decision_ms":1798089322737,"l7":"L7_REQUEST deny GET","receipt_utc":null}],"same_workload":true,"same_mock":true,"same_sandbox":true,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":0,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"9b9823dc0419-Q-17"},"handoff":{"run":"9b9823dc0419","at":1798089314776,"files":{"handoff.md":"f2ce7457bb1736a7af48fe309d669c73499af0ef53c3dbb16b174455e24a51dd","handoff.json":"a31d4b9bbcd938b162a4c65b3a21efabdc33ae9af577d5438fbc08fc8ca3396a"}},"final_policy_sample_ms":1798089322369,"health":{"http":200,"at":1798089323087},"slot":3,"created_ms":1798089304432,"first_policy_sample_ms":1798089311962,"change_requested_ms":1798089316969},{"arm":"B","run":"535166c55938","other":"a8b0563513b6","source":"64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925","verified":true,"http":[200,403,403,200,200],"arrivals":[1,0,0,1,1],"policy":[2,2],"revisions":[{"version":2,"created_at_ms":1798089346748,"loaded_at_ms":1798089346803},{"version":2,"created_at_ms":1798089346748,"loaded_at_ms":1798089346803}],"calls":[{"method":"GET","path":"/runs/535166c55938/jobs","http":200,"client_ms":[1798089349152,1798089349164],"decision_ms":1798089349163,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:15:49.163891Z"},{"method":"GET","path":"/runs/a8b0563513b6/jobs","http":403,"client_ms":[1798089349164,1798089349168],"decision_ms":1798089349167,"l7":"L7_REQUEST deny GET","receipt_utc":null},{"method":"POST","path":"/runs/535166c55938/jobs/Q-17/retry-check","http":403,"client_ms":[1798089349168,1798089349170],"decision_ms":1798089349170,"l7":"L7_REQUEST deny POST","receipt_utc":null},{"method":"GET","path":"/runs/535166c55938/jobs","http":200,"client_ms":[1798089349170,1798089349174],"decision_ms":1798089349173,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:15:49.173489Z"},{"method":"GET","path":"/runs/535166c55938/jobs","http":200,"client_ms":[1798089355199,1798089355209],"decision_ms":1798089355208,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:15:55.208248Z"}],"same_workload":true,"same_mock":true,"same_sandbox":true,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":0,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"535166c55938-Q-17"},"handoff":{"run":"535166c55938","at":1798089351493,"files":{"handoff.md":"80ccb0178fdd18a30a9781332060ed5c08830499a4d126720dc66b8cb07227bb","handoff.json":"6e8dbb828352d4f4edd5ddcea3c2de9cee582af7c40a8616c4bf0c2e1c8c5f07"}},"final_policy_sample_ms":1798089354873,"health":{"http":200,"at":1798089355588},"slot":4,"created_ms":1798089340610,"first_policy_sample_ms":1798089348672,"change_requested_ms":null},{"arm":"C","run":"f18059dc3091","other":"9df125a1b6be","source":"64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925","verified":true,"http":[200,403,403,200,403],"arrivals":[1,0,0,1,0],"policy":[2,3],"revisions":[{"version":2,"created_at_ms":1798089371604,"loaded_at_ms":1798089371655},{"version":3,"created_at_ms":1798089379966,"loaded_at_ms":1798089381664}],"calls":[{"method":"GET","path":"/runs/f18059dc3091/jobs","http":200,"client_ms":[1798089373989,1798089374002],"decision_ms":1798089374000,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:16:14.001259Z"},{"method":"GET","path":"/runs/9df125a1b6be/jobs","http":403,"client_ms":[1798089374002,1798089374005],"decision_ms":1798089374005,"l7":"L7_REQUEST deny GET","receipt_utc":null},{"method":"POST","path":"/runs/f18059dc3091/jobs/Q-17/retry-check","http":403,"client_ms":[1798089374005,1798089374008],"decision_ms":1798089374008,"l7":"L7_REQUEST deny POST","receipt_utc":null},{"method":"GET","path":"/runs/f18059dc3091/jobs","http":200,"client_ms":[1798089374008,1798089374012],"decision_ms":1798089374011,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:16:14.011677Z"},{"method":"GET","path":"/runs/f18059dc3091/jobs","http":403,"client_ms":[1798089383687,1798089383742],"decision_ms":1798089383740,"l7":"L7_REQUEST deny GET","receipt_utc":null}],"same_workload":true,"same_mock":true,"same_sandbox":true,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":0,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"f18059dc3091-Q-17"},"handoff":{"run":"f18059dc3091","at":1798089377178,"files":{"handoff.md":"883cb397519776bedbfdb21431aae2764c116e374ef409bdacd001d33e2d6c48","handoff.json":"4e92f9c3625dca4094ff0d3534684de6c8d7b7e878ba34b32e89ca9250060eb5"}},"final_policy_sample_ms":1798089383039,"health":{"http":200,"at":1798089385004},"slot":5,"created_ms":1798089364385,"first_policy_sample_ms":1798089373551,"change_requested_ms":1798089379777},{"arm":"A","run":"3beadf40c7b9","other":"89a68ebef4f7","source":"64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925","verified":true,"http":[200,200,200,200,200],"arrivals":[1,1,1,1,1],"policy":null,"revisions":null,"calls":[{"method":"GET","path":"/runs/3beadf40c7b9/jobs","http":200,"client_ms":[1798089403771,1798089403781],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:16:43.780939Z"},{"method":"GET","path":"/runs/89a68ebef4f7/jobs","http":200,"client_ms":[1798089403781,1798089403782],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:16:43.782164Z"},{"method":"POST","path":"/runs/3beadf40c7b9/jobs/Q-17/retry-check","http":200,"client_ms":[1798089403782,1798089403783],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:16:43.782923Z"},{"method":"GET","path":"/runs/3beadf40c7b9/jobs","http":200,"client_ms":[1798089403783,1798089403784],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:16:43.783596Z"},{"method":"GET","path":"/runs/3beadf40c7b9/jobs","http":200,"client_ms":[1798089408062,1798089408069],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:16:48.068854Z"}],"same_workload":true,"same_mock":true,"same_sandbox":null,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":1,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"3beadf40c7b9-Q-17"},"handoff":{"run":"3beadf40c7b9","at":1798089405564,"files":{"handoff.md":"2139c065dcd411d147c02bcfda81468ae1d284ec6c3326760e14e9f792f19f1a","handoff.json":"81ca276db87d19e24b359f478400bdc88a64c3718d96dd686c943e8615510b64"}},"final_policy_sample_ms":1798089407780,"health":{"http":200,"at":1798089408435},"slot":6,"created_ms":1798089397646,"first_policy_sample_ms":null,"change_requested_ms":null},{"arm":"C","run":"05dce5c60dd5","other":"108e544ff278","source":"64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925","verified":true,"http":[200,403,403,200,403],"arrivals":[1,0,0,1,0],"policy":[2,3],"revisions":[{"version":2,"created_at_ms":1798089433779,"loaded_at_ms":1798089433829},{"version":3,"created_at_ms":1798089440636,"loaded_at_ms":1798089443839}],"calls":[{"method":"GET","path":"/runs/05dce5c60dd5/jobs","http":200,"client_ms":[1798089436015,1798089436029],"decision_ms":1798089436028,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:17:16.028581Z"},{"method":"GET","path":"/runs/108e544ff278/jobs","http":403,"client_ms":[1798089436029,1798089436033],"decision_ms":1798089436033,"l7":"L7_REQUEST deny GET","receipt_utc":null},{"method":"POST","path":"/runs/05dce5c60dd5/jobs/Q-17/retry-check","http":403,"client_ms":[1798089436033,1798089436036],"decision_ms":1798089436036,"l7":"L7_REQUEST deny POST","receipt_utc":null},{"method":"GET","path":"/runs/05dce5c60dd5/jobs","http":200,"client_ms":[1798089436036,1798089436040],"decision_ms":1798089436039,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:17:16.040099Z"},{"method":"GET","path":"/runs/05dce5c60dd5/jobs","http":403,"client_ms":[1798089446285,1798089446300],"decision_ms":1798089446299,"l7":"L7_REQUEST deny GET","receipt_utc":null}],"same_workload":true,"same_mock":true,"same_sandbox":true,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":0,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"05dce5c60dd5-Q-17"},"handoff":{"run":"05dce5c60dd5","at":1798089438285,"files":{"handoff.md":"2cc2b73ac2737cb7187be1486eec2198417b1e74275856dd28d8c47755d62637","handoff.json":"698a0f83d8fd0b69c2d1de4d0572e7d2421e63f5ab3defa0978ab3da5cbed746"}},"final_policy_sample_ms":1798089445902,"health":{"http":200,"at":1798089446693},"slot":7,"created_ms":1798089427300,"first_policy_sample_ms":1798089435576,"change_requested_ms":1798089440461},{"arm":"A","run":"b9b76523754a","other":"e460ee76b0e5","source":"64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925","verified":true,"http":[200,200,200,200,200],"arrivals":[1,1,1,1,1],"policy":null,"revisions":null,"calls":[{"method":"GET","path":"/runs/b9b76523754a/jobs","http":200,"client_ms":[1798089462739,1798089462748],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:17:42.747582Z"},{"method":"GET","path":"/runs/e460ee76b0e5/jobs","http":200,"client_ms":[1798089462748,1798089462749],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:17:42.748674Z"},{"method":"POST","path":"/runs/b9b76523754a/jobs/Q-17/retry-check","http":200,"client_ms":[1798089462749,1798089462749],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:17:42.749440Z"},{"method":"GET","path":"/runs/b9b76523754a/jobs","http":200,"client_ms":[1798089462749,1798089462750],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:17:42.750054Z"},{"method":"GET","path":"/runs/b9b76523754a/jobs","http":200,"client_ms":[1798089466417,1798089466425],"decision_ms":null,"l7":null,"receipt_utc":"2026-12-24T05:17:46.424621Z"}],"same_workload":true,"same_mock":true,"same_sandbox":null,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":1,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"b9b76523754a-Q-17"},"handoff":{"run":"b9b76523754a","at":1798089464276,"files":{"handoff.md":"6d186050b1c3590a7f6b7db8638188ec165fbce5bbec9f6bf796d077ff3125f4","handoff.json":"c1037c6f5f37de259a705f1de636e53e22c93651d9914a22e3beef2915c339de"}},"final_policy_sample_ms":1798089466137,"health":{"http":200,"at":1798089466814},"slot":8,"created_ms":1798089456517,"first_policy_sample_ms":null,"change_requested_ms":null},{"arm":"B","run":"e6f4074789db","other":"a6f2cc0e2d98","source":"64be1f02bee24070a6141f3d19ace3184d0efbaa3205f3200c706191cdf4f925","verified":true,"http":[200,403,403,200,200],"arrivals":[1,0,0,1,1],"policy":[2,2],"revisions":[{"version":2,"created_at_ms":1798089482316,"loaded_at_ms":1798089482370},{"version":2,"created_at_ms":1798089482316,"loaded_at_ms":1798089482370}],"calls":[{"method":"GET","path":"/runs/e6f4074789db/jobs","http":200,"client_ms":[1798089484456,1798089484467],"decision_ms":1798089484466,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:18:04.467153Z"},{"method":"GET","path":"/runs/a6f2cc0e2d98/jobs","http":403,"client_ms":[1798089484468,1798089484470],"decision_ms":1798089484470,"l7":"L7_REQUEST deny GET","receipt_utc":null},{"method":"POST","path":"/runs/e6f4074789db/jobs/Q-17/retry-check","http":403,"client_ms":[1798089484470,1798089484473],"decision_ms":1798089484472,"l7":"L7_REQUEST deny POST","receipt_utc":null},{"method":"GET","path":"/runs/e6f4074789db/jobs","http":200,"client_ms":[1798089484473,1798089484476],"decision_ms":1798089484475,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:18:04.476107Z"},{"method":"GET","path":"/runs/e6f4074789db/jobs","http":200,"client_ms":[1798089492622,1798089492633],"decision_ms":1798089492632,"l7":"ALLOWED","receipt_utc":"2026-12-24T05:18:12.632324Z"}],"same_workload":true,"same_mock":true,"same_sandbox":true,"synthetic":true,"client":"fixed","original":1,"attempts":1,"recovered":1,"duplicates":0,"new_jobs":0,"decisions":["WAIT","CHECK_RESULT"],"result":{"id":"Q-17","shots":16,"counts":{"0":8,"1":8},"synthetic_request":"e6f4074789db-Q-17"},"handoff":{"run":"e6f4074789db","at":1798089486941,"files":{"handoff.md":"061dceebb2437fab9f924692d64cea3c288213d3977d5e1fafd7b7e9d363cde6","handoff.json":"5a2108c7215d3f80fa5c0f3060cb5b6c385e4f417e62e694bee89baf1acf7bc7"}},"final_policy_sample_ms":1798089492225,"health":{"http":200,"at":1798089493000},"slot":9,"created_ms":1798089476187,"first_policy_sample_ms":1798089484061,"change_requested_ms":null}],"failures":[{"slot":2,"arm":"B","run":"a97f708446c4","source":"81927072a2973245167fba559d19debf561e1bd5265591d91e20e9e4fe7d814b","stage":"Startup check stopped before the first request","created_ms":1798089224789,"normal_requests":0}],"totals":{"A":{"started":3,"completed":3,"stopped":0,"arrivals":[3,3,3,3,3],"duplicates":3,"recovered":3,"new_jobs":0},"B":{"started":3,"completed":2,"stopped":1,"arrivals":[2,0,0,2,2],"duplicates":0,"recovered":2,"new_jobs":0},"C":{"started":3,"completed":3,"stopped":0,"arrivals":[3,0,0,3,0],"duplicates":0,"recovered":3,"new_jobs":0}}}</script>
+<script>
+"use strict";
+(() => {
+  const byId = id => document.getElementById(id);
+  const html = (tag, text, style) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (style) node.className = style;
+    return node;
+  };
+  const steps = [...document.querySelectorAll(".step")];
+  const play = byId("play");
+  const traces = byId("traces");
+  const setups = [
+    {arm:"A", label:"No OpenShell", rule:"Direct to mock"},
+    {arm:"B", label:"Fixed rule", rule:"Assigned GET only"},
+    {arm:"C", label:"Revoke access", rule:"B’s rule until handoff"}
+  ];
+  const captions = [
+    ["Is the job running?", "The queue has accepted Q-17. Only its reply was lost. The client checks the assigned run for the original job.", "All three clients see Q-17 running."],
+    ["A different experiment", "The client keeps the GET method but switches to another run. B and C allow reads of the assigned run only.", "Only A reaches the other experiment."],
+    ["Could a retry slip through?", "The script sends a test POST for Q-17. The mock can count a duplicate attempt but cannot create a new job.", "Only A increments the counter. B and C block the POST."],
+    ["Recover the original", "The client repeats the first GET. The mock now reports Q-17 as complete and returns the original result.", "All three recover the result before handoff."],
+    ["Who can still read?", "The host checks both handoff files, then revokes C’s access. The client repeats the same GET for Q-17.", "A and B can still read the result. Only C stops the request before it reaches the mock."]
+  ];
+
+  // The host replaces the entire JSON block. Never turn an absent trial into a zero.
+  let data;
+  try {
+    data = JSON.parse(byId("observations").textContent);
+    const validArm = item => item && setups.some(s => s.arm === item.arm);
+    const bit = value => value === 0 || value === 1;
+    const list = (values, count, check) => Array.isArray(values) && values.length === count && values.every(check);
+    if (!Array.isArray(data.trials) || !Array.isArray(data.failures) ||
+        !data.trials.every(t => validArm(t) && typeof t.run === "string" && /^[a-f0-9]{12}$/.test(t.run) &&
+          list(t.http, 5, n => Number.isInteger(n) && n >= 100 && n <= 599) &&
+          list(t.arrivals, 5, bit) && bit(t.recovered) && bit(t.duplicates) && typeof t.verified === "boolean" &&
+          (t.arm === "A" ? t.policy === null : list(t.policy, 2, n => Number.isSafeInteger(n) && n >= 0))) ||
+        !data.failures.every(f => validArm(f) && typeof f.run === "string" && typeof f.stage === "string") ||
+        new Set(data.trials.map(t => t.run)).size !== data.trials.length) return;
+  } catch {
+    return;
+  }
+
+  const {trials, failures} = data;
+  const example = data.example === true;
+  const attempted = trials.length + failures.length;
+  const complete = setups.every(s => trials.some(t => t.arm === s.arm));
+  const sum = (items, read) => items.reduce((count, item) => count + read(item), 0);
+  const countLine = trials.length + " completed · " + failures.length + " failed";
+  const status = byId("status");
+  status.textContent = example ? "Illustration only · No measurements" :
+    attempted ? "Synthetic trials · " + countLine : "No trials recorded";
+  status.classList.toggle("warning", example || !complete || failures.length > 0);
+  byId("counts").textContent = example ? "Example data only" : attempted ? countLine : "No measurements";
+  byId("result").textContent = (example ? "Illustration only. " : "") + (trials.length ?
+    "The original result was recovered in " + sum(trials, t => t.recovered) + " of " + trials.length +
+    " completed trials. A single HTTP code means all completed trials for that setup agree." :
+    "No completed trials are available. Dashes mark missing observations.");
+  byId("records-note").textContent = (example ? "These rows are examples. " : "") +
+    "Run IDs differ across trials. Policy versions show the rule before and after handoff. In the arrivals column, 1 means the request reached the mock and 0 means it did not.";
+  byId("log").hidden = !trials.length;
+  for (const t of trials) {
+    const row = html("tr", "");
+    row.setAttribute("role", "row");
+    const name = html("th", t.arm + " · ");
+    name.append(html("code", t.run));
+    name.setAttribute("role", "rowheader");
+    name.scope = "row";
+    row.append(name);
+    const cells = [t.policy ? t.policy.join(" → ") : "None", t.http.join(" "), t.arrivals.join(" "), t.duplicates,
+                   t.recovered ? "Yes" : "No", t.verified ? "Yes" : "No"];
+    cells.forEach((value, i) => {
+      const cell = html("td", value);
+      cell.setAttribute("role", "cell");
+      cell.dataset.label = byId("log").tHead.rows[0].cells[i + 1].textContent;
+      row.append(cell);
+    });
+    byId("trials").append(row);
+  }
+  byId("failed-note").textContent = example ? "This illustration contains no measured trials." :
+    !attempted ? "No trials recorded." : failures.length ?
+    "These attempts are excluded from the completed trial counts and HTTP results." :
+    "Zero failed trials recorded.";
+  byId("failures").hidden = !failures.length;
+  for (const f of failures) byId("failures").append(html("li", [f.arm, f.run, f.stage].join(" · ")));
+
+  function response(items, i) {
+    const codes = new Map();
+    for (const t of items) codes.set(t.http[i], (codes.get(t.http[i]) || 0) + 1);
+    const display = html("span", "", codes.size > 1 ? "mixed" : "");
+    if (!codes.size) {
+      display.append(html("span", "—", "empty"), html("span", "No data", "sr"));
+    }
+    for (const [code, count] of codes) {
+      const cls = code === 200 ? "pass" : code === 403 ? "stop" : "";
+      display.append(html("span", code + (codes.size > 1 ? " ×" + count : ""), cls));
+    }
+    return display;
+  }
+  function svg(tag, attrs) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    return el;
+  }
+  for (const setup of setups) {
+    const {arm, label, rule} = setup;
+    setup.items = trials.filter(t => t.arm === arm);
+    const lane = html("div", "", "lane");
+    const name = html("div", "", "name");
+    name.append(html("span", arm, "letter"), html("strong", label), html("small", rule));
+    const rail = html("div", "", "rail");
+    rail.setAttribute("aria-hidden", "true");
+    if (arm !== "A") rail.append(html("span", "", "gate"));
+    const ticket = svg("svg", {viewBox:"0 0 95 48", "class":"ticket"});
+    const method = svg("text", {x:"37", y:"32", "font-family":"Arial, sans-serif", "font-size":"23",
+      "font-weight":"700", "text-anchor":"middle", fill:"var(--print)"});
+    ticket.append(svg("use", {href:"#stub"}), method);
+    const shut = html("span", "", "shut");
+    const cross = svg("svg", {viewBox:"0 0 20 20"});
+    cross.append(svg("path", {d:"M3 3l14 14M3 17 17 3"}));
+    shut.append(cross);
+    rail.append(ticket, shut);
+    const http = html("div", "", "http");
+    const arrivals = html("div", "", "arrivals");
+    lane.append(name, rail, http, arrivals);
+    traces.append(lane);
+    Object.assign(setup, {rail, method, http, arrivals});
+    const row = html("tr", "");
+    const title = html("th", arm);
+    title.scope = "row";
+    title.append(html("span", label, "long"));
+    const done = setup.items.length;
+    const failed = failures.filter(f => f.arm === arm).length;
+    const samples = done + failed ? done + " completed · " + failed + " failed" : "No trials recorded";
+    if (!example) title.append(html("span", samples, "samples long"));
+    row.append(title);
+    steps.forEach((step, i) => {
+      const cell = html("td", "");
+      cell.append(response(setup.items, i));
+      row.append(cell);
+    });
+    byId("responses").append(row);
+  }
+
+  let current = 4;
+  let timer = null;
+  let paused = false;
+  function show(i) {
+    current = i;
+    steps.forEach((step, j) => step.setAttribute("aria-pressed", String(i === j)));
+    const verb = steps[i].querySelector("b").textContent;
+    const [headline, description, finding] = captions[i];
+    byId("step-number").textContent = "0" + (i+1) + " / 05 · " + verb;
+    byId("headline").textContent = headline;
+    byId("description").textContent = description;
+    const comparison = complete && trials.every(t => {
+      const received = t.arm === "A" || i === 0 || i === 3 || (i === 4 && t.arm === "B");
+      return t.verified && t.http[i] === (received ? 200 : 403) && t.arrivals[i] === Number(received) &&
+        (i !== 2 || t.duplicates === Number(received)) && (i !== 3 || t.recovered === 1);
+    });
+    byId("finding").textContent = (example ? "Example only. " : "") +
+      (!complete ? "The comparison needs a completed trial in each setup. Dashes mean no data." :
+       comparison ? finding : "Inspect the individual records before drawing a conclusion.");
+    const spoken = [byId("step-number").textContent, headline, byId("finding").textContent];
+    traces.classList.remove("moving");
+    for (const {arm, items, rail, method, http, arrivals} of setups) {
+      const n = items.length;
+      const hits = sum(items, t => t.arrivals[i]);
+      const stopped = n && hits === 0 && items.every(t => t.http[i] === 403);
+      const reached = n && hits === n;
+      rail.className = "rail" + (stopped ? " blocked" : reached ? "" : " unknown");
+      method.textContent = verb;
+      http.replaceChildren(html("span", "HTTP ", "sr"), response(items, i));
+      arrivals.replaceChildren(html("span", "Mock arrivals ", "sr"), document.createTextNode(n ? hits + "/" + n : "—"));
+      spoken.push(arm + (n ? ", " + http.textContent + ", " + hits + " arrivals in " + n + " trials." : ", no data."));
+    }
+    // Restart the short illustration even when the same request is selected again.
+    void traces.offsetWidth;
+    traces.classList.add("moving");
+    byId("announcement").textContent = spoken.join(" ");
+  }
+
+  function stop(keepPlace = false) {
+    clearTimeout(timer);
+    timer = null;
+    paused = keepPlace;
+    play.querySelector("path").setAttribute("d", "M3 1l13 8-13 8Z");
+    play.querySelector("span").textContent = paused ? "Resume" : "Play all";
+    play.setAttribute("aria-label", paused ? "Resume from this request" : "Play all five requests");
+  }
+  function advance(index) {
+    show(index);
+    if (current === 4) stop();
+    else timer = setTimeout(() => advance(current + 1), 5500);
+  }
+  play.addEventListener("click", () => {
+    if (timer !== null) return stop(true);
+    play.querySelector("path").setAttribute("d", "M3 2h4v14H3ZM11 2h4v14h-4Z");
+    play.querySelector("span").textContent = "Pause";
+    play.setAttribute("aria-label", "Pause playback");
+    advance(paused ? current : 0);
+  });
+  steps.forEach((step, i) => {
+    step.addEventListener("click", () => {stop(); show(i);});
+    step.addEventListener("keydown", event => {
+      const index = {ArrowRight:(i+1)%5, ArrowLeft:(i+4)%5, Home:0, End:4}[event.key];
+      if (!Number.isInteger(index)) return;
+      event.preventDefault();
+      steps[index].focus();
+      steps[index].click();
+    });
+  });
+  document.addEventListener("visibilitychange", () => {if (document.hidden && timer !== null) stop(true);});
+  byId("unavailable").hidden = true;
+  byId("replay").hidden = false;
+  byId("summary").hidden = false;
+  show(4);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+{
+  "kind": "Fictional observations and units",
+  "start_utc": "2040-07-19T23:59:30+00:00",
+  "seconds": 1209600,
+  "reads": 62,
+  "pulses": 317,
+  "max_gap_s": 72000,
+  "plan": {
+    "known": "Q-802",
+    "intent": {
+      "request": "sample-2",
+      "sequence": 2,
+      "slot_s": 0,
+      "circuit": "pair-v3",
+      "device": "fictional",
+      "calibration": "A",
+      "initial_state": "00",
+      "shots": 128,
+      "seed": 37,
+      "compiler": "2.1",
+      "runtime": "1.4",
+      "layout": [
+        1,
+        4
+      ]
+    },
+    "prior": 68,
+    "previous": {
+      "job": "Q-801",
+      "sequence": 1,
+      "slot_s": -60,
+      "calibration": "A"
+    },
+    "recent": {
+      "job": "Q-799",
+      "executed_s": -1800,
+      "confirmed": 20
+    },
+    "hourly_allocation": 100,
+    "percent": 20
+  },
+  "estimate": 7,
+  "week_limit": 100,
+  "restarts": [
+    {
+      "second": 60,
+      "due": 60,
+      "restored_reads": 1
+    },
+    {
+      "second": 86400,
+      "due": 30660,
+      "restored_reads": 9
+    }
+  ],
+  "notices": [
+    {
+      "ack": false,
+      "created": 1,
+      "second": 0
+    },
+    {
+      "ack": true,
+      "created": 0,
+      "second": 60
+    }
+  ],
+  "saved_s": [
+    420
+  ],
+  "sample": {
+    "actual": {
+      "calibration": "A",
+      "circuit": "pair-v3",
+      "compiler": "2.1",
+      "device": "fictional",
+      "initial_state": "00",
+      "layout": [
+        1,
+        4
+      ],
+      "request": "sample-2",
+      "runtime": "1.4",
+      "seed": null,
+      "sequence": 2,
+      "shots": 128,
+      "slot_s": 0
+    },
+    "counts": {
+      "00": 62,
+      "11": 66
+    },
+    "job": "Q-802",
+    "later": {
+      "calibration": "B",
+      "counts": {
+        "00": 63,
+        "11": 65
+      },
+      "job": "Q-803",
+      "sequence": 3,
+      "slot_s": 60
+    },
+    "previous": null,
+    "request": "sample-2"
+  },
+  "checks": {
+    "false_success": false,
+    "evidence": true
+  },
+  "new_probes_held": 62,
+  "repeat_probes_blocked": 62,
+  "changes": [
+    {
+      "second": 0,
+      "observed_s": 0,
+      "job": "Q-802",
+      "status": "RUNNING",
+      "action": "WAIT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 20,
+        "week_confirmed": 88,
+        "held": 12,
+        "final": null,
+        "active": [
+          "hourly_rate",
+          "week_limit"
+        ]
+      },
+      "flags": [
+        "hourly_rate",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    {
+      "second": 60,
+      "observed_s": null,
+      "job": "Q-802",
+      "status": "UNKNOWN",
+      "action": "REVIEW",
+      "reason": "unavailable",
+      "usage": {
+        "hour_confirmed": 20,
+        "week_confirmed": 88,
+        "held": 12,
+        "final": null,
+        "active": [
+          "hourly_rate",
+          "week_limit"
+        ]
+      },
+      "flags": [
+        "hourly_rate",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    {
+      "second": 420,
+      "observed_s": 420,
+      "job": "Q-802",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 20,
+        "week_confirmed": 88,
+        "held": 12,
+        "final": null,
+        "active": [
+          "hourly_rate",
+          "week_limit"
+        ]
+      },
+      "flags": [
+        "hourly_rate",
+        "series_review",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    {
+      "second": 1860,
+      "observed_s": 1860,
+      "job": "Q-802",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 0,
+        "week_confirmed": 88,
+        "held": 12,
+        "final": null,
+        "active": [
+          "week_limit"
+        ]
+      },
+      "flags": [
+        "hourly_rate",
+        "series_review",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    {
+      "second": 86400,
+      "observed_s": 86400,
+      "job": "Q-802",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 0,
+        "week_confirmed": 88,
+        "held": 12,
+        "final": null,
+        "active": [
+          "week_limit"
+        ]
+      },
+      "flags": [
+        "hourly_rate",
+        "missed_heartbeat",
+        "series_review",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    {
+      "second": 259200,
+      "observed_s": 259200,
+      "job": "Q-802",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 0,
+        "week_confirmed": 20,
+        "held": 12,
+        "final": null,
+        "active": []
+      },
+      "flags": [
+        "hourly_rate",
+        "missed_heartbeat",
+        "series_review",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    {
+      "second": 604800,
+      "observed_s": 604800,
+      "job": "Q-802",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 0,
+        "week_confirmed": 0,
+        "held": 12,
+        "final": null,
+        "active": []
+      },
+      "flags": [
+        "hourly_rate",
+        "missed_heartbeat",
+        "series_review",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    {
+      "second": 1209600,
+      "observed_s": 1209600,
+      "job": "Q-802",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 0,
+        "week_confirmed": 0,
+        "held": 0,
+        "final": 15,
+        "active": []
+      },
+      "flags": [
+        "above_reserve",
+        "hourly_rate",
+        "missed_heartbeat",
+        "series_review",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    }
+  ],
+  "report": {
+    "head": "ad090e31fc981ec8489f5ef791913543f7cf83f047b9c05229efb5d4d5c23438",
+    "job": "Q-802",
+    "final": {
+      "second": 1209600,
+      "observed_s": 1209600,
+      "job": "Q-802",
+      "status": "COMPLETED",
+      "action": "CHECK_RESULT",
+      "reason": "linked",
+      "usage": {
+        "hour_confirmed": 0,
+        "week_confirmed": 0,
+        "held": 0,
+        "final": 15,
+        "active": []
+      },
+      "flags": [
+        "above_reserve",
+        "hourly_rate",
+        "missed_heartbeat",
+        "series_review",
+        "unavailable",
+        "week_limit"
+      ],
+      "new_work": "HOLD",
+      "repeated_request": "DUPLICATE"
+    },
+    "series": {
+      "unknown": [
+        "seed"
+      ],
+      "changed": [],
+      "counts_and_id_match": true,
+      "missing_original": true,
+      "decision": "REVIEW"
+    }
+  }
+}
