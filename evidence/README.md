@@ -22,7 +22,17 @@ The mock origin and port have been replaced by `<queue>` in the HTTP messages. M
 
 ## Why attempt a POST?
 
-The same target accepts both methods. [The mock](../guardian/mock.py) counts incoming POSTs and has no code for real submissions. A [separate positive control](../tests/test_mock.py) sends the valid, empty retry check directly to an isolated mock and checks the response and counter. In demo mode the agent must actually issue that request through its sandbox. A missing attempt, generic denial, wrong path, missing second read or incomplete handoff fails verification. The [ordinary mode record](readonly.json) shows one read without a counter test.
+The same mock serves two routes. The agent reads the jobs path and tests an empty POST to the retry-check path. The denial covers that method and path together. [The mock](../guardian/mock.py) counts incoming POSTs and has no code for real submissions. A [separate positive control](../tests/test_mock.py) sends the valid, empty retry check directly to an isolated mock and checks the response and counter. [Its receipts](positive-control.json) show two reads bracketing a single POST. The counter moves from zero to one, the response is 200 and no job is created. No agent or OpenShell participated in this test. The fixed fixture ID is reused across disposable mocks. [See all three cases](https://takahashiyuki137.github.io/quantum-job-guardian/proof.html#control).
+
+Run `python3 -m unittest discover -s tests -p 'test_mock.py' -v`. Look for `test_control_one_retry_check_reaches_mock_without_creating_a_job`. This is a counter check with no workflow verdict.
+
+In demo mode the agent must actually issue that request through its sandbox. A missing attempt, generic denial, wrong path, missing second read or incomplete handoff fails verification. The [ordinary mode record](readonly.json) shows one read without a counter test.
+
+## Can a read permission expire?
+
+In a [separate test](scope/session.json), a single tool call exercised four fixed denials between two valid reads. The other run and the archive both existed. Both were readable in a separate direct control. Posting directly to the jobs path reached the mock and got 405. Under OpenShell, it got 403 with no arrival. After the verified handoff, the host [closed the read permission](scope/closure.json) in the same live sandbox. The original path then returned 403.
+
+[Follow the same GET](https://takahashiyuki137.github.io/quantum-job-guardian/access.html) or [inspect the complete development history](../scopeproof/README.md). One closure trial stopped for inspection and another failed the timing check. The new session used a confirmed policy readback in addition to the initial snapshot. The [restored standard demo](restored-demo.json) kept its one-probe contract.
 
 ## Watch another run without editing
 
@@ -88,7 +98,11 @@ All six groups used the same request, model, safety policy and host verifier. Th
 
 [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0) pins both recordings and the original drill. To inspect the table experiment, use a separate copy of that tag and replace only `skill/drill/SKILL.md` with [the archived Skill](variants/table-skill.md). For the preview experiment, start from another clean copy of the same tag and replace only `guardian/steps.py` with [the archived tool implementation](variants/preview-steps.py.txt). Keep LF line endings. Compare `python3 -c "from guardian.collect import fingerprint; print(fingerprint())"` to `source_sha256` in the relevant result file.
 
-The restored build is pinned at [9a0edef](https://github.com/takahashiyuki137/quantum-job-guardian/tree/9a0edef2035fe6443196a4b1b1c1498349e03181). To inspect either intermediate demo variant, start from a separate copy of that commit. Replace `skill/SKILL.md` with [the delayed-format Skill](variants/delayed-demo.md) and `guardian/steps.py` with the [paragraph](variants/prose-steps.py.txt) or [separate fields](variants/formats-steps.py.txt) version. To reproduce the next trial with only the checklist, use the original demo Skill and [these steps](variants/checklist-steps.py.txt). For the previous-read variant, pair that original demo Skill with the current `guardian/steps.py`.
+The restored build is pinned at [9a0edef](https://github.com/takahashiyuki137/quantum-job-guardian/tree/9a0edef2035fe6443196a4b1b1c1498349e03181). To inspect either intermediate demo variant, start from a separate copy of that commit. Replace `skill/SKILL.md` with [the delayed-format Skill](variants/delayed-demo.md) and `guardian/steps.py` with the [paragraph](variants/prose-steps.py.txt) or [separate fields](variants/formats-steps.py.txt) version. To reproduce the next trial with only the checklist, use the original demo Skill and [these steps](variants/checklist-steps.py.txt).
+
+The [spelling reminder build](https://github.com/takahashiyuki137/quantum-job-guardian/tree/6f4cbd46491704612146187cd5597f2ad797a186) contains the final archived version of both `guardian/steps.py` and `guardian/operator.py`. For the previous-read variant, start from a separate copy of that commit and replace just `skill/SKILL.md` with [the v1.0.0 demo Skill](https://github.com/takahashiyuki137/quantum-job-guardian/blob/v1.0.0/skill/SKILL.md). For the spelling reminder, leave the checkout unchanged.
+
+The [paired study](../comparison/RESULTS.md) uses a later operational build. It adds an observation-order check, guards interrupted handoffs and checks the terminal answer against both saved rows in the operator. Its counts and build fingerprint are separate from the 79 archived sessions across nine builds.
 
 Run `python3 evidence/check.py` on the current checkout to check all nine operational fingerprints, distinct run IDs, call counts, observations and the saved example. The original 49 exported sessions and 30 additional demos have separate record digests. This checks consistency. It cannot authenticate a host or recreate its private logs.
 

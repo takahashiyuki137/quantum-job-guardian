@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "protocol_sha256": "a87b47aaf58fcc298ed0eeb3dd40aad24bba1e8608b45d36bec2e6ee8a97596f",
+    "B_sources_sha256": "b75625514864a08fcaffeaac866d0d84b5afe8d9292bb9a6da40234302b6e067",
+    "C_sources_sha256": "844e2cbaa11c9a271823deaedb13f6e602bd9053b3897dc705b4ff6d78416d10",
+    "D_source_sha256": "48e9d26d3c1ffcd4f3832ffda2352c373bdb56bb7c74a35e56a63064b12fc9b0",
+    "C_windows_variant_sha256": {
+      "loopback.py": "6899373d95c9e8fbb9acfb5979cc3aa4b16c75b29949f79eb677578dfa2c0475",
+      "ollama_local.py": "859fa5e1739b59071d6be1cd6f1c6227587881b9b89f595a752c29c5918e642e"
+    },
+    "synthetic": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "python_B": "3.12.3",
+    "openclaw": "2026.12.18"
+  },
+  "files": {
+    "cases.json": "9510f81c9b8215f5a88299d1c5281b59cfa3a180529264af2f88bfb8028b0c7a",
+    "controls.jsonl": "ca6588ed0ae6ba26dd9bc0c4434d041303a52806117d0f36b923cc2054196b6b",
+    "drills.jsonl": "afcf5e8646afae5b6e1a124621a82e6e972ae7f2c835ba88f3dfef117b7049ed"
+  }
+}

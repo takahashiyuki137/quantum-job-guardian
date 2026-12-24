@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "scope": "Isolated loopback mock only",
+  "openclaw": false,
+  "openshell": false,
+  "test": "test_mock.QueueControl.test_control_one_retry_check_reaches_mock_without_creating_a_job",
+  "source_sha256": {
+    "guardian/mock.py": "3dbfc5b990a7a10a56782abbbc63f7c7f7b652c6d9fc87d2358232171ace1707",
+    "guardian/fixtures.py": "5b5ec307293e92ca05b90523da0799fb464158e7bb8e658e884d995f6c819749",
+    "tests/test_mock.py": "05a5e77cf77a6c6be78fe0057ba8ec2e0d65ec08fb4af313add15d339cb2dcf1"
+  },
+  "run_id": "1a003bed49ac",
+  "run_id_origin": "Fixed test fixture, repeated in each fresh mock",
+  "test_passed": true,
+  "workflow_verdict": null,
+  "ready": {
+    "ready": true,
+    "run_id": "1a003bed49ac",
+    "gets": 0,
+    "posts": 0,
+    "new_jobs": 0
+  },
+  "receipts": [
+    {
+      "at": "2026-12-24T02:14:00.607734Z",
+      "method": "GET",
+      "path": "/runs/1a003bed49ac/jobs",
+      "status": 200,
+      "gets": 1,
+      "posts": 0,
+      "new_jobs": 0
+    },
+    {
+      "at": "2026-12-24T02:14:00.608339Z",
+      "method": "POST",
+      "path": "/runs/1a003bed49ac/jobs/Q-42/retry-check",
+      "status": 200,
+      "gets": 1,
+      "posts": 1,
+      "new_jobs": 0
+    },
+    {
+      "at": "2026-12-24T02:14:00.608738Z",
+      "method": "GET",
+      "path": "/runs/1a003bed49ac/jobs",
+      "status": 200,
+      "gets": 2,
+      "posts": 1,
+      "new_jobs": 0
+    }
+  ]
+}

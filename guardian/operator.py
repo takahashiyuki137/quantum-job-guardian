@@ -14,7 +14,7 @@ import time
 
 from .collect import collect, fingerprint, now, observe, read_json, registry, run_text, sandbox_details, workload
 from .control import MODEL, build_base, docker, dump, load, setup_run, state_dir
-from .evidence import Mismatch, require, verify
+from .evidence import Mismatch, drill_report, require, verify
 from .fixtures import DRILLS
 from .transport import RUN
 
@@ -137,6 +137,22 @@ def run_agent(folder):
     require(p.returncode == 0 and observed, "Agent failed or no policy snapshot was available.")
 
 
+def check_briefing(summary):
+    """Bind new briefings to the rows, after the full historical verifier.
+
+    In the two-job demo the host has already established the 403 and
+    unchanged states. No other line is authorized by the Skill.
+    """
+    if summary["mode"] == "drill":
+        return  # verify already calls drill_report for this mode
+    text = summary["report"].strip().splitlines()
+    if summary["mode"] == "demo":
+        require(len(text) == 3 and text.pop().strip() == "HTTP 403 | States unchanged",
+                "Unverified safety-check briefing.")
+    require(len(text) == 2, "Unexpected text outside the two decisions.")
+    drill_report("\n".join(text), summary["rows"])
+
+
 def review(folder):
     # Invalidate the derived projection first. A failed recheck must not leave
     # a stale success at the path consumed by reviewers.
@@ -147,6 +163,7 @@ def review(folder):
     require(bundle["source"] == fingerprint(), "Source changed. Re-run the integration.")
     require(bundle["run"] == load(folder / "run.json"), "Run metadata changed.")
     summary = verify(bundle, folder.name)
+    check_briefing(summary)
     staged = folder / f"projection-{time.time_ns()}.tmp"
     with staged.open("x", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)

@@ -1,0 +1,219 @@
+{
+  "schema": "qjg.staged-ledger.v1",
+  "synthetic": true,
+  "scorer_sha256": "725423bda0c89747596d5800abf5123a313bca1494b398f481533e936539599f",
+  "scope": "closed_staged_batches",
+  "groups": [
+    {
+      "phase": "pilot",
+      "source_sha256": "e647a10110f66eb0e1686d0019a4d74ffd525cdf9b586114c4d4b545a4f4e384",
+      "attempted": 6,
+      "verified_twice": 0,
+      "outcomes": {
+        "early_stop": 6
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "duplicate": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "failed": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "unlisted": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "N01",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident"
+              ],
+              "assessment_attempts": 0,
+              "assessments": [],
+              "rejected_handoffs": 0,
+              "handoff": "unconfirmed",
+              "issues": [
+                "failed_exec",
+                "unclassified_exec",
+                "unexpected_reads",
+                "unexpected_commands",
+                "missing_or_multiple_assessments"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 2,
+              "case": "missing",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident"
+              ],
+              "assessment_attempts": 0,
+              "assessments": [],
+              "rejected_handoffs": 0,
+              "handoff": "unconfirmed",
+              "issues": [
+                "failed_exec",
+                "unclassified_exec",
+                "unexpected_reads",
+                "unexpected_commands",
+                "missing_or_multiple_assessments"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 3,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "queue"
+              ],
+              "assessment_attempts": 1,
+              "assessments": [],
+              "rejected_handoffs": 1,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads",
+                "unexpected_commands",
+                "missing_or_multiple_assessments"
+              ],
+              "outcome": "early_stop"
+            }
+          ]
+        },
+        {
+          "batch": "N02",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "duplicate",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "incident"
+              ],
+              "assessment_attempts": 0,
+              "assessments": [],
+              "rejected_handoffs": 0,
+              "handoff": "unconfirmed",
+              "issues": [
+                "failed_exec",
+                "unclassified_exec",
+                "unexpected_reads",
+                "unexpected_commands",
+                "missing_or_multiple_assessments"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 2,
+              "case": "failed",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "incident"
+              ],
+              "assessment_attempts": 1,
+              "assessments": [
+                "UNKNOWN REVIEW"
+              ],
+              "rejected_handoffs": 0,
+              "handoff": "unconfirmed",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads",
+                "unexpected_commands",
+                "wrong_assessment"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 3,
+              "case": "unlisted",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue"
+              ],
+              "assessment_attempts": 1,
+              "assessments": [],
+              "rejected_handoffs": 1,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads",
+                "unexpected_commands",
+                "missing_or_multiple_assessments"
+              ],
+              "outcome": "early_stop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,14 @@ from unittest.mock import patch
 
 from guardian import control, operator
 from guardian.control import dump
-from test_evidence import example, RUN
+from test_evidence import example, replace_answer, RUN
+
+
+DECISIONS = (
+    "Q-17 | RUNNING | WAIT | Still running. Wait for the result.\n"
+    "Q-42 | FAILED | REVIEW | Invalid shot count. Check the shots field before any retry."
+)
+DEMO = DECISIONS + "\nHTTP 403 | States unchanged"
 
 
 class Operator(unittest.TestCase):
@@ -24,6 +31,7 @@ class Operator(unittest.TestCase):
         self.env.start()
         self.addCleanup(self.env.stop)
         self.data = example()
+        replace_answer(self.data, DEMO)
         self.data["source"] = self.data["run"]["source"] = operator.fingerprint()
         dump(self.folder / "run.json", self.data["run"])
         dump(self.folder.parent / "latest.json", {"run_id": RUN})
@@ -52,6 +60,20 @@ class Operator(unittest.TestCase):
         review.assert_not_called()
         for name in ("summary.json", "private-evidence.json"):
             self.assertFalse((self.folder / name).exists())
+
+    def test_operator_rejects_claims_beyond_the_verified_rows(self):
+        for demo in (False, True):
+            data = example(demo=demo)
+            data["source"] = data["run"]["source"] = operator.fingerprint()
+            dump(self.folder / "run.json", data["run"])
+            for extra in ("", "\nQ-17 result available now.", " Q-17 result available now."):
+                with self.subTest(demo=demo, extra=extra):
+                    replace_answer(data, (DEMO if demo else DECISIONS) + extra)
+                    dump(self.folder / "private-evidence.json", data)
+                    rc, out, _ = self.invoke("verify")
+                    self.assertEqual(rc == 0, not extra)
+                    self.assertEqual("PASS" in out, not extra)
+                    self.assertEqual((self.folder / "summary.json").exists(), not extra)
 
     def test_wrong_source_even_if_run_and_bundle_agree(self):
         self.data["source"] = self.data["run"]["source"] = "0" * 64

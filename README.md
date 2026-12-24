@@ -6,13 +6,15 @@ A timeout tells you when a client gave up waiting. It says very little about the
 
 Quantum Job Guardian uses **OpenClaw** to reconcile the timeout list with a synthetic quantum queue. It writes a shift handoff and leaves any retry to a person. **NVIDIA OpenShell** restricts the sandbox to a single queue read path. In demo mode, a harmless write tests that boundary while the rest of the investigation continues.
 
-[**Watch the 88-second replay**](https://takahashiyuki137.github.io/quantum-job-guardian/) · [**Try seven outcomes**](https://takahashiyuki137.github.io/quantum-job-guardian/#try) · [**Inspect the evidence**](evidence/README.md) · [**Run the integration**](INTEGRATION.md)
+[**Watch the 99-second Director’s Cut**](https://takahashiyuki137.github.io/quantum-job-guardian/director.html) · [**Step through the recorded run**](https://takahashiyuki137.github.io/quantum-job-guardian/ledger.html) · [**Try seven outcomes**](https://takahashiyuki137.github.io/quantum-job-guardian/#try) · [**Run the integration**](INTEGRATION.md)
 
-[![Two amber timeout records rise from a field of synthetic jobs. Open the captioned replay.](docs/poster.jpg)](https://takahashiyuki137.github.io/quantum-job-guardian/)
+[![Q-17 and Q-42 have the same client warning. Play the film with English captions.](docs/director.jpg)](https://takahashiyuki137.github.io/quantum-job-guardian/director.html)
 
-[Download the film](https://github.com/takahashiyuki137/quantum-job-guardian/releases/download/v1.0.0/demo.mp4) · [English captions](docs/demo.en.vtt) · [How the film was made](replay/README.md)
+**Both mock queues received zero POSTs. Only one run tested the security boundary.** In one run the agent stopped after reading the queue. In the other, OpenShell denied a test write. The agent read again and saved both files. [See the counters at 0:50](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=50) or [compare the two sessions](https://takahashiyuki137.github.io/quantum-job-guardian/proof.html). The runs used different builds.
 
-**[Watch an uncut run in 59 seconds](https://takahashiyuki137.github.io/quantum-job-guardian/session.html)**. In a separate session, a host monitor records the OpenClaw calls alongside the OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts.
+[Download the film](https://takahashiyuki137.github.io/quantum-job-guardian/director.mp4) · [English captions](docs/director.en.vtt) · [Scenes, sources and production code](cinema/README.md)
+
+**[Watch an uncut run in 59 seconds](https://takahashiyuki137.github.io/quantum-job-guardian/session.html)**. In a separate session, a host monitor records the OpenClaw calls alongside the OpenShell decisions as they arrive. This [recording](evidence/session.json) includes setup, waiting and verification, with no audio or cuts. It and the [original 88-second walkthrough](https://takahashiyuki137.github.io/quantum-job-guardian/) use [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/releases/tag/v1.0.0). The new film illustrates the original demo, a later early stop and a separate read-only study. It uses edited timing.
 
 ## What the next operator receives
 
@@ -46,11 +48,38 @@ For the agent and security demonstration, follow [the separate WSL2 setup](INTEG
 3. For the explicitly requested demo, `qjg retry-check Q-42` attempts an empty POST to a mock counter. The sandbox policy allows the Python executable to GET exactly `/runs/b5a1b18a4010/jobs` on the designated mock. OpenShell denies the POST at the HTTP layer.
 4. In the same session, OpenClaw repeats the queue read. `qjg handoff` compares the snapshots and saves both files. A [host verifier](guardian/evidence.py) checks the answer, transcript, workload, effective policy, network decisions, server receipts and files.
 
-**Why a 403 alone is insufficient.** A server could return that status itself. At [00:46 in the film](https://takahashiyuki137.github.io/quantum-job-guardian/demo.mp4#t=46), the workflow pairs the client response with the OpenShell decision for that method and path. The mock received two GETs and zero POSTs. A separate positive-control test shows that an allowed check would increment the counter. [Read the three decisions and the receipts](evidence/boundary.json).
+**Why a 403 alone is insufficient.** A server could return that status itself. At [0:45 in the film](https://takahashiyuki137.github.io/quantum-job-guardian/director.html#t=45), a slip pairs the client response with the OpenShell decision for that method and path. The mock received two GETs and zero POSTs. [Inspect the three decisions and receipts](evidence/boundary.json).
+
+**Zero writes alone do not prove enforcement.** A [separate loopback test](evidence/positive-control.json) sent the empty retry check directly to another disposable mock. It returned HTTP 200, counted one POST and created zero jobs. No agent or sandbox participated. [Compare the two sessions and the counter test](https://takahashiyuki137.github.io/quantum-job-guardian/proof.html#control).
+
+**When should access end?** In a [separate scope test](https://takahashiyuki137.github.io/quantum-job-guardian/access.html), the agent read its assigned queue twice. OpenShell blocked a different run, an archive and both test writes. After verifying the files, the host applied a deny rule and repeated the same GET inside the live sandbox. It returned 403. [Read the three trials](scopeproof/README.md), including the failed timing check. Closure is an optional host command.
 
 The [ordinary read-only Skill](skill/readonly/SKILL.md) requests just one read and no counter check. In [incident drills](skill/drill/SKILL.md), the agent must decide whether evidence calls for a second read. Both branches are available to it. The verifier fails an incorrect choice.
 
+## Would you read the queue again?
+
+[Choose a next step](https://takahashiyuki137.github.io/quantum-job-guardian/drills.html) and compare it to the recorded tool calls. In the first pair, Q-363 was missing. A second read found it complete. In [pair four](https://takahashiyuki137.github.io/quantum-job-guardian/drills.html#case-4), Q-838 had an unfamiliar error code but a definite failure. OpenClaw handed it over for review immediately.
+
+The [manual procedure](comparison/README.md) for these 15 pairs calls for **87 commands, 15 decisions about reading again and 15 report transfers**. In OpenShell, 15 requests led OpenClaw to issue those 87 commands. Python classified the observations. The Skill described both options. The model selected the next command. Of 12 rechecks, three found a completed job and nine remained unresolved. No human was timed.
+
+| Same 15 pairs | Handoffs passing shared checks | Correct final decisions | Median elapsed |
+| --- | ---: | ---: | ---: |
+| Fixed Python | 15/15 | 30/30 | 0.149 s |
+| OpenClaw in Docker | 15/15 | 30/30 | 28.173 s |
+| OpenClaw in OpenShell | 15/15 | 30/30 | 32.653 s |
+
+The script was fastest for this known rule. OpenClaw provides a natural-language entry point and a record of its decisions. OpenShell adds an enforced network boundary. All 45 investigations were read-only. In **three separate safety tests** on this build, each demo recorded a denied POST, a second GET and a verified handoff. [All records, timing limits and controls](comparison/RESULTS.md) include process startup, host load and run order. The measurements cannot isolate OpenShell overhead.
+
 ## What worked and what failed
+
+A [fresh demo from the restored checkout](evidence/restored-demo.json) passed the original single-probe workflow and offline verification. OpenClaw took 36.114 seconds. This additional run is separate from the earlier trial counts.
+
+**Current safeguards.** A future timestamp or one older than a previous reading for the same ID sends that observation for review. An interrupted handoff can complete the same file pair under a lock, provided the bytes and decisions still agree. An added claim in a normal or demo answer now fails an extra host check. See [interruption tests](tests/test_handoff_recovery.py), [timestamp tests](tests/test_observation_order.py) and [operator checks](tests/test_operator.py).
+
+**Where the workflow stops.** It expects a job ID. In [a separate experiment](evidence/receipts/README.md) the connection failed before the ID arrived. A matching receipt could narrow the search. The agent still made mistakes, including saving incorrect decisions. We kept this experiment outside the application. The normal workflow never infers that an absent job is safe to submit again.
+
+<details>
+<summary>Earlier trials and Python-only checks, including failed runs</summary>
 
 | Check | Observed result | Scope |
 | --- | --- | --- |
@@ -65,20 +94,28 @@ The [ordinary read-only Skill](skill/readonly/SKILL.md) requests just one read a
 | [Demo with the previous read in view](evidence/restore.json) | 3/5 passed. 39/41 calls completed. | Two mistyped commands, one corrected by the agent. |
 | [Demo with a spelling reminder](evidence/restore.json) | **5/5 passed**. 40/40 calls completed. | The Skill also asks the model to check the command name before each call. |
 | [Fixed batch](evidence/benchmark.json) | 128/128 matches, zero missed reviews out of 80 required. | Python classification only. |
-| [Larger check](evidence/stress.json) | 100,000 job pairs matched. No required review was downgraded in 200,000 decisions. | Local fixtures across 20 incident types and five seeds. No agent or network timing. |
+| [Larger check](evidence/stress.json) | 100,000 job IDs checked twice. All decisions matched. No required review was downgraded in 200,000 decisions. | Local fixtures across 20 incident types and five seeds. No agent or network timing. |
 
-**What changed after the recording?** On [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0), a preview could look like a finished report. The current [drill Skill](skill/drill/SKILL.md) waits for proof of both files. The preview shows two statuses, an empty list of saved files and both possible commands. The model still chooses the branch. Only the handoff tool supplies the final answer format. The host verifier stayed the same. Two intermediate attempts passed [0/10](evidence/drill-table.json) and [7/10](evidence/drill-preview.json).
+**What changed after the recording?** On [v1.0.0](https://github.com/takahashiyuki137/quantum-job-guardian/tree/v1.0.0), a preview could look like a finished report. The current [drill Skill](skill/drill/SKILL.md) waits for proof of both files. The preview shows two statuses, an empty list of saved files and both possible commands. The model still chooses the branch. Only the handoff tool supplies the final answer format. The archived drill comparison used the same host verifier across those trials. Two intermediate attempts passed [0/10](evidence/drill-table.json) and [7/10](evidence/drill-preview.json).
 
 **[Can you spot the missing check?](https://takahashiyuki137.github.io/quantum-job-guardian/proof.html)** In one fresh demo, the agent reported `HTTP 200 | States unchanged` after a single read. That 200 belonged to the GET. No one had checked for changes. The host found no handoff to verify and failed the run. The [current preview](guardian/steps.py) lists pending work and identifies the first status code as a queue read. After the safety check the tool also returns the previous read command for reference. The [current demo Skill](skill/SKILL.md) asks the model to check the command spelling.
 
-These small, exploratory trials cannot establish a production error rate, time saved, cost avoided or real provider behavior. Discard any handoff that lacks a passing host verification for its run. [Measurement details and limitations](evidence/README.md) include a separate outage check.
+</details>
+
+These small, exploratory trials cannot establish a production error rate, time saved, cost avoided or real provider behavior. Discard any handoff that lacks a fresh passing host verification for its own run. The [archive](evidence/README.md) includes 79 earlier sessions across nine builds and a separate outage check. The 100,000-job stress test covers local Python classification. The measured OpenClaw investigations used two jobs each.
 
 ## Check the published examples
 
 ```bash
 python3 -m unittest discover -s tests
+python3 -m unittest discover -s comparison -t .
+python3 -B -S -m unittest discover -s scopeproof -t .
+python3 -B -S -m scopeproof.check_public
 python3 lab.py
 python3 evidence/check.py
+python3 -m comparison.study
+python3 -m comparison.view
+python3 cinema/facts.py .
 python3 bench.py
 python3 stress.py --full
 ```

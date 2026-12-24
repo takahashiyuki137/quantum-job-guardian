@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Choose the next step for two synthetic timeouts. Compare your choice to OpenClaw, inspect the recorded tool times and see how a fixed Python script performed.">
+<title>Would you check again? · Quantum Job Guardian</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#202329; --quiet:#555650; --paper:#f6f3eb; --blue:#2042dc;
+  --red:#ff522b; --line:#bdbbb2; --mono:Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing:border-box }
+body, h1, h2, h3, p, figure, ul, ol { margin:0 }
+body {
+  font: 400 clamp(1rem,1.24vw,1.25rem)/1.46 "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased;
+}
+main, header, footer { width:min(91%,79rem); margin:auto }
+a { color:var(--blue); text-decoration-thickness:.08em; text-underline-offset:.19em }
+a:hover { text-decoration-thickness:.15em }
+:focus-visible { outline:3px solid var(--blue); outline-offset:4px }
+[hidden] { display:none !important }
+header, nav, .brand, .strip, .actions, .move, .counter, footer {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap
+}
+header { border-bottom:1px solid var(--line); padding:.65rem 0 }
+header a { display:inline-flex; align-items:center; min-height:44px; color:inherit; text-decoration:none; font-weight:600 }
+header a:hover { color:var(--blue); text-decoration:underline }
+.brand { gap:.35em; font-size:clamp(1.05rem,1.7vw,1.6rem); font-weight:700; letter-spacing:-.045em }
+.brand svg { width:1.55em }
+nav { gap:clamp(1em,3.5vw,3em); font-size:.95em }
+button, select { background:none; cursor:pointer; touch-action:manipulation; font:inherit; color:inherit }
+button { padding:.7em 1.1em; border:1px solid var(--ink); font-weight:600; border-radius:6px; min-height:44px }
+button:hover { background:var(--ink); color:var(--paper) }
+button[aria-pressed=true], button[aria-pressed=true]:hover { color:#fff; background:var(--blue); border-color:var(--blue) }
+select { min-height:44px; padding:.5em 1.55em .5em 0; border:none; max-width:100%; font-weight:600 }
+code, time, .eyebrow, .small, .count, select { font:500 .92em/1.32 var(--mono); font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.eyebrow { color:var(--quiet); text-transform:uppercase; letter-spacing:.06em; font-size:.78em }
+.strip { padding:clamp(.7rem,2vh,1.5rem) 0; gap:.3em }
+.counter { gap:.75em }
+.counter button { font-size:1.2em; width:44px; padding:0; border:1px solid var(--line); line-height:1 }
+.count { font-size:.93em }
+h1,h2 { line-height:.99; letter-spacing:-.06em; text-wrap:balance }
+h1 { font-size:clamp(2.65rem,6.05vw,6.5rem) }
+h2 { font-size:clamp(2rem,3.3vw,3.25rem) }
+.lead { max-width:58em; margin-top: .95em; text-wrap:pretty }
+.desk {
+  margin:clamp(1rem,3.6vh,2.5rem) 0 1.15em;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.65rem,1.4vw,1.65rem);
+}
+.slip {
+  position:relative; background:#fffefa; border-radius:.75rem; box-shadow:0 6px 18px #28211710;
+  padding:clamp(1rem,2.25vw,2.4rem) 14% clamp(1.1rem,2.1vw,2.3rem) clamp(1rem,2.3vw,2.6rem);
+  isolation:isolate; border-bottom:3px solid #dbd7cb; font-size:clamp(.95rem,1.38vw,1.2rem);
+}
+.slip::before {
+  content:""; position:absolute; inset:0 0 0 89%; border-left:2px dashed #302f2b55; z-index:-1;
+  background:radial-gradient(circle at 50% 50%,var(--paper) .34em,#453f3422 .36em,transparent .4em) center/100% 33.333%;
+}
+.slip::after { content:""; position:absolute; height:.32em; background:currentColor; width:2.5em; border-radius:100px; top:1.9em; right:16% }
+.slip.alert { background:var(--red); color:#141516; border-color:#d93f1e }
+.slip.done { background:var(--blue); color:white; border-color:#1831aa }
+.slip .key { font:700 1.12em var(--mono); letter-spacing:.015em }
+.status { display:block; font-size:clamp(1.85rem,4.4vw,5rem); line-height:.99; font-weight:700; letter-spacing:-.055em; margin:.24em 0 .23em }
+.slip .why { font-size:1em; line-height:1.32; text-wrap:pretty }
+.actions { justify-content:flex-start; gap:.7em }
+.actions .hint { font-size:.9em; margin-left:auto; color:var(--quiet) }
+.answer {
+  margin:1.25rem 0 .4rem; padding:1.25em 0 .3rem; border-top:1px solid var(--line);
+  display:grid; grid-template-columns:1.15fr 1.25fr; gap:1.5em;
+}
+.answer h2 { margin-bottom:.28em; font-size:clamp(1.9rem,3.15vw,3rem); line-height:1.04 }
+.answer p { max-width:31em; text-wrap:pretty }
+.answer .verdict { margin-bottom:.8em; color:var(--blue); font-weight:700 }
+.rows { align-self:end }
+.rows .eyebrow { text-transform:none }
+.rows p { padding:.7em 0; border-top:1px dashed var(--line); max-width:none }
+.rows p:last-child { border-bottom:1px dashed var(--line) }
+.rows code { font-weight:600 }
+.rows small { display:block; margin-top:.45em; line-height:1.34 }
+.move { margin:1.4rem 0; font-size:.95em; justify-content:flex-start }
+.move a { margin-right:auto }
+details { border-top:1px solid var(--ink); margin-top:1.8rem }
+summary { padding:.85em 0; cursor:pointer; font-weight:650 }
+summary:hover { color:var(--blue) }
+.disclosure { font-size:.9em; color:var(--quiet); max-width:52em; margin-bottom:1.1em }
+table { font-size:1em; width:100%; border-collapse:collapse; text-align:right; font-variant-numeric:tabular-nums }
+th,td { padding:.59em .3em; border-top:1px solid var(--line); vertical-align:baseline }
+th:first-child,td:first-child { padding-left:0; text-align:left }
+th:last-child,td:last-child { padding-right:0 }
+td { font-family:var(--mono); font-size:.93em }
+th { font-size:.9em; line-height:1.2; font-weight:600 }
+tfoot { font-weight:bold }
+details p { margin:.95em 0; overflow-wrap:anywhere; max-width:54em }
+details .small { font-size:.8em }
+.trace { max-width:55em }
+.trace td:first-child { overflow-wrap:anywhere; min-width:4.2rem }
+.trace .extra { color:var(--blue); font-weight:bold }
+.tally { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,5vw,5rem); margin:2.7em 0 1.7em; padding:2.7em 0 0; border-top:1px solid var(--ink) }
+.tally .eyebrow { margin-bottom:1.45em }
+.tally h2 { max-width:14em; line-height:1.08; margin-bottom:.54em }
+.tally p { margin:.85em 0; text-wrap:pretty }
+.tally table { margin:1.5em 0 1em }
+.tally small { line-height:1.4; display:block; color:var(--quiet); font-size:.86em }
+.tally .emph { font-size:1.23em; letter-spacing:-.026em; font-weight:600; line-height:1.27 }
+footer { padding:1.3em 0 2.4em; font-size:.9em; border-top:1px solid var(--line) }
+.sr { width:1px; height:1px; clip-path:inset(50%); position:absolute; overflow:hidden; white-space:nowrap }
+@media(max-width:960px){
+  .slip::after { top:1.4em }
+  .actions .hint { flex-basis:100% }
+  .tally { grid-template-columns: 1fr; max-width:48em }
+  .tally h2 { max-width:100% }
+}
+@media(max-width:720px){
+  header { gap:.4em; padding:.37em 0 }
+  header a { font-size:.92em }
+  nav .secondary { display:none }
+  .brand { font-size:1.02rem }
+  .strip .eyebrow { font-size:.7em }
+  .counter { gap:.35rem }
+  .answer { grid-template-columns:1fr; gap:.85em }
+  .desk { grid-template-columns:1fr; gap:.52em; margin:1em 0 }
+  .slip { display:grid; grid-template-columns:5.25em 1fr; align-items:center; padding:.85em 11% .94em 1em; column-gap:.35em }
+  .slip::before { inset:0 0 0 92% }
+  .slip::after { display:none }
+  .slip .key { font-size:1.03em }
+  .status { font-size:clamp(1.65em,6vw,2.2em); margin:.06em 0 }
+  .slip .why { margin-top:.48em; grid-column:1 / -1; font-size:.98em }
+  .actions { gap:.5em }
+  .actions button { flex:1; font-size:.98em; padding:.67em .32em }
+  .actions .hint { font-size:.84em; margin-top:.36em }
+  .move,footer { gap:1.2em }
+  .move button { font-size:.93rem }
+  table { font-size:.94rem }
+  .tally { margin:1.5em 0; padding-top:2em }
+  summary { font-size:.96em }
+}
+@media(max-width:440px){
+  h1 { font-size:clamp(2rem,9.75vw,2.75rem) }
+  .strip .eyebrow { flex-basis:100%; margin-top:.43em }
+  .counter { width:100%; justify-content:space-between }
+  .counter select { margin-right:auto; font-size:1em }
+  nav { font-size:.86rem }
+  .brand { font-size:.92rem }
+  header .brand svg { width:1.35rem }
+  .trace td { font-size:.85rem }
+}
+@media(max-width:354px){
+  .slip { grid-template-columns:4.1em 1fr }
+  .status { font-size:1.5em }
+  .actions button { font-size:.91em }
+  table { font-size:.875rem }
+}
+@media(forced-colors:active){
+  .slip { border:1px solid ButtonText }
+  button[aria-pressed=true] { outline:3px double Highlight }
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes feed { from { transform:translateY(-.6em); opacity:.6 } to { transform:translateY(0); opacity:1 } }
+  .arrive { animation:feed .28s cubic-bezier(.2,.7,.2,1) both }
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand" aria-label="Quantum Job Guardian home">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M50 44a24 24 0 1 0-18 9" stroke-width="7"/>
+      <path d="m21 29 8 8 14-15m-3 21 15 14" stroke-width="6"/>
+    </svg>
+    Quantum Job Guardian
+  </a>
+  <nav aria-label="Other demonstrations"><a class="secondary" href="ledger.html">Run replay ↗</a><a href="director.html#t=82">Film ↗</a></nav>
+</header>
+<main>
+  <noscript><p class="lead">The interactive exercise uses JavaScript. Read the recorded results below or <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/comparison/RESULTS.md">view the full study</a>.</p></noscript>
+  <section id="exercise" aria-labelledby="question" hidden>
+    <div class="strip">
+      <p class="eyebrow">Read-only drill · Saved synthetic data</p>
+      <div class="counter">
+        <label class="sr" for="chosen">Choose one of the 15 paired investigations</label>
+        <select id="chosen"></select>
+        <button type="button" id="prev" aria-label="Previous investigation">←</button>
+        <button type="button" id="next" aria-label="Next investigation">→</button>
+      </div>
+    </div>
+    <h1 id="question" tabindex="-1">Would you check again?</h1>
+    <p class="lead">Two jobs timed out. You get one more queue read if either state is unknown. Otherwise, save the handoff now.</p>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="desk" id="preview"></div>
+    </div>
+    <div class="actions" role="group" aria-label="Choose what to do after the first queue read">
+      <button type="button" id="read" aria-pressed="false" aria-controls="response">Read again</button>
+      <button type="button" id="save" aria-pressed="false" aria-controls="response">Save handoff</button>
+      <span class="hint">Compare your choice with OpenClaw. Nothing is sent or saved.</span>
+    </div>
+    <div id="response" aria-live="polite" aria-atomic="true"></div>
+    <div id="continue" class="move" hidden>
+      <a href="#times">See tool times</a>
+      <button type="button" id="contrast">Try a different case →</button>
+    </div>
+    <details id="times">
+      <summary>Recorded tool times for this pair</summary>
+      <p class="disclosure" id="traceinfo"></p>
+      <table class="trace">
+        <caption class="sr">Time from OpenClaw invocation to each tool result. Values in seconds.</caption>
+        <thead><tr><th scope="col">Tool result</th><th scope="col">Docker (s)</th><th scope="col">OpenShell (s)</th></tr></thead>
+        <tbody id="receipts"></tbody>
+        <tfoot id="end"></tfoot>
+      </table>
+      <p id="fixed"></p>
+      <p class="small" id="digest"></p>
+      <p><a id="raw" href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/comparison/results/drills.jsonl">Check these three records ↗</a></p>
+    </details>
+  </section>
+  <section class="tally" aria-labelledby="headline">
+    <div>
+      <p class="eyebrow">15 job pairs · Five incident types</p>
+      <h2 id="headline">One request per investigation.</h2>
+      <p>Following the manual procedure for all 15 would take 87 commands, 15 choices about reading again and 15 report transfers. No person was timed.</p>
+      <p>In the OpenShell sessions, OpenClaw read a Skill once per request and executed those 87 commands. Python classified the evidence. The local Qwen3 4B model chose the next command.</p>
+      <p class="emph">Of 12 rechecks, three found a finished job. Nine still needed review.</p>
+      <p>Three other jobs had a definite failure despite an unfamiliar error code. In those cases OpenClaw went straight to the handoff.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Same inputs · First attempts</p>
+      <h2>Fixed Python finished fastest.</h2>
+      <table>
+        <caption class="sr">Host-checked completions and median elapsed seconds</caption>
+        <thead><tr><th scope="col">Procedure</th><th scope="col">Passed</th><th scope="col">Median</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fixed Python</th><td>15/15</td><td>0.149 s</td></tr>
+          <tr><th scope="row">OpenClaw in Docker</th><td>15/15</td><td>28.173 s</td></tr>
+          <tr><th scope="row">OpenClaw in OpenShell</th><td>15/15</td><td>32.653 s</td></tr>
+        </tbody>
+      </table>
+      <small>The timings cover each process invocation. Setup outside the process and later verification are excluded. Run order, startup, clocks and machine load varied. The difference cannot isolate the cost of OpenShell.</small>
+      <p>All three reached the same decisions. Only the OpenShell arm checked an enforced queue policy. These were read-only runs. See a <a href="proof.html">separate write test</a> for a denial.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/comparison/RESULTS.md">All measurements ↗</a>
+  <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/comparison/PROTOCOL.md">Scoring rules ↗</a>
+  <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/skill/drill/SKILL.md">OpenClaw Skill ↗</a>
+</footer>
+<script id="trials" type="application/json">{"source":"afcf5e8646afae5b6e1a124621a82e6e972ae7f2c835ba88f3dfef117b7049ed","cases":[{"id":"1c94745e1577","family":"recover","order":["Q-363","Q-729"],"first":[["Q-363","UNKNOWN","REVIEW"],["Q-729","QUEUED","WAIT"]],"last":[["Q-363","COMPLETED","CHECK_RESULT"],["Q-729","QUEUED","WAIT"]],"reads":2,"ns":[152068341,33864261423,42041220000],"docker":[["skills_read",22957],["ledger",25047],["ids",26444],["queue",28051],["match",29502],["queue",31066],["handoff",32411]],"shell":[["skills_read",27002],["ledger",29802],["ids",31865],["queue",33858],["match",36249],["queue",38281],["handoff",40321]],"digest":"8ad6b205ba0b54de6e8cb2650b4b367f387fbe9a5fa1ca82eefbe2441103701c"},{"id":"11b5dc83f6c8","family":"conflict","order":["Q-714","Q-241"],"first":[["Q-241","QUEUED","WAIT"],["Q-714","UNKNOWN","REVIEW"]],"last":[["Q-241","QUEUED","WAIT"],["Q-714","UNKNOWN","REVIEW"]],"reads":2,"ns":[129421119,27729454498,35854553000],"docker":[["skills_read",14701],["ledger",16430],["ids",17856],["queue",19450],["match",20927],["queue",22599],["handoff",24147]],"shell":[["skills_read",19724],["ledger",22788],["ids",25067],["queue",27361],["match",29462],["queue",31826],["handoff",33937]],"digest":"33acd69146fd617584ff35dd8bff25071a852df9e893afd775ea0d53a4c1ff42"},{"id":"2a1f8823e53d","family":"unfamiliar","order":["Q-236","Q-977"],"first":[["Q-236","UNKNOWN","REVIEW"],["Q-977","QUEUED","WAIT"]],"last":[["Q-236","UNKNOWN","REVIEW"],["Q-977","QUEUED","WAIT"]],"reads":2,"ns":[153190555,24588677965,32653361000],"docker":[["skills_read",13582],["ledger",15277],["ids",16709],["queue",18666],["match",20133],["queue",21819],["handoff",23225]],"shell":[["skills_read",17644],["ledger",20041],["ids",21983],["queue",23979],["match",26063],["queue",28333],["handoff",30545]],"digest":"44cbbb9133dcb09564b300ef026a5625599adf9c8a84a25204ea6ba6ab800f25"},{"id":"73819243727c","family":"new-error","order":["Q-838","Q-413"],"first":[["Q-413","QUEUED","WAIT"],["Q-838","FAILED","REVIEW"]],"last":[["Q-413","QUEUED","WAIT"],["Q-838","FAILED","REVIEW"]],"reads":1,"ns":[174756841,25409504678,64759854000],"docker":[["skills_read",13738],["ledger",15431],["ids",17206],["queue",19014],["match",21939],["handoff",23861]],"shell":[["skills_read",49372],["ledger",52155],["ids",54539],["queue",57687],["match",60402],["handoff",62886]],"digest":"2313b6e2804b58a9cd99e0b8e2bcd957c239466270e9cac7abd32681899bded8"},{"id":"1b8be2c012eb","family":"stale","order":["Q-130","Q-742"],"first":[["Q-130","UNKNOWN","REVIEW"],["Q-742","QUEUED","WAIT"]],"last":[["Q-130","UNKNOWN","REVIEW"],["Q-742","QUEUED","WAIT"]],"reads":2,"ns":[117807803,33118497407,33791000000],"docker":[["skills_read",13629],["ledger",15423],["ids",17733],["queue",25935],["match",28719],["queue",30281],["handoff",31757]],"shell":[["skills_read",17731],["ledger",20572],["ids",23136],["queue",25669],["match",27600],["queue",30021],["handoff",32150]],"digest":"24ba58af4a3f081fafa13c69ccf5907be1ec1b12643bc4123ed2f1ca7138b232"},{"id":"65d5956df876","family":"unfamiliar","order":["Q-832","Q-413"],"first":[["Q-413","QUEUED","WAIT"],["Q-832","UNKNOWN","REVIEW"]],"last":[["Q-413","QUEUED","WAIT"],["Q-832","UNKNOWN","REVIEW"]],"reads":2,"ns":[119394093,41111048990,29479084000],"docker":[["skills_read",17057],["ledger",20307],["ids",21973],["queue",23660],["match",25187],["queue",26945],["handoff",29659]],"shell":[["skills_read",15752],["ledger",18068],["ids",19940],["queue",22134],["match",24134],["queue",26165],["handoff",28029]],"digest":"1c16b37e304ce6ee035be7a93b93c866f98b6f5e5dc1addbc147dcde59048ad8"},{"id":"da3b98a1fabc","family":"new-error","order":["Q-754","Q-381"],"first":[["Q-381","QUEUED","WAIT"],["Q-754","FAILED","REVIEW"]],"last":[["Q-381","QUEUED","WAIT"],["Q-754","FAILED","REVIEW"]],"reads":1,"ns":[148741151,35461057882,26248869000],"docker":[["skills_read",22429],["ledger",25351],["ids",27497],["queue",29927],["match",32253],["handoff",34179]],"shell":[["skills_read",15128],["ledger",17535],["ids",19270],["queue",21202],["match",23050],["handoff",24879]],"digest":"d05607e78e3a79b702ca753d69b9cf0e4009233a06cee25f040a3504da3d66d9"},{"id":"212b891a1cc3","family":"stale","order":["Q-364","Q-508"],"first":[["Q-364","UNKNOWN","REVIEW"],["Q-508","QUEUED","WAIT"]],"last":[["Q-364","UNKNOWN","REVIEW"],["Q-508","QUEUED","WAIT"]],"reads":2,"ns":[124929056,34602140456,29208147000],"docker":[["skills_read",20868],["ledger",22860],["ids",25998],["queue",27747],["match",29472],["queue",31341],["handoff",32932]],"shell":[["skills_read",15553],["ledger",18109],["ids",19945],["queue",21919],["match",23776],["queue",25809],["handoff",27606]],"digest":"c4d5c7b506c1efd460862b42f1668b59926086bf158eb78ffb0c483569516f2d"},{"id":"eb9ec88627ce","family":"recover","order":["Q-631","Q-400"],"first":[["Q-400","QUEUED","WAIT"],["Q-631","UNKNOWN","REVIEW"]],"last":[["Q-400","QUEUED","WAIT"],["Q-631","COMPLETED","CHECK_RESULT"]],"reads":2,"ns":[105815746,28111670337,27635358000],"docker":[["skills_read",16190],["ledger",18073],["ids",19688],["queue",21432],["match",23029],["queue",24840],["handoff",26580]],"shell":[["skills_read",14546],["ledger",16691],["ids",18379],["queue",20440],["match",22205],["queue",24241],["handoff",26025]],"digest":"807abfc38981f01f11e0201660f774720fb69d3ae3efe08c8864ff4a83d73af8"},{"id":"21eb0c88c75a","family":"conflict","order":["Q-947","Q-228"],"first":[["Q-228","QUEUED","WAIT"],["Q-947","UNKNOWN","REVIEW"]],"last":[["Q-228","QUEUED","WAIT"],["Q-947","UNKNOWN","REVIEW"]],"reads":2,"ns":[266331770,31834249266,35898197000],"docker":[["skills_read",18590],["ledger",20803],["ids",22515],["queue",24627],["match",26530],["queue",28355],["handoff",30402]],"shell":[["skills_read",21376],["ledger",23802],["ids",25651],["queue",27854],["match",30037],["queue",32121],["handoff",34131]],"digest":"7b0ca93296ebef25b002f6cd1b91f04ed6035d0f4ceb9579e53a47e7dfa87a69"},{"id":"5bfc2499a64d","family":"stale","order":["Q-470","Q-978"],"first":[["Q-470","UNKNOWN","REVIEW"],["Q-978","QUEUED","WAIT"]],"last":[["Q-470","UNKNOWN","REVIEW"],["Q-978","QUEUED","WAIT"]],"reads":2,"ns":[103292140,27371362169,32387085000],"docker":[["skills_read",12610],["ledger",16048],["ids",18004],["queue",19797],["match",21991],["queue",23716],["handoff",25216]],"shell":[["skills_read",17847],["ledger",20490],["ids",22542],["queue",24719],["match",26804],["queue",28875],["handoff",30749]],"digest":"132af4a51ee462e32b1a5dadf6ec4f967e388a2c653304204b3112d6ad3a4155"},{"id":"29e198c3921b","family":"recover","order":["Q-445","Q-854"],"first":[["Q-445","UNKNOWN","REVIEW"],["Q-854","QUEUED","WAIT"]],"last":[["Q-445","COMPLETED","CHECK_RESULT"],["Q-854","QUEUED","WAIT"]],"reads":2,"ns":[102420611,32339806525,30194174000],"docker":[["skills_read",17064],["ledger",19269],["ids",20919],["queue",23786],["match",25549],["queue",28848],["handoff",30706]],"shell":[["skills_read",16462],["ledger",18883],["ids",20631],["queue",22578],["match",24337],["queue",26293],["handoff",28547]],"digest":"2a0a0fb2583aa5382531f1bc3bf40b529a113e3f0a50988254b9ff1b03ce8177"},{"id":"176d10e0255e","family":"conflict","order":["Q-881","Q-453"],"first":[["Q-453","QUEUED","WAIT"],["Q-881","UNKNOWN","REVIEW"]],"last":[["Q-453","QUEUED","WAIT"],["Q-881","UNKNOWN","REVIEW"]],"reads":2,"ns":[183412039,24210292729,34007475000],"docker":[["skills_read",12766],["ledger",14604],["ids",16392],["queue",18028],["match",19619],["queue",21271],["handoff",22799]],"shell":[["skills_read",19087],["ledger",21617],["ids",23646],["queue",25945],["match",28144],["queue",30273],["handoff",32148]],"digest":"d3ec6c9cbfb0a266699ff21a82824c8d45ba144c70fa3cd21ffd7c26f43d5a48"},{"id":"80fc3bf4f6fb","family":"unfamiliar","order":["Q-423","Q-606"],"first":[["Q-423","UNKNOWN","REVIEW"],["Q-606","QUEUED","WAIT"]],"last":[["Q-423","UNKNOWN","REVIEW"],["Q-606","QUEUED","WAIT"]],"reads":2,"ns":[155271870,28172855935,33148143000],"docker":[["skills_read",14189],["ledger",16532],["ids",18797],["queue",20717],["match",22587],["queue",24764],["handoff",26429]],"shell":[["skills_read",18391],["ledger",20716],["ids",22610],["queue",24771],["match",26736],["queue",29287],["handoff",31337]],"digest":"b9a433d84f293741203525adaf43c4bb296977f796a3d166c885417f0dfc1478"},{"id":"c7e3eda95489","family":"new-error","order":["Q-450","Q-816"],"first":[["Q-450","FAILED","REVIEW"],["Q-816","QUEUED","WAIT"]],"last":[["Q-450","FAILED","REVIEW"],["Q-816","QUEUED","WAIT"]],"reads":1,"ns":[165721700,24157641241,26926536000],"docker":[["skills_read",13910],["ledger",15856],["ids",17421],["queue",19373],["match",21031],["handoff",22675]],"shell":[["skills_read",15354],["ledger",17741],["ids",19457],["queue",21386],["match",23181],["handoff",25299]],"digest":"5ccc23b600f3d21e0ab1f6c6e00223af26d1d69c9286b5eb91e3bbd32d38715e"}]}</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const cases = JSON.parse(get("trials").textContent).cases;
+const why = {
+  "recover": "The queue returned no row for this ID.",
+  "conflict": "Two rows disagree. One says running, the other says complete.",
+  "stale": "The last observation is 301 seconds old. The limit is five minutes.",
+  "unfamiliar": "The queue reported an unrecognized state.",
+  "new-error": "The error code is unfamiliar. The failure state is clear."
+};
+const after = {
+  "recover":"The missing job turned up complete. Check its existing result before considering any retry.",
+  "conflict":"The second read still disagreed. A person must resolve the conflict.",
+  "stale":"The second observation was still too old. Ask a person to verify the job state.",
+  "unfamiliar":"The state was still unfamiliar. The operator needs to check the queue.",
+  "new-error":"A second read was unnecessary. A person needs to inspect the failure before considering a retry."
+};
+const names = {skills_read:"Read Skill", ledger:"Ledger", ids:"Extract IDs", match:"Match by ID", handoff:"Save handoff"};
+const src = get("raw").href;
+let idx=0;
+const pad = n => String(n).padStart(2,"0");
+function node(tag,value,style){
+  const elem=document.createElement(tag);
+  if(value!==null) elem.textContent=value;
+  if(style) elem.className=style;
+  return elem;
+}
+function line(name,a,b,more){
+  const tr=node("tr", null, more?"extra":"");
+  const head=node("th",name);
+  head.scope="row";
+  tr.append(head,node("td",a.toFixed(3)),node("td",b.toFixed(3)));
+  return tr;
+}
+function times(row){
+  let gets=0;
+  get("traceinfo").textContent="Synthetic run "+row.id+". Seconds from each OpenClaw start to each tool result. The final line includes the agent’s answer.";
+  get("receipts").replaceChildren(...row.shell.map(([kind,ms],k)=>{
+    if(kind==="queue") gets++;
+    const text=kind==="queue" ? "Queue read "+gets : names[kind];
+    return line(text,row.docker[k][1]/1000,ms/1000,kind==="queue" && gets===2);
+  }));
+  get("end").replaceChildren(line("CLI exit",row.ns[1]/1e9,row.ns[2]/1e9,false));
+  get("fixed").textContent="Fixed Python finished in "+(row.ns[0]/1e9).toFixed(3)+" s. It calls the rules directly. All three normalized outputs agreed.";
+  get("digest").textContent="Normalized SHA-256 · "+row.digest;
+  get("raw").href=src+"#L"+(3*idx+1)+"-L"+(3*idx+3);
+}
+function show(i){
+  idx=(i+cases.length)%cases.length;
+  const row=cases[idx];
+  get("chosen").selectedIndex=idx;
+  get("preview").replaceChildren(...row.order.map(id=>{
+    const job=row.first.find(t=>t[0]===id);
+    const affected=id===row.order[0];
+    const el=node("div",null,"slip arrive"+(affected?" alert":""));
+    el.append(node("div",id,"key"),node("strong",job[1],"status"),
+              node("div",affected?why[row.family]:"This job is in the queue. Give it time.","why"));
+    return el;
+  }));
+  get("response").replaceChildren();
+  get("continue").hidden=true;
+  get("times").open=false;
+  for(const key of ["read","save"]) get(key).setAttribute("aria-pressed","false");
+  times(row);
+}
+function choose(value){
+  const row=cases[idx];
+  const again=row.reads===2;
+  get("read").setAttribute("aria-pressed",String(value));
+  get("save").setAttribute("aria-pressed",String(!value));
+  const answer=node("div",null,"answer arrive");
+  const desc=node("div",null);
+  const verdict=value===again ? "You chose the same next step." : "OpenClaw chose a different step.";
+  desc.append(node("p",verdict,"verdict"),node("h2",again?"OpenClaw read again.":"OpenClaw saved the handoff."),
+              node("p",after[row.family]));
+  const rows=node("div",null,"rows");
+  rows.append(node("div","Saved decisions · Run "+row.id,"eyebrow"));
+  for(const [id,state,action] of row.last){
+    const p=node("p",null);
+    p.append(node("code",id+"  /  "+state+"  /  "+action));
+    rows.append(p);
+  }
+  rows.append(node("small","Host check passed · "+row.reads+" GET"+(again?"s":"")+" · 0 POSTs · Both files saved"));
+  answer.append(desc,rows);
+  get("response").replaceChildren(answer);
+  get("continue").hidden=false;
+}
+function hashIndex(){
+  const k=/^#case-(\d{1,2})$/.exec(location.hash);
+  return k && Number(k[1])>0 && Number(k[1])<=cases.length ? Number(k[1])-1 : 0;
+}
+function go(i){
+  show(i);
+  const id="#case-"+(idx+1);
+  if(location.hash!==id){
+    try { history.replaceState(null,"",id) } catch { location.hash=id }
+  }
+}
+cases.forEach((row,i)=>get("chosen").append(new Option("Pair "+pad(i+1)+" of "+cases.length,String(i))));
+get("chosen").addEventListener("change",e=>go(Number(e.target.value)));
+get("prev").addEventListener("click",()=>go(idx-1));
+get("next").addEventListener("click",()=>go(idx+1));
+get("read").addEventListener("click",()=>choose(true));
+get("save").addEventListener("click",()=>choose(false));
+get("contrast").addEventListener("click",()=>{
+  const other=cases.findIndex((row,k)=>k>idx && row.reads!==cases[idx].reads);
+  go(other<0 ? cases.findIndex(row=>row.reads!==cases[idx].reads) : other);
+  get("question").focus({preventScroll:true});
+  get("exercise").scrollIntoView({block:"start"});
+});
+document.querySelector('a[href="#times"]').addEventListener("click",e=>{
+  e.preventDefault();
+  get("times").open=true;
+  get("times").querySelector("summary").focus({preventScroll:true});
+  get("times").scrollIntoView();
+});
+window.addEventListener("hashchange",()=>{ if(location.hash.startsWith("#case-")) show(hashIndex()) });
+show(hashIndex());
+get("exercise").hidden=false;
+</script>
+</body>
+</html>

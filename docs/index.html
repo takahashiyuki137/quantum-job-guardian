@@ -47,13 +47,15 @@
     .brand svg { width: 1.85rem; flex: none; color: var(--teal); }
     .hero { display: grid; align-items: center; grid-template-columns: var(--columns); gap: var(--gutter); margin: clamp(1.4rem, 2.3vw, 2.5rem) 0 1.6rem; }
     .intro { max-width: 48rem; line-height: 1.55; font-size: clamp(1rem, 1.2vw, 1.14rem); }
-    .launch { display: grid; gap: 1.1rem; }
+    .launch { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem clamp(1rem, 1.8vw, 1.7rem); margin-top: 1rem; }
+    .launch a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    .film svg { width: .9rem; height: .9rem; margin-right: .55rem; fill: currentColor; }
     .paths { display: grid; gap: .5rem; border-left: 2px solid #355664; padding-left: 1rem; }
     .paths span { display: flex; gap: .8rem; align-items: center; font: 550 1rem var(--mono); }
     .paths b { font-size: 1.08rem; }
     .paths i { height: 1px; flex: 1; background: repeating-linear-gradient(90deg, #617986 0 4px, transparent 4px 9px); }
     .paths em { color: var(--amber); font-style: normal; font-size: .9rem; }
-    #try-link, .save {
+    .launch .film, .save {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -65,10 +67,10 @@
       font-weight: 680;
       min-height: 46px;
     }
-    #try-link:hover, .save:hover { background: #b6ffe9; }
+    .launch .film:hover, .save:hover { background: #b6ffe9; }
 
     /* The recording and its transcript remain accessible without JavaScript. */
-    .theater { display: grid; gap: var(--gutter); align-items: start; margin: 1rem 0; }
+    .theater { display: grid; gap: var(--gutter); align-items: start; margin: .65rem 0 1rem; }
     .theater:has(nav:not([hidden])) { grid-template-columns: var(--columns); }
     video {
       display: block;
@@ -79,8 +81,9 @@
       background: #060c10;
       box-shadow: 0 1.25rem 3.4rem #0004;
     }
-    .meta { gap: .5rem 1.4rem; flex-wrap: wrap; margin-top: .85rem; font-size: .9rem; }
+    .meta { gap: .2rem 1.1rem; flex-wrap: wrap; font-size: .9rem; }
     .meta strong { font: 700 .85rem var(--mono); color: var(--teal); text-transform: uppercase; letter-spacing: .08em; }
+    .meta strong span { text-transform: none; }
     nav { border-radius: .85rem; background: var(--panel); border: 1px solid var(--line); padding: .9rem .85rem .5rem; }
     nav h2 { padding: .2rem .55rem; }
     nav button {
@@ -152,7 +155,7 @@
     @media (prefers-reduced-motion: no-preference) {
       @keyframes show-case { from { opacity: .62; transform: translateY(4px); } }
       #decisions article { animation: show-case .16s ease-out both; }
-      #choices button, .save, #try-link { transition: background-color .15s, border-color .15s; }
+      #choices button, .save, .film { transition: background-color .15s, border-color .15s; }
     }
     @media (min-width: 961px) and (max-height: 820px) {
       main { max-width: 79rem; }
@@ -164,15 +167,18 @@
     }
     @media (min-width: 1120px) and (max-height: 750px) {
       h1 br { display: none; }
-      .launch { gap: .6rem; }
+      .launch { margin-top: .6rem; }
       .paths { gap: .18rem; }
       .hero, .theater { margin-top: .75rem; }
+    }
+    @media (min-width: 961px) and (max-width: 1050px) {
+      .launch { font-size: .93rem; gap: .25rem 1rem; }
     }
     @media (max-width: 960px) {
       :root { --columns: minmax(0, 1fr); }
       .hero { display: block; }
       .paths { display: none; }
-      #try-link { margin-top: 1rem; max-width: 17rem; }
+      .launch { gap: .25rem 1rem; }
       .meta { font-size: .88rem; }
       nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.3rem; }
       nav h2 { grid-column: 1 / -1; }
@@ -182,7 +188,9 @@
       .brand { letter-spacing: -.045em; gap: .32rem; }
       .brand svg { width: 1.55rem; }
       .hero { margin: 1.25rem 0 .9rem; }
-      #try-link { max-width: none; }
+      .launch { display: grid; grid-template-columns: auto auto; justify-content: stretch; gap: .15rem .5rem; font-size: clamp(.84rem, 3.85vw, 1rem); }
+      .launch .film { grid-column: 1 / -1; font-size: 1rem; }
+      #try-link { justify-self: end; }
       nav { display: block; }
       .meta { line-height: 1.35; }
       .resources { gap: .8rem 1.3rem; }
@@ -210,24 +218,26 @@
     </header>
     <div class="hero"><div>
     <h1>Two jobs timed out. <br><em>Which one is still running?</em></h1>
-    <p class="intro">In this replay, OpenClaw checks two synthetic jobs. NVIDIA OpenShell blocks a test write. The same session reads the queue again and saves the handoff.</p>
-    </div>
-    <div class="launch">
-      <div class="paths notranslate" translate="no" aria-label="Client events" role="group">
-        <span><b>Q-17</b><i></i><em>TIMEOUT</em></span>
-        <span><b>Q-42</b><i></i><em>TIMEOUT</em></span>
-      </div>
+    <p class="intro">OpenClaw checks two synthetic quantum jobs. NVIDIA OpenShell blocks a test write. The same session reads the queue again and saves the handoff.</p>
+    <div class="launch" role="navigation" aria-label="Explore the demo">
+      <a class="film" href="director.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Watch the Director’s Cut · 99s</a>
+      <a href="ledger.html">Saved run · 8 steps</a>
       <a href="#try" id="try-link" hidden>Try seven scenarios ↓</a>
     </div>
     </div>
+    <div class="paths notranslate" translate="no" aria-label="Client events" role="group">
+        <span><b>Q-17</b><i></i><em>TIMEOUT</em></span>
+        <span><b>Q-42</b><i></i><em>TIMEOUT</em></span>
+    </div>
+    </div>
+    <p class="meta" id="description"><strong>Original replay · <span translate="no">v1.0.0</span></strong> Synthetic data · Edited timing · English captions · Sound</p>
     <div class="theater">
       <div>
-        <video controls playsinline preload="metadata" poster="poster.jpg" id="demo" aria-label="Quantum Job Guardian demonstration" aria-describedby="description">
+        <video controls playsinline preload="metadata" poster="poster.jpg" id="demo" aria-label="Quantum Job Guardian original replay v1.0.0" aria-describedby="description">
           <source src="demo.mp4" type="video/mp4">
           <track src="demo.en.vtt" kind="captions" srclang="en" label="English">
           <a href="demo.mp4">Download the MP4</a>
         </video>
-        <p class="meta" id="description"><strong>Replay</strong> Synthetic data · Edited timing · English captions · Sound</p>
       </div>
       <nav aria-label="Video chapters" hidden>
         <h2>Jump to a chapter</h2>
@@ -243,6 +253,7 @@
     <div class="resources">
       <a href="session.html">Watch an uncut run · 59s ↗</a>
       <a href="proof.html">Compare a pass and a failure ↗</a>
+      <a href="access.html">Inspect read permissions ↗</a>
       <a href="https://github.com/takahashiyuki137/quantum-job-guardian#readme">Run it locally ↗</a>
       <a href="demo.mp4" download>Download MP4</a>
       <a href="demo.en.vtt" download>English captions (VTT)</a>

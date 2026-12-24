@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "run_id": "f47ca4c48dbc",
+  "verified": false,
+  "mode": "host-initiated closure",
+  "capture_source_sha256": "6a5bd6fd64fa4f0d2c0878e885d8c127b22fee53fa0d9b41d944942f59bc1154",
+  "scope_source_sha256": "d61a5c577a43c30a8c37484a0df2a3245ecaa694b7fa1b939db6863cfe28e355",
+  "previous_version": 2,
+  "previous_sample_utc": "2026-12-24T02:29:23.215441Z",
+  "previous_loaded_utc": "2026-12-24T02:29:23.281Z",
+  "active_version": 3,
+  "revision_loaded": "2026-12-24T02:30:25.747Z",
+  "client": {
+    "run_id": "f47ca4c48dbc",
+    "method": "GET",
+    "path": "/runs/f47ca4c48dbc/jobs",
+    "http": 403,
+    "error": null,
+    "start_ms": 1798079427019,
+    "end_ms": 1798079427029
+  },
+  "reason": "Invalid policy timeline. The original sample preceded the recorded load of that revision.",
+  "verdict": "FAIL"
+}

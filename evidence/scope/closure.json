@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "run_id": "451d65a5f511",
+  "verified": true,
+  "mode": "host-initiated closure",
+  "scope_source_sha256": "309100120d8455ddaa17c953f3c39848def777bd0538ebd135b9be60a9b77ea4",
+  "capture_source_sha256": "39706588fffbd06259b5a9be5a2f2b760ee907de9dcaa970f9396ff5f23a4430",
+  "after_original_verification": "2026-12-24T02:32:38.708648Z",
+  "previous_version": 2,
+  "active_version": 3,
+  "revision_loaded": "2026-12-24T02:32:41.007Z",
+  "change": {
+    "deny_rules": [
+      {
+        "method": "GET",
+        "path": "/runs/451d65a5f511/jobs"
+      }
+    ]
+  },
+  "client": {
+    "run_id": "451d65a5f511",
+    "method": "GET",
+    "path": "/runs/451d65a5f511/jobs",
+    "http": 403,
+    "error": null,
+    "start_ms": 1798079561889,
+    "end_ms": 1798079561902
+  },
+  "decision": {
+    "at": "2026-12-24T02:32:41.901Z",
+    "engine": "l7",
+    "reason": "L7_REQUEST deny GET"
+  },
+  "sandbox_and_mock_unchanged": true,
+  "after": "2026-12-24T02:32:44.175875Z",
+  "mock": {
+    "gets": 2,
+    "posts": 0,
+    "new_jobs": 0
+  }
+}

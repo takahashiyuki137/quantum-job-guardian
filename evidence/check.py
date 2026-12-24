@@ -32,6 +32,7 @@ FORMATS = "56fbeae1d030c11dee42ecfe4dd4f20b303802c6d3bc6affac6f504734558878"
 CHECKLIST = "a1d187a4b42ad11c413d65439c86b65d79debf679677d7a6ae14ce2c116117e8"
 REFERENCE = "f8731bb317482f2822e59748e494899725b236dbd95d4000f6aa39ca9c0b4739"
 SPELLING = "8e1661a3e9e8566efa5629526888dfb85435dc954f29b9b977568c5774bd5cda"
+CURRENT = "48e9d26d3c1ffcd4f3832ffda2352c373bdb56bb7c74a35e56a63064b12fc9b0"
 VERIFIER = "bea13814efbb1243d48c0a2cc197818687e763ae2d10a8088e194fcd47e79dad"
 RESTORE = "6ffa696c558b5cd74987e1ca71f9e4a792b86effd70c90d6426aa5b83d2f3535"
 EXPORT = "2917f52ff095c1159a593e5ef1377f6099a2e37830f2ae00e2e015e68451db70"
@@ -59,15 +60,17 @@ def instant(value):
 def check_sources():
     """Recompute each source fingerprint using the unchanged files in this checkout.
 
-    Only the drill and demo Skills and the step output changed between these builds.
+    The nine archived builds precede the stricter operator briefing check.
+    The drill and demo Skills and the step output changed between those builds.
     The first two file digests are from v1.0.0. Reconstruct the earlier
     fingerprints without trusting values supplied in the measured records.
     """
-    must(fingerprint() == SPELLING, "current operational source")
+    must(fingerprint() == CURRENT, "current operational source")
     root = HERE.parent
     names = sorted([p.relative_to(root).as_posix() for p in (root / "guardian").glob("*.py")]
                    + list(SHIPPED))
     digests = {name: sha256((root / name).read_bytes()).digest() for name in names}
+    recorded_operator = "17535564e25e178b28644feb9334ead4a87d6f9b69af1c6ca1363460b715aa72"
     old_steps = "fb4c78f394b6b09f53b979f025ebb0ff2b2e9bdfab37474f1525de97e651a42b"
     old_skill = "ed16b2ed9ae9c6565e0adb5a7fa74afdf1c6f6cd6cc287d4a105e8630025d0f5"
     table_skill = "ae7c441ab1ba913ff1e4e6fe633e67105f1db0d455431093fac6b06712395bcb"
@@ -78,6 +81,7 @@ def check_sources():
     format_steps = "fa1cce6e6e1f6a06612a6c7a52dce56ccfe7355a8e084b63308516743e2ddc51"
     delayed_skill = "64059395e451be4434630522a593804d0a7d327a116076a2ca1578a0d6f6dd7e"
     checklist_steps = "291cbebb328e8d78a23a4baf7cbc7d4bd1c5df77fb1934ff5e77246d25423a66"
+    reference_steps = "fbd2a3c571bc5b5de2cf523f0905d831c8dcf77fe9de47514e88b277f9ba371a"
     drill = digests["skill/drill/SKILL.md"].hex()
     must(digests["guardian/evidence.py"].hex() == VERIFIER, "host verifier")
     for name, expected in (("table-skill.md", table_skill), ("preview-steps.py.txt", preview_steps),
@@ -93,10 +97,11 @@ def check_sources():
         (PROSE, prose_steps, drill, delayed_skill),
         (FORMATS, format_steps, drill, delayed_skill),
         (CHECKLIST, checklist_steps, drill, recorded_demo),
-        (REFERENCE, digests["guardian/steps.py"].hex(), drill, recorded_demo),
+        (REFERENCE, reference_steps, drill, recorded_demo),
+        (SPELLING, reference_steps, drill, digests["skill/SKILL.md"].hex()),
     ):
         overrides = {"guardian/steps.py": bytes.fromhex(steps), "skill/drill/SKILL.md": bytes.fromhex(skill),
-                     "skill/SKILL.md": bytes.fromhex(demo)}
+                     "skill/SKILL.md": bytes.fromhex(demo), "guardian/operator.py": bytes.fromhex(recorded_operator)}
         h = sha256()
         for name in names:
             h.update(name.encode() + b"\0" + overrides.get(name, digests[name]))

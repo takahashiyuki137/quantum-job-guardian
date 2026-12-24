@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Compare two saved OpenClaw reports on synthetic quantum jobs. See how the host distinguishes a supported conclusion from an early stop.">
+  <meta name="description" content="Compare two OpenClaw sessions on synthetic jobs with a separate loopback test. See how a skipped check and a blocked POST can leave identical counters.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <title>Can you trust the report? · Quantum Job Guardian</title>
@@ -89,7 +89,41 @@
     details ol { list-style:decimal; font:500 .94rem/1.7 var(--mono); padding:.4rem 0 .8rem 2rem; overflow-wrap:anywhere }
     details li::marker { color:var(--muted) }
     .links { justify-content:start; gap:0 1.35rem; font-size:.94rem }
-    footer { margin-top:1rem; font-size:.92rem }
+    .routes { gap:0 1.15rem; margin-top:.25rem }
+    .routes svg { width:.77rem; height:.77rem; margin-right:.42rem; fill:currentColor }
+    /* Only the first two counters describe agent sessions. */
+    #control { margin-top:clamp(1.25rem,2.3vw,2rem); scroll-margin-top:1.2rem }
+    #control:focus-visible { outline:2px solid #568896; outline-offset:6px; border-radius:.4rem }
+    #control h2 { color:var(--text); margin:.35rem 0 1.05rem }
+    .receipts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem clamp(1.2rem,2.5vw,2.7rem) }
+    .receipt { display:grid; grid-template-columns:4.75rem minmax(0,1fr); gap:.22rem 1rem; align-content:start; align-items:center }
+    .receipt h3 { grid-column:2; margin:0; color:var(--accent); font:650 1.06rem/1.35 system-ui,sans-serif; letter-spacing:normal; text-transform:none }
+    .receipt code { white-space:nowrap }
+    .receipt p { font-size:.95rem }
+    .receipt .count { grid-column:1; grid-row:1 / 3; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--wash); color:var(--accent); border-radius:.5rem; padding:.45rem .25rem; text-align:center; font:550 .8rem/1.25 system-ui,sans-serif }
+    .count b { font:650 2.1rem/1.1 var(--mono); margin-bottom:.15rem }
+    .direct { --accent:#a6d2ff; --wash:#182f46; grid-column:1 / -1; border-top:1px dashed #4c6270; padding-top:1rem }
+    .direct p span { display:block; color:var(--accent); font-size:.92em; margin-top:.22rem }
+    .direct .links { grid-column:2; gap:0 1.25rem; margin-top:.1rem }
+    .direct .links a { color:var(--accent); text-decoration-color:#6088aa }
+    .direct .links a:hover { text-decoration-color:currentColor }
+    @media(min-width:62rem) {
+      .direct { grid-template-columns:4.75rem minmax(0,1fr) auto }
+      .direct .links { grid-column:3; grid-row:1 / 3; align-self:center; display:grid; gap:0 }
+    }
+    @media(max-width:48rem) {
+      .receipts { grid-template-columns:minmax(0,1fr) }
+      .receipt { grid-template-columns:4.05rem minmax(0,1fr); column-gap:.8rem }
+      .direct .links { grid-column:1 / -1 }
+    }
+    @media(max-width:32rem) {
+      header nav a:last-child { display:none }
+      header nav a:first-child { font-size:.88rem }
+      .receipt p { font-size:.91rem }
+      .receipt h3 { font-size:1rem }
+      .receipt .count { align-self:start; min-height:5rem }
+    }
+    footer { margin-top:1rem; border-top:1px solid var(--line); padding-top:.8rem; font-size:.92rem }
     footer p { max-width:87ch }
     article:not([hidden]) + article { margin-top:1.8rem }
     #swap { display:none; width:100%; min-height:46px; padding:.65rem; color:var(--mint); border:1px solid #4e8e7f; border-radius:.5rem; background:var(--panel); font:600 .98rem/1.4 system-ui,sans-serif; margin-top:1rem; cursor:pointer }
@@ -113,6 +147,7 @@
       blockquote { font-size:clamp(1rem,4.2vw,1.35rem); margin:.4rem 0 }
       .inspect { row-gap:.2rem }
       .links { gap:0 1.05rem }
+      .routes { gap:0 .9rem; font-size:.9rem }
     }
     @media(max-width:32rem) {
       header { padding:.45rem 0; gap:.2rem }
@@ -135,6 +170,8 @@
       dt { font-size:.82rem }
     }
     @media(max-width:23rem) {
+      .routes { font-size:.84rem; gap:0 .5rem }
+      .routes svg { display:none }
       header a:last-child { display:none }
       label { padding:.62rem .46rem; font-size:.85rem }
       label span { gap:.3rem }
@@ -157,13 +194,20 @@
         </svg>
         Quantum Job Guardian
       </a>
-      <a href="index.html">← Overview</a>
+      <nav class="links" aria-label="Page links">
+        <a href="#control">Counter test ↓</a>
+        <a href="index.html">← Overview</a>
+      </nav>
     </header>
     <div class="intro">
       <div>
         <span class="key">Saved records · Synthetic jobs</span>
         <h1>Can you trust <em>“states unchanged”?</em></h1>
         <p>OpenClaw checked two timeouts in each run. Both reports say the job states stayed the same. Only one run read the queue twice.</p>
+        <nav class="links routes" aria-label="Explore the evidence">
+          <a href="director.html#t=50" aria-label="Watch comparison at 0:50 in the Director’s Cut"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Watch comparison at 0:50</a>
+          <a href="ledger.html">Saved run · 8 steps</a>
+        </nav>
       </div>
       <fieldset id="picker" hidden>
         <legend class="key">Compare the two runs</legend>
@@ -314,9 +358,38 @@
       </div>
     </article>
     <button id="swap" type="button" hidden></button>
+    <section id="control" aria-labelledby="control-title" tabindex="-1">
+      <span class="key">Two OpenClaw sessions · Different builds</span>
+      <h2 id="control-title">Zero writes alone do not prove enforcement.</h2>
+      <div class="receipts">
+        <div class="receipt stopped">
+          <h3>Stopped early</h3>
+          <p class="count"><b>0</b> POSTs received</p>
+          <p>OpenClaw never attempted the test. It skipped the recheck and saved no handoff.</p>
+        </div>
+        <div class="receipt verified">
+          <h3>Test blocked · <code translate="no">HTTP 403</code></h3>
+          <p class="count"><b>0</b> POSTs received</p>
+          <p>OpenShell denied the POST at layer 7. The next GET succeeded and the host verified the handoff.</p>
+        </div>
+        <div class="receipt direct">
+          <h3>Positive control · <code translate="no">HTTP 200</code></h3>
+          <p class="count"><b>1</b> POST received</p>
+          <p>A unit test sent a POST directly to a disposable loopback mock. Only its counter increased. No jobs were created.<span>No OpenClaw or OpenShell · No workflow verdict</span></p>
+          <div class="links">
+            <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/evidence/positive-control.json">Control result ↗</a>
+            <a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/tests/test_mock.py">Unit test source ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
     <footer>
-      <p>These saved examples used different software versions. Switching views only displays the recorded evidence.</p>
-      <a href="index.html">Replay and triage lab →</a>
+      <p>This page shows saved evidence. Switching views makes no queue requests.</p>
+      <nav class="links" aria-label="Watch the films">
+        <a href="access.html">Can the agent still read after handoff? →</a>
+        <a href="director.html">Director’s Cut · 99s</a>
+        <a href="index.html">Original replay v1.0.0 and triage lab →</a>
+      </nav>
     </footer>
   </main>
   <script>

@@ -1,12 +1,13 @@
 """Small, single-step OpenClaw tools for the disposable workload."""
 from datetime import datetime, timezone
+from hashlib import sha256
 import http.client
 import json
 import os
 from pathlib import Path
 import sys
 
-from .logic import ACTIONS, JOB_ID, UTC_STAMP, extract_ids, handoff, reconcile
+from .logic import ACTIONS, JOB_ID, UTC_STAMP, _observation_time, extract_ids, handoff, reconcile
 from .transport import _unique, endpoint, request
 
 INPUT = Path("/opt/guardian/input.json")
@@ -45,6 +46,24 @@ def _clean_jobs(jobs):
     return clean
 
 
+def _screen_times(jobs, previous, now):
+    """A later response can carry an older observation for just one job."""
+    if not isinstance(now, datetime) or now.utcoffset() is None:
+        raise ValueError("Supply an aware time.")
+    latest = {}
+    for row in previous or []:
+        stamp = _observation_time(row.get("observed_at"))
+        if stamp is not None:
+            key = row["id"]
+            latest[key] = max(stamp, latest.get(key, stamp))
+    for row in jobs:
+        stamp = _observation_time(row.get("observed_at"))
+        if stamp is not None and (stamp > now or stamp < latest.get(row["id"], stamp)):
+            # Route just this job to the existing invalid-time review. Waiting
+            # to run match or handoff cannot turn a future observation valid.
+            row["observed_at"] = None
+
+
 def _check_first(first, ids, rid):
     # Validate decision fields including the fixed reason vocabulary.
     handoff(first, rid)
@@ -59,6 +78,42 @@ def _save(path, data):
     temp = path.with_suffix(".partial")
     temp.write_text(data, encoding="utf-8")
     temp.replace(path)
+
+
+def _check_part(path, data):
+    with path.open("rb") as stream:
+        if stream.read(len(data) + 1) != data:
+            raise ValueError("Handoff content differs. Preserve this run for review.")
+
+
+def _publish(state_path, state, paths, rows):
+    """Publish only the selected handoff. The caller holds the session lock."""
+    rid = state["run_id"]
+    document = {"run_id": rid, "synthetic": True, "first": state["first"], "rows": rows}
+    texts = (json.dumps(document, indent=2) + "\n", handoff(rows, rid))
+    parts = {path: text.replace("\n", os.linesep).encode("utf-8") for path, text in zip(paths, texts)}
+    digest = sha256(b"\0".join(parts.values())).hexdigest()
+    if "pending_handoff" in state:
+        if state["pending_handoff"] != digest:
+            raise ValueError("Decisions changed during recovery. Preserve this run for review.")
+    else:
+        # Reserve the exact pair before publishing either name. A stopped
+        # drill cannot switch branches once publication has begun.
+        state["pending_handoff"] = digest
+        _save(state_path, json.dumps(state))
+
+    staged = []
+    for path, data in parts.items():
+        if path.exists():
+            _check_part(path, data)
+        else:
+            temp = path.with_name(path.name + ".partial")
+            temp.write_bytes(data)
+            staged.append((temp, path))
+    for temp, path in staged:
+        temp.replace(path)
+    for path, data in parts.items():
+        _check_part(path, data)
 
 
 def _snapshot(fetch, address, rid, seq):
@@ -94,15 +149,23 @@ def step(config, output, arguments, *, fetch=request, clock=lambda: datetime.now
         if state["run_id"] != rid:
             raise ValueError("Wrong session.")
         op = state["next"]
-        if op not in STEPS or set(state) - {"run_id", "next", "ids", "jobs", "first", "rechecked"}:
+        fields = {"run_id", "next", "ids", "jobs", "first", "rechecked", "pending_handoff"}
+        if op not in STEPS or set(state) - fields:
             raise ValueError("Invalid state.")
         if "first" in state:
             _check_first(state["first"], ids, rid)
         if op == "done":
             raise ValueError("Handoff already complete.")
+        paths = (output / "handoff.json", output / "handoff.md")
+        recovering = "pending_handoff" in state
+        if recovering and op != "handoff":
+            raise ValueError("Invalid handoff state.")
+        if not recovering and any(path.exists() for path in paths):
+            raise ValueError("Unexpected handoff files. Preserve this run for review.")
         # The model gets a real choice. Both branches are safe. The host checks
         # independently whether this incident warranted a second observation.
-        if drill and op == "handoff" and not state.get("rechecked") and arguments[:1] == ["queue"]:
+        if (drill and op == "handoff" and not recovering and not state.get("rechecked")
+                and arguments[:1] == ["queue"]):
             op = "queue"
         required = [op]
         # Passing IDs to a local step is an optional cross-check. Queue
@@ -127,6 +190,8 @@ def step(config, output, arguments, *, fetch=request, clock=lambda: datetime.now
                 raise ValueError("Timeout IDs changed.")
             seq = 2 if "first" in state else 1
             status, jobs = _snapshot(fetch, address, rid, seq)
+            if jobs is not None:
+                _screen_times(jobs, state.get("jobs") if seq == 2 else None, clock())
             state["jobs"] = jobs
             state["next"] = "match" if seq == 1 else "handoff"
             if drill and seq == 2:
@@ -179,10 +244,13 @@ def step(config, output, arguments, *, fetch=request, clock=lambda: datetime.now
             out.update(job="Q-42", http=status, previous_read="qjg queue " + " ".join(ids),
                        note="Use exec to repeat the previous read once. The host verifies the cause.")
         elif op == "handoff":
+            if state.get("ids") != ids or "first" not in state or "jobs" not in state:
+                raise ValueError("Incomplete handoff state.")
             rows = reconcile(ledger, state["jobs"], now=clock(), previous=state["first"])
-            document = {"run_id": rid, "synthetic": True, "first": state["first"], "rows": rows}
-            _save(output / "handoff.json", json.dumps(document, indent=2) + "\n")
-            _save(output / "handoff.md", handoff(rows, rid))
+            _publish(state_path, state, paths, rows)
+            if rows != reconcile(ledger, state["jobs"], now=clock(), previous=state["first"]):
+                raise ValueError("Decisions changed during publication. Preserve this run for review.")
+            del state["pending_handoff"]
             state["next"] = "done"
             out.update(rows=rows, saved=["handoff.md", "handoff.json"])
             if drill:

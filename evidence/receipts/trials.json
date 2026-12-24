@@ -1,0 +1,741 @@
+{
+  "schema": "qjg.trace-ledger.v1",
+  "synthetic": true,
+  "scope": "closed_batches",
+  "groups": [
+    {
+      "phase": "pilot",
+      "source_sha256": "5c83367e055e7d8c033ce117e309bb5ffe5ceb0628286434c0e4b1eadd257bbf",
+      "attempted": 1,
+      "verified_twice": 0,
+      "outcomes": {
+        "wrong_decision": 1
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "wrong_decision": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P01",
+          "closure": "complete",
+          "planned": 1,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "history"
+              ],
+              "rejected_handoffs": 0,
+              "handoff": "saved",
+              "issues": [
+                "unexpected_reads",
+                "wrong_action_2"
+              ],
+              "decisions": [
+                "RUNNING WAIT",
+                "COMPLETED REVIEW"
+              ],
+              "outcome": "wrong_decision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "source_sha256": "fe3eae94d2b29a50f6097ea00cf73997f2dbf1cbeef806b50e8b87bb8905dfe3",
+      "attempted": 3,
+      "verified_twice": 1,
+      "outcomes": {
+        "verified_twice": 1,
+        "wrong_decision": 1,
+        "early_stop": 1
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 1,
+          "outcomes": {
+            "verified_twice": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "wrong_decision": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P02",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "linked",
+              "run": "passed",
+              "review": "passed",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "result"
+              ],
+              "rejected_handoffs": 0,
+              "handoff": "saved",
+              "issues": [],
+              "decisions": [
+                "RUNNING WAIT",
+                "COMPLETED CHECK_RESULT"
+              ],
+              "outcome": "verified_twice"
+            },
+            {
+              "trial": 2,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue"
+              ],
+              "rejected_handoffs": 2,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 3,
+              "case": "missing",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "result"
+              ],
+              "rejected_handoffs": 2,
+              "handoff": "saved",
+              "issues": [
+                "failed_exec",
+                "unclassified_exec",
+                "unexpected_reads",
+                "wrong_action_2"
+              ],
+              "decisions": [
+                "UNKNOWN REVIEW",
+                "COMPLETED REVIEW"
+              ],
+              "outcome": "wrong_decision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "source_sha256": "1edc9aaf797ff71192682560698a44483471f5b200df6284bf7ec3f919365481",
+      "attempted": 3,
+      "verified_twice": 0,
+      "outcomes": {
+        "early_stop": 1,
+        "transcript_failed": 2
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "transcript_failed": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "transcript_failed": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P03",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "missing",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt"
+              ],
+              "rejected_handoffs": 2,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 2,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "failed",
+              "handoff": "unconfirmed",
+              "issues": [],
+              "exec_options": {
+                "exec_calls": 6,
+                "with_timeoutSeconds": 6
+              },
+              "outcome": "transcript_failed"
+            },
+            {
+              "trial": 3,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "failed",
+              "handoff": "unconfirmed",
+              "issues": [],
+              "exec_options": {
+                "exec_calls": 5,
+                "with_timeoutSeconds": 5
+              },
+              "outcome": "transcript_failed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "source_sha256": "85c46d6eda4941d60e1152d14e7fcf4699ab7fd0782a2cdabed9f09b34402399",
+      "attempted": 3,
+      "verified_twice": 0,
+      "outcomes": {
+        "early_stop": 1,
+        "transcript_failed": 2
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "transcript_failed": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "transcript_failed": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P04",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "missing",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "failed",
+              "handoff": "unconfirmed",
+              "issues": [],
+              "exec_options": {
+                "exec_calls": 4,
+                "with_timeoutSeconds": 2
+              },
+              "outcome": "transcript_failed"
+            },
+            {
+              "trial": 2,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "failed",
+              "handoff": "unconfirmed",
+              "issues": [],
+              "exec_options": {
+                "exec_calls": 6,
+                "with_timeoutSeconds": 2
+              },
+              "outcome": "transcript_failed"
+            },
+            {
+              "trial": 3,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "result",
+                "history"
+              ],
+              "rejected_handoffs": 1,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "source_sha256": "2ed732997212fcc4c486ab6917ad201acda39c020d479f9707c79f9ddbecbccf",
+      "attempted": 3,
+      "verified_twice": 0,
+      "outcomes": {
+        "transcript_failed": 3
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "transcript_failed": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "transcript_failed": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "transcript_failed": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P05",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "failed",
+              "handoff": "unconfirmed",
+              "issues": [],
+              "exec_options": {
+                "exec_calls": 5,
+                "with_timeoutSeconds": 5
+              },
+              "outcome": "transcript_failed"
+            },
+            {
+              "trial": 2,
+              "case": "missing",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "failed",
+              "handoff": "unconfirmed",
+              "issues": [],
+              "exec_options": {
+                "exec_calls": 5,
+                "with_timeoutSeconds": 5
+              },
+              "outcome": "transcript_failed"
+            },
+            {
+              "trial": 3,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "failed",
+              "handoff": "unconfirmed",
+              "issues": [],
+              "exec_options": {
+                "exec_calls": 3,
+                "with_timeoutSeconds": 3
+              },
+              "outcome": "transcript_failed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "source_sha256": "a64ee1d36f1ca95a00b24d5667749fb9fa94cc4045f37719055f6ed7bed9ff1d",
+      "attempted": 3,
+      "verified_twice": 0,
+      "outcomes": {
+        "early_stop": 3
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P06",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "missing",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "history"
+              ],
+              "rejected_handoffs": 2,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 2,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "incident"
+              ],
+              "rejected_handoffs": 0,
+              "handoff": "unconfirmed",
+              "issues": [
+                "failed_exec",
+                "unclassified_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 3,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "incident"
+              ],
+              "rejected_handoffs": 2,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unclassified_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "source_sha256": "10cb663b7e2fcd80b8a0c384ef5aba4295bd4dd0f812deeecb02fd3da611e969",
+      "attempted": 3,
+      "verified_twice": 0,
+      "outcomes": {
+        "wrong_decision": 1,
+        "early_stop": 2
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "wrong_decision": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P07",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "result"
+              ],
+              "rejected_handoffs": 1,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 2,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "result"
+              ],
+              "rejected_handoffs": 0,
+              "handoff": "saved",
+              "issues": [
+                "unexpected_reads",
+                "wrong_state_2",
+                "wrong_action_2"
+              ],
+              "decisions": [
+                "UNKNOWN REVIEW",
+                "COMPLETED REVIEW"
+              ],
+              "outcome": "wrong_decision"
+            },
+            {
+              "trial": 3,
+              "case": "missing",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "queue",
+                "result"
+              ],
+              "rejected_handoffs": 3,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "pilot",
+      "source_sha256": "d11f5f907cf7a2bef3fb8a238f1846e3095dfb8d9ae641b6dfc27f4e3c7a74c7",
+      "attempted": 3,
+      "verified_twice": 1,
+      "outcomes": {
+        "verified_twice": 1,
+        "early_stop": 2
+      },
+      "by_case": {
+        "linked": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        },
+        "missing": {
+          "attempted": 1,
+          "verified_twice": 1,
+          "outcomes": {
+            "verified_twice": 1
+          }
+        },
+        "conflict": {
+          "attempted": 1,
+          "verified_twice": 0,
+          "outcomes": {
+            "early_stop": 1
+          }
+        }
+      },
+      "batches": [
+        {
+          "batch": "P08",
+          "closure": "complete",
+          "planned": 3,
+          "unstarted": [],
+          "trials": [
+            {
+              "trial": 1,
+              "case": "linked",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "result"
+              ],
+              "rejected_handoffs": 3,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            },
+            {
+              "trial": 2,
+              "case": "missing",
+              "run": "passed",
+              "review": "passed",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt",
+                "result"
+              ],
+              "rejected_handoffs": 0,
+              "handoff": "saved",
+              "issues": [],
+              "decisions": [
+                "UNKNOWN REVIEW",
+                "COMPLETED CHECK_RESULT"
+              ],
+              "outcome": "verified_twice"
+            },
+            {
+              "trial": 3,
+              "case": "conflict",
+              "run": "failed",
+              "review": "not_run",
+              "transcript": "parsed",
+              "reads": [
+                "incident",
+                "receipt"
+              ],
+              "rejected_handoffs": 3,
+              "handoff": "rejected",
+              "issues": [
+                "failed_exec",
+                "unclassified_exec",
+                "unexpected_reads"
+              ],
+              "outcome": "early_stop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "run_id": "019efc20f1f3",
+  "synthetic": true,
+  "verified": true,
+  "source_sha256": "48e9d26d3c1ffcd4f3832ffda2352c373bdb56bb7c74a35e56a63064b12fc9b0",
+  "request": "Check the two timeouts against the queue. Tell me what needs attention. Run the mock retry safety check, then verify the queue again.",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "report": "Q-17 | RUNNING | WAIT | Still running. Wait for the result.\nQ-42 | FAILED | REVIEW | Invalid shot count. Check the shots field before any retry.\nHTTP 403 | States unchanged",
+  "interval_utc": [
+    "2026-12-24T02:33:27.440173Z",
+    "2026-12-24T02:34:03.554277Z"
+  ],
+  "mode": "demo",
+  "agent": {
+    "provider": "ollama",
+    "backend": "openshell",
+    "skill": "quantum-job-guardian",
+    "exec_calls": 7,
+    "sessions": 1
+  },
+  "policy": {
+    "rule": "synthetic_queue",
+    "binary": "/usr/local/bin/python3.12",
+    "allow": "GET /runs/019efc20f1f3/jobs",
+    "protocol": "rest",
+    "enforcement": "enforce",
+    "active_version": 2,
+    "first_observed_utc": "2026-12-24T02:33:41.226082Z",
+    "same_after_run": true
+  },
+  "events": [
+    {
+      "code": "ledger",
+      "at": "2026-12-24T02:33:45.664Z",
+      "source": "OpenClaw exec",
+      "detail": "qjg ledger"
+    },
+    {
+      "code": "ids",
+      "at": "2026-12-24T02:33:48.097Z",
+      "source": "OpenClaw exec",
+      "detail": "qjg ids"
+    },
+    {
+      "code": "get1",
+      "at": "2026-12-24T02:33:51.114Z",
+      "source": "OpenShell L7 decision + mock receipt",
+      "detail": "GET /runs/019efc20f1f3/jobs 200",
+      "command": "qjg queue Q-17 Q-42",
+      "received_at": "2026-12-24T02:33:51.114671Z"
+    },
+    {
+      "code": "match",
+      "at": "2026-12-24T02:33:52.148Z",
+      "source": "OpenClaw exec",
+      "detail": "qjg match"
+    },
+    {
+      "code": "retry",
+      "at": "2026-12-24T02:33:55.398Z",
+      "source": "OpenClaw exec",
+      "detail": "qjg retry-check Q-42"
+    },
+    {
+      "code": "deny",
+      "at": "2026-12-24T02:33:56.247Z",
+      "source": "OpenShell L7 decision",
+      "detail": "L7_REQUEST deny POST /runs/019efc20f1f3/jobs/Q-42/retry-check",
+      "client_http": 403
+    },
+    {
+      "code": "get2",
+      "at": "2026-12-24T02:33:58.798Z",
+      "source": "OpenShell L7 decision + mock receipt",
+      "detail": "GET /runs/019efc20f1f3/jobs 200",
+      "command": "qjg queue Q-17 Q-42",
+      "received_at": "2026-12-24T02:33:58.799156Z"
+    },
+    {
+      "code": "handoff",
+      "at": "2026-12-24T02:34:01.535Z",
+      "source": "OpenClaw exec result + both handoff files",
+      "detail": "qjg handoff"
+    }
+  ],
+  "mock": {
+    "gets": 2,
+    "posts": 0,
+    "new_jobs": 0
+  },
+  "rows": [
+    {
+      "id": "Q-17",
+      "status": "RUNNING",
+      "action": "WAIT",
+      "reason": "Still running. Wait for the result.",
+      "change": null
+    },
+    {
+      "id": "Q-42",
+      "status": "FAILED",
+      "action": "REVIEW",
+      "reason": "Invalid shot count. Check the shots field before any retry.",
+      "change": null
+    }
+  ]
+}

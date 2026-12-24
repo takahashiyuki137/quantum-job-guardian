@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob:; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Two synthetic quantum jobs time out. Follow OpenClaw through a mock queue and see why a zero count can hide a skipped test. A 99-second film with English captions and transcript.">
+  <title>Two timeouts · Quantum Job Guardian short film</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f3e9;
+      --ink: #17191d;
+      --sub: #55554f;
+      --rule: #c6c2b7;
+      --blue: #2143ee;
+      --orange: #ff4b1d;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --gutter: clamp(1rem, 4vw, 5rem);
+      --gap: clamp(1.75rem, 3.6vw, 4.5rem);
+    }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body, p, h1, h2, ol { margin: 0 }
+    body {
+      background: var(--paper); color: var(--ink);
+      font: 400 1rem/1.5 "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet { margin: auto; width: min(100% - 2 * var(--gutter), 106rem) }
+    .sr { width: 1px; height: 1px; position: absolute; overflow: hidden; white-space: nowrap; clip-path: inset(50%) }
+    a { color: var(--blue); text-underline-offset: .24em; text-decoration-thickness: .08em }
+    a:hover { text-decoration-thickness: .15em }
+    button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+    :is(video, section):focus:not(:focus-visible) { outline: 0 }
+    svg { display: block; flex: none }
+    time, code, .label { font: 600 1em/1.3 var(--mono); font-variant-numeric: tabular-nums }
+    code { display: inline-block; max-width: 100%; font-size: .94em; overflow-wrap: anywhere }
+    .label { font-size: clamp(.82rem, .98vw, 1rem); letter-spacing: .09em; text-transform: uppercase }
+    header, header nav, .tools, .edition, .index-head, .files {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    header { padding: clamp(.45rem, .95vw, 1.3rem) 0; border-bottom: 1px solid var(--ink); gap: 0 .6rem }
+    header nav, .tools, .files { gap: 0 clamp(1.1rem, 2vw, 2.4rem); font-weight: 600 }
+    header a, .tools a, .tools button, .proof, .files a {
+      min-height: 44px; display: inline-flex; align-items: center; gap: .43em; color: inherit; text-decoration: none;
+    }
+    :is(header, .tools, .files) :is(a, button):hover, .proof:hover {
+      color: var(--blue); text-decoration: underline; text-underline-offset: .23em;
+    }
+    .brand { font-weight: bold; font-size: clamp(1.1rem, 1.65vw, 1.85rem); letter-spacing: -.048em; line-height: 1.1 }
+    .brand svg { width: 1.45em }
+    .arrow { width: 1em; stroke: currentColor; stroke-width: 2; fill: none }
+    .feature {
+      display: grid; align-items: center; column-gap: var(--gap); row-gap: .55rem;
+      grid-template-columns: minmax(0, 2.19fr) minmax(19rem, 1fr);
+      grid-template-areas: "frame intro" "tools proof";
+      padding: clamp(1.8rem, 2.85vw, 3.6rem) 0 clamp(1.2rem, 2.3vw, 2.8rem);
+    }
+    .frame, .tools { width: min(100%, 172svh); justify-self: center }
+    .frame { grid-area: frame; position: relative; background: var(--ink) }
+    .frame::before, .frame::after {
+      content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none;
+      border: solid var(--ink); opacity: .7;
+    }
+    .frame::before { top: -6px; left: -6px; border-width: 1px 0 0 1px }
+    .frame::after { bottom: -6px; right: -6px; border-width: 0 1px 1px 0 }
+    video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--ink); color: var(--paper) }
+    video a { color: inherit }
+    .tools { grid-area: tools; justify-content: flex-start; font-size: clamp(.93rem, 1.12vw, 1.13rem) }
+    .tools .downloads { display: flex; align-items: center; gap: 1.1em; margin-left: auto }
+    .downloads .arrow { transform: rotate(135deg) }
+    #cc svg { width: 1.75em }
+    #cc[aria-pressed="true"] { color: var(--blue) }
+    #state { color: var(--sub); font: 600 .84em/1.1 var(--mono); text-transform: uppercase; letter-spacing: .05em }
+    #cc[aria-pressed="true"] #state { color: inherit }
+    .tools p { width: 100%; color: var(--sub); font-weight: 400 }
+    .tools p:empty { display: none }
+    .intro { grid-area: intro }
+    .edition { justify-content: start; gap: .45em .9em; margin-bottom: clamp(1rem, 1.65vw, 2.15rem) }
+    .edition::before {
+      content: ""; display: inline-block; width: .14em; height: 1.06em; transform: skewX(-13deg);
+      border-left: .45em solid var(--blue); border-right: .45em solid var(--orange);
+    }
+    .edition span { border-left: 1px solid #89877f; padding-left: .9em; color: var(--sub) }
+    h1 { font-size: clamp(1.9rem, 2.84vw, 3.26rem); line-height: 1.07; letter-spacing: -.049em; text-wrap: balance }
+    h1 em { font-style: normal; color: var(--blue) }
+    .about {
+      margin: clamp(1rem, 1.5vw, 1.9rem) 0 clamp(1.25rem, 1.95vw, 2.15rem);
+      font-size: clamp(1rem, 1.24vw, 1.39rem); line-height: 1.38; letter-spacing: -.016em; text-wrap: pretty;
+    }
+    .jump {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: min(.77em, 3vw); max-width: 100%;
+      color: var(--ink); background: var(--orange); border-radius: .35em; text-decoration: none;
+      padding: 0 0 0 min(1em, 4vw); box-shadow: 0 2px #a82b0c;
+      font-size: clamp(1rem, 1.26vw, 1.35rem); line-height: 1.2; font-weight: bold; letter-spacing: -.02em;
+    }
+    .jump svg { width: .8em; fill: currentColor }
+    .jump span { overflow-wrap: anywhere }
+    .jump time {
+      display: flex; align-items: center; gap: .7em; position: relative; margin-left: .25em; flex: none;
+      border-left: 1.5px dashed currentColor; padding: .85em .6em .85em .95em; font-size: .98em;
+    }
+    .jump time::before, .jump time::after {
+      content: ""; display: block; position: absolute; border-radius: 50%; background: var(--paper);
+      height: .68em; width: .68em; left: calc(-.34em - 1px);
+    }
+    .jump time::before { top: -.34em }
+    .jump time::after { bottom: calc(-.34em - 2px); box-shadow: 0 -2px #a82b0c }
+    .jump i { width: .26em; height: .26em; border-radius: 50%; background: var(--ink); box-shadow: 0 .64em, 0 -.64em }
+    .jump:hover { background: #ff6b38 }
+    .jump:active { transform: translateY(1px) }
+    .proof { grid-area: proof; color: var(--blue); font-weight: bold; justify-self: start; font-size: clamp(1rem, 1.22vw, 1.28rem) }
+    .index, .notes, .read, footer { border-top: 1px solid var(--ink) }
+    .index-head { gap: .5rem; padding: 1.2rem 0 1rem }
+    .index-head p { font: 500 .9rem/1.3 var(--mono); color: var(--sub) }
+    ol { padding: 0; list-style: none }
+    .cues { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(.85rem, 1.55vw, 2rem); padding-bottom: 1.8rem }
+    .cue {
+      display: flex; align-items: center; height: 100%; gap: clamp(.6rem, 1vw, 1.15rem); padding: 1.1em .15em;
+      border-top: 1px solid var(--rule); color: inherit; text-decoration: none; scroll-margin-top: 1em;
+      font-size: clamp(.94rem, 1.15vw, 1.24rem); line-height: 1.27; letter-spacing: -.018em; font-weight: bold;
+    }
+    .cue svg { width: clamp(2.15rem, 3.05vw, 3.3rem); color: var(--ink); overflow: visible }
+    .cue time { display: block; color: var(--sub); font-size: .87em; font-weight: 500; margin-bottom: .2em; letter-spacing: 0 }
+    .cue[aria-current] { color: var(--blue); border-color: currentColor; box-shadow: inset 0 2px }
+    .cue[aria-current] time { color: inherit; font-weight: bold }
+    .cue:hover span, .cue:focus-visible span { color: var(--blue); text-decoration: underline }
+    .notes, .read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.19fr); gap: var(--gap); padding: clamp(1.8rem, 3.8vw, 4.4rem) 0 }
+    .notes h2, .read h2 { font-size: clamp(2rem, 3.2vw, 3.65rem); letter-spacing: -.055em; line-height: 1.06 }
+    .aside p { color: var(--sub); margin-top: 1em; max-width: 35ch; font-size: clamp(1rem, 1.15vw, 1.25rem); text-wrap: pretty }
+    .notes ul { list-style: none; padding: 0; margin: 0 }
+    .notes li + li, .read li + li { border-top: 1px dotted #a6a296 }
+    .notes li a {
+      display: flex; gap: .75em; align-items: center; justify-content: space-between; min-height: 48px; padding: .68em 0;
+      font-size: clamp(1rem, 1.37vw, 1.55rem); font-weight: bold; text-decoration: none; line-height: 1.3; letter-spacing: -.022em;
+    }
+    .notes li a:hover, .read li a:hover { text-decoration: underline }
+    .notes li:first-child a { padding-top: .1em }
+    .read { scroll-margin-top: 1rem }
+    .read li {
+      display: grid; grid-template-columns: 4.5em 1fr; align-items: baseline; gap: .65em; padding: .74em 0;
+      font-size: clamp(1rem, 1.22vw, 1.32rem); line-height: 1.53; letter-spacing: -.006em;
+    }
+    .read li:first-child { padding-top: 0 }
+    .read li a { display: flex; align-items: center; gap: .45em; font-size: .9em; text-decoration: none; min-height: 44px }
+    .read li a::before { content: ""; border-left: .5em solid; border-block: .34em solid transparent }
+    .read li p { max-width: 68ch; text-wrap: pretty }
+    .files { justify-content: flex-start; padding: 1.1rem 0 2rem }
+    .files strong { margin-right: auto }
+    .files a { color: var(--blue) }
+    @media (min-width: 56.01rem) and (max-height: 50rem) {
+      header { padding: .45rem 0 }
+      .feature { padding: 1.5rem 0 1.15rem }
+      .index-head { padding: .98rem 0 .8rem }
+      .cue { padding: .85em .1em }
+    }
+    @media (max-width: 56rem) {
+      .feature {
+        grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem;
+        grid-template-areas: "edition edition" "frame frame" "tools tools" "title title" "about about" "jump proof";
+        padding: 0 0 1.9rem;
+      }
+      .intro { display: contents }
+      .edition { grid-area: edition; margin: .96rem 0 .65rem }
+      h1 { grid-area: title; margin-top: .75rem; font-size: clamp(1.9rem, 4.5vw, 2.8rem); max-width: 33ch }
+      h1 span { display: block }
+      .about { grid-area: about; max-width: 68ch; font-size: 1.09rem; margin: .38rem 0 .88rem }
+      .jump { grid-area: jump; justify-self: start }
+      .cues { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem }
+      .cue { font-size: 1rem; padding: .85em .1em }
+      .notes, .read { grid-template-columns: minmax(0, 1fr); gap: 1rem }
+      .aside p { max-width: 64ch; margin-top: .6rem }
+      .read li { font-size: 1.08rem }
+      .files strong { width: 100%; margin-bottom: .45rem }
+    }
+    @media (max-width: 39rem) {
+      header { padding: .36rem 0 }
+      header nav { font-size: .91rem }
+      .brand { font-size: 1.06rem; gap: .28em }
+      header nav a:last-child { display: none }
+      .feature {
+        grid-template-columns: minmax(0, 1fr); gap: .18rem;
+        grid-template-areas: "edition" "frame" "tools" "title" "about" "jump" "proof"; padding-bottom: .8rem;
+      }
+      .frame { width: min(100% + 2 * var(--gutter), 172svh); margin-inline: calc(-1 * var(--gutter)) }
+      .tools { width: 100% }
+      .frame::before, .frame::after { display: none }
+      .edition { margin: .76rem 0 .65rem; font-size: .76rem; letter-spacing: .055em; gap: .6em }
+      .tools { column-gap: 1.15rem; font-size: .923rem }
+      .tools .downloads { gap: .83em }
+      .tools a { gap: .18em }
+      .tools .arrow { display: none }
+      h1 { font-size: clamp(1.5rem, 7.2vw, 2.32rem); line-height: 1.06; margin-top: .65rem; max-width: none }
+      h1 span { display: inline }
+      .about { margin: .6rem 0 .9rem; font-size: 1rem }
+      .jump { min-width: min(100%, 18rem); margin-bottom: .38rem }
+      .jump time { margin-left: auto }
+      .index-head { padding: 1rem 0 .85rem }
+      .index-head p { font-size: .82rem }
+      .cues {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.2rem, 40%)), 1fr));
+        column-gap: .78rem; padding-bottom: 1rem;
+      }
+      .cue { font-size: .92rem; line-height: 1.2; gap: .57em }
+      .cue svg { width: 2.1em }
+      .notes li a { font-size: 1.07rem }
+      .read li { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 1rem; padding: .35rem 0 1rem }
+      .files { gap: 0 1.25rem }
+    }
+    @media (max-width: 23rem) {
+      header nav { font-size: .83rem }
+      .brand { font-size: .94rem }
+      .tools { column-gap: .85rem; font-size: .87rem }
+      .tools .downloads { gap: .58em }
+      .cue { font-size: .9rem }
+      .cue svg { width: 1.85em }
+      .jump { gap: min(.6rem, 3vw) }
+    }
+    @media (max-width: 21rem) {
+      header { padding: .25rem 0 }
+      .edition { margin: .57rem 0 .48rem }
+      h1 { margin-top: .38rem }
+      .about { margin: .38rem 0 .6rem; line-height: 1.31 }
+      .index-head { gap: .23rem }
+      .index-head p { font-size: .78rem }
+    }
+    @media (max-width: 18rem) {
+      .cues { grid-template-columns: minmax(0, 1fr) }
+      .jump { padding: 0 .5em; gap: .45em }
+      .jump svg, .jump i { display: none }
+      .jump time { padding: .85em 0 .85em .45em }
+      .tools, .index-head { overflow-wrap: anywhere }
+    }
+    @media (forced-colors: active) {
+      .jump, #cc { border: 1px solid ButtonText; box-shadow: none }
+      .jump time::before, .jump time::after, .jump i { display: none }
+      .cue[aria-current] { border-top: 3px solid Highlight; text-decoration: underline }
+      .cue svg { forced-color-adjust: none }
+    }
+    @media print {
+      .sheet { width: 100% }
+      .feature, .intro, .read, .notes { display: block }
+      .index, .frame, .tools, .jump, .proof, header nav, footer { display: none }
+      .read li { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sr" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <path id="arrow" d="M4 18 18 4M5 4h13v13"/>
+      <g id="mark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 44a24 24 0 1 0-18 9" stroke-width="7"/>
+        <path d="m21 29 8 8 14-15m-3 21 15 14" stroke-width="6"/>
+      </g>
+      <g id="ticket">
+        <path fill="currentColor" d="M3 0h17a2 2 0 0 0 4 0h2q3 0 3 3v12q0 3-3 3h-2a2 2 0 0 0-4 0H3q-3 0-3-3V3q0-3 3-3z"/>
+        <path stroke="#17191d" stroke-width="2" stroke-linecap="round" d="M4 4h5m16.5 0h.1m-.1 5h.1m-.1 5h.1"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="sheet">
+    <header>
+      <a class="brand" href="./" aria-label="Quantum Job Guardian home" translate="no">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+        Quantum Job Guardian
+      </a>
+      <nav aria-label="Project">
+        <a href="./#try">Try the lab <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/takahashiyuki137/quantum-job-guardian">GitHub <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </header>
+    <main>
+      <section class="feature" aria-labelledby="title">
+        <div class="frame">
+          <video id="film" src="director.mp4" poster="director.jpg" controls playsinline preload="metadata"
+            aria-label="Quantum Job Guardian short film" aria-describedby="format">
+            <track kind="captions" label="English" srclang="en" src="director.en.vtt">
+            <a href="director.mp4">Download the film</a>
+          </video>
+        </div>
+        <div class="tools">
+          <button type="button" id="cc" hidden aria-pressed="false" aria-controls="film" aria-label="English captions">
+            <svg viewBox="0 0 32 22" aria-hidden="true">
+              <rect x="1" y="1" width="30" height="20" rx="3" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M13 9a3.7 4.65 0 1 0 0 4m12-4a3.7 4.65 0 1 0 0 4" stroke="currentColor" stroke-width="2.4" fill="none"/>
+            </svg>
+            Captions <span id="state" aria-hidden="true">Off</span>
+          </button>
+          <a href="#transcript">Transcript <span aria-hidden="true">↓</span></a>
+          <span class="downloads">
+            <a href="director.mp4" download aria-label="Download film (MP4)">MP4 <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="director.en.vtt" download aria-label="Download English captions (VTT)">VTT <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </span>
+          <p id="play-status" role="status"></p>
+          <p id="cc-status" role="status"></p>
+        </div>
+        <div class="intro">
+          <p class="edition label" id="format">Short film <time datetime="PT99S">1:39</time> <span>Synthetic jobs</span></p>
+          <h1 id="title"><span>Both mocks received zero POSTs.</span> <em>Only one</em> run tested the security boundary.</h1>
+          <p class="about">OpenClaw checks two quantum job timeouts. The mock queue counts each write request (POST) it receives.</p>
+          <a class="jump" href="director.mp4#t=50" aria-controls="film">
+            <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1 13 8 1 15Z"/></svg>
+            <span>Play comparison</span> <time datetime="PT50S">0:50<i aria-hidden="true"></i></time>
+          </a>
+        </div>
+        <a class="proof" href="proof.html">Compare the saved runs <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <nav class="index" aria-labelledby="chapters">
+        <div class="index-head">
+          <h2 class="label" id="chapters">Chapters</h2>
+          <p>Edited timing · English captions</p>
+        </div>
+        <ol class="cues">
+          <li><a class="cue" id="t=0" href="director.mp4#t=0">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <use href="#ticket" color="#ff4b1d" transform="translate(1 7) rotate(-9)"/>
+              <use href="#ticket" color="#ff4b1d" transform="translate(18 20) rotate(5)"/>
+            </svg>
+            <span><time datetime="PT0S">0:00</time>Two timeouts</span>
+          </a></li>
+          <li><a class="cue" id="t=9" href="director.mp4#t=9">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <use href="#ticket" color="#2143ee" transform="translate(3 1)"/>
+              <use href="#ticket" color="#d7d1c4" transform="translate(16 22)"/>
+            </svg>
+            <span><time datetime="PT9S">0:09</time>Queue states</span>
+          </a></li>
+          <li><a class="cue" id="t=18" href="director.mp4#t=18">
+            <svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke-width="3">
+              <path stroke="#2143ee" d="M6 9h6c10 0 12 22 24 22h6"/><path stroke="#ff4b1d" d="M6 31h6c10 0 12-22 24-22h6"/>
+              <path stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M5 9h.1M5 31h.1M43 9h.1M43 31h.1"/>
+            </svg>
+            <span><time datetime="PT18S">0:18</time>Match by ID</span>
+          </a></li>
+          <li><a class="cue" id="t=31" href="director.mp4#t=31">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <path stroke="currentColor" stroke-width="2" d="M0 8h48M0 32h48"/>
+              <path fill="currentColor" d="M32 0h8v40h-8z"/><use href="#ticket" color="#ff4b1d" x="2" y="11"/>
+            </svg>
+            <span><time datetime="PT31S">0:31</time>Test the write</span>
+          </a></li>
+          <li><a class="cue" id="t=45" href="director.mp4#t=45">
+            <svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke-width="3" stroke="currentColor">
+              <path d="M5 7h29M5 14h19M5 21h12M5 28h12"/><circle cx="33" cy="24" r="9" stroke="#2143ee"/>
+              <path stroke="#2143ee" d="m39 31 7 7"/><path stroke="#ff4b1d" d="M28 24h10"/>
+            </svg>
+            <span><time datetime="PT45S">0:45</time>Who denied it?</span>
+          </a></li>
+          <li><a class="cue" id="t=50" href="director.mp4#t=50">
+            <svg viewBox="0 0 48 40" aria-hidden="true" fill="currentColor">
+              <rect x="1" y="3" width="21" height="26" rx="3"/><rect x="26" y="3" width="21" height="26" rx="3"/>
+              <g stroke="#f7f3e9" stroke-width="3" fill="none"><rect x="7" y="9" width="9" height="14" rx="4.5"/><rect x="32" y="9" width="9" height="14" rx="4.5"/></g>
+              <path fill="#2143ee" d="M4 33h15v4H4z"/><path fill="#ff4b1d" d="M29 33h15v4H29z"/>
+            </svg>
+            <span><time datetime="PT50S">0:50</time>Compare runs</span>
+          </a></li>
+          <li><a class="cue" id="t=68" href="director.mp4#t=68">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <rect y="8" width="22" height="25" rx="3" fill="#2143ee"/><rect x="26" y="8" width="22" height="25" rx="3" fill="#ff4b1d"/>
+              <path stroke="#f7f3e9" stroke-width="3" d="M8 15v11m6-11v11"/><path stroke="currentColor" stroke-width="3" d="M37 14v8m0 2v3"/>
+            </svg>
+            <span><time datetime="PT68S">1:08</time>Wait or review</span>
+          </a></li>
+          <li><a class="cue" id="t=76" href="director.mp4#t=76">
+            <svg viewBox="0 0 48 40" aria-hidden="true">
+              <path d="M2 4h31v7H2zm0 12h31v7H2zm0 12h31v7H2z" fill="#d4ccbd"/>
+              <path d="M6 7.5h13M6 19.5h13M6 31.5h13" stroke="currentColor" stroke-width="2"/>
+              <path d="m23 20 7 7L46 9" fill="none" stroke="#2143ee" stroke-width="4"/>
+            </svg>
+            <span><time datetime="PT76S">1:16</time>Host checks</span>
+          </a></li>
+          <li><a class="cue" id="t=82" href="director.mp4#t=82">
+            <svg viewBox="0 0 48 40" aria-hidden="true" stroke-width="6" stroke-linecap="round">
+              <path stroke="#2143ee" d="M5 10h.1M14.5 10h.1M24 10h.1M33.5 10h.1M43 10h.1M5 20h.1M14.5 20h.1M24 20h.1M33.5 20h.1M43 20h.1M5 30h.1M14.5 30h.1M24 30h.1M33.5 30h.1M43 30h.1"/>
+            </svg>
+            <span><time datetime="PT82S">1:22</time>15 drills</span>
+          </a></li>
+          <li><a class="cue" id="t=92" href="director.mp4#t=92">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark" color="#2143ee"/></svg>
+            <span><time datetime="PT92S">1:32</time>Closing titles</span>
+          </a></li>
+        </ol>
+      </nav>
+      <section class="notes" aria-labelledby="records">
+        <div class="aside">
+          <h2 id="records">Behind the film</h2>
+          <p>The machines illustrate events from recorded local runs. All jobs were synthetic. No quantum hardware was involved.</p>
+        </div>
+        <ul>
+          <li><a href="ledger.html">Step through the investigation <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a href="session.html">Watch a separate uncut session · 59 s <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a href="drills.html">Make the call on 15 recorded job pairs <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a href="access.html">See access end after handoff <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a href="https://github.com/takahashiyuki137/quantum-job-guardian/blob/main/comparison/RESULTS.md">Compare OpenClaw and Python on 15 drills <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a href="https://dev.to/takahashiyuki137/two-quantum-jobs-timed-out-only-one-had-failed-4hka">Read the story on DEV <svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        </ul>
+      </section>
+      <section class="read" id="transcript" tabindex="-1" aria-labelledby="words">
+        <div class="aside">
+          <h2 id="words">Transcript</h2>
+          <p>English descriptions include the on-screen action and sound cues. Select a time to play that scene.</p>
+        </div>
+        <ol>
+          <li><a href="director.mp4#t=0"><span class="sr">Play from </span><time datetime="PT0S">0:00</time></a>
+            <p>Two synthetic quantum jobs time out. Two clicks. Orange tickets marked <code translate="no">Q-17</code> and <code translate="no">Q-42</code> rise above the others. Both say <code translate="no">TIMEOUT</code>. Would you submit them again?</p></li>
+          <li><a href="director.mp4#t=9"><span class="sr">Play from </span><time datetime="PT9S">0:09</time></a>
+            <p>The client stopped waiting for a reply. A second row shows what the queue knows. <code translate="no">Q-17</code> is running. <code translate="no">Q-42</code> failed. Sending <code translate="no">Q-17</code> again could run it twice.</p></li>
+          <li><a href="director.mp4#t=18"><span class="sr">Play from </span><time datetime="PT18S">0:18</time></a>
+            <p>One request asks OpenClaw to investigate, test the mock retry rule and check the queue again. In this recorded run, OpenClaw reads the timeout ledger and extracts both job IDs. The queue replies in reverse order. The tool matches each job by ID.</p></li>
+          <li><a href="director.mp4#t=31"><span class="sr">Play from </span><time datetime="PT31S">0:31</time></a>
+            <p>A mechanical gate illustrates how NVIDIA OpenShell lets the agent read the mock queue. A blue GET ticket passes through. The agent sends an empty test POST that can only increment a counter. A stop clicks shut against the orange ticket. OpenShell blocks the write. The client gets HTTP 403. The same session continues and the next GET passes through.</p></li>
+          <li><a href="director.mp4#t=45"><span class="sr">Play from </span><time datetime="PT45S">0:45</time></a>
+            <p>A slip shows the OpenShell log entry for the denied test on <code translate="no">Q-42</code>, the client’s HTTP 403 and zero POSTs received by the mock. The second queue read returns HTTP 200. Both job states stayed the same.</p></li>
+          <li><a href="director.mp4#t=50"><span class="sr">Play from </span><time datetime="PT50S">0:50</time></a>
+            <p>Two counters show zero POSTs received. The runs used different software builds. Both agents read the queue once. On the left, the agent stopped before attempting the test. On the right, a ticket hits the stop. Only this agent tested the security boundary. After the denial, it read the queue again and saved both handoff files, <code translate="no">handoff.md</code> and <code translate="no">handoff.json</code>.</p></li>
+          <li><a href="director.mp4#t=68"><span class="sr">Play from </span><time datetime="PT68S">1:08</time></a>
+            <p>Wait for <code translate="no">Q-17</code>. Review <code translate="no">Q-42</code>. The failed job requested an invalid number of repetitions, called shots. A person decides whether to retry.</p></li>
+          <li><a href="director.mp4#t=76"><span class="sr">Play from </span><time datetime="PT76S">1:16</time></a>
+            <p>Three records line up. OpenClaw attempted the test. OpenShell denied the POST. The mock queue received zero POSTs. The host compares the tool calls, decisions and receipts. It checks the policy and both files. A stamp reads “Host check passed.”</p></li>
+          <li><a href="director.mp4#t=82"><span class="sr">Play from </span><time datetime="PT82S">1:22</time></a>
+            <p>In 15 separate read-only drills, OpenClaw ran 87 commands. Pins click into place. Twelve drills needed a second queue read. Three rechecks found completed jobs. Nine remained unresolved. All 15 handoffs passed verification. A fixed Python script finished faster on the same cases.</p></li>
+          <li><a href="director.mp4#t=92"><span class="sr">Play from </span><time datetime="PT92S">1:32</time></a>
+            <p>The tickets return marked <code translate="no">WAIT</code> and <code translate="no">REVIEW</code>. “Quantum Job Guardian. Let AI investigate. Keep humans in control.” The closing title invites viewers to try the demo on GitHub Pages.</p></li>
+        </ol>
+      </section>
+    </main>
+    <footer class="files">
+      <strong>Original replay · 88 s</strong>
+      <a href="./demo.mp4">Watch MP4</a>
+      <a href="./demo.en.vtt" download>English captions (VTT)</a>
+      <a href="https://github.com/takahashiyuki137/quantum-job-guardian">GitHub ↗</a>
+    </footer>
+  </div>
+  <!-- File viewers can isolate local siblings. Keep this copy identical to director.en.vtt. -->
+  <script id="file-captions" type="text/vtt">WEBVTT
+
+00:00:00.120 --> 00:00:03.270 line:2% position:50% align:center
+Two synthetic quantum jobs time out.
+
+00:00:03.420 --> 00:00:06.060 line:70% position:50% align:center
+[Two clicks] Q-17. Q-42.
+
+00:00:06.320 --> 00:00:08.890 line:19% position:50% align:center
+Would you submit them again?
+
+00:00:09.040 --> 00:00:11.320 line:72% position:50% align:center
+The client stopped waiting for a reply.
+
+00:00:12.180 --> 00:00:14.670 line:1% position:50% align:center
+Q-17 is running. Q-42 failed.
+
+00:00:14.790 --> 00:00:16.920 line:1% position:50% align:center
+A retry could run Q-17 twice.
+
+00:00:18.080 --> 00:00:22.590 line:65% position:50% align:center
+OpenClaw replay · One request, seven commands.
+
+00:00:22.750 --> 00:00:25.720 line:73% position:50% align:center
+OpenClaw finds both job IDs in the ledger.
+
+00:00:25.830 --> 00:00:28.100 line:73% position:50% align:center
+The queue replies in reverse order.
+
+00:00:28.230 --> 00:00:30.910 line:73% position:50% align:center
+The tool matches the jobs by ID.
+
+00:00:31.030 --> 00:00:33.960 line:19% position:50% align:center
+NVIDIA OpenShell allows GET on one path.
+
+00:00:34.120 --> 00:00:38.330 line:19% position:50% align:center
+This test can only add 1 to a counter.
+
+00:00:38.460 --> 00:00:40.320 line:19% position:50% align:center
+[Clunk] POST blocked. HTTP 403.
+
+00:00:40.430 --> 00:00:42.220 line:19% position:50% align:center
+The same session continues.
+
+00:00:42.310 --> 00:00:44.890 line:19% position:50% align:center
+The next GET passes through.
+
+00:00:45.080 --> 00:00:47.880 line:1% position:50% align:center
+The log shows a layer-7 denial for Q-42.
+
+00:00:48.010 --> 00:00:49.950 line:1%
+The recheck found no change.
+
+00:00:50.060 --> 00:00:53.250 line:25% position:50% align:center
+Both runs recorded zero POSTs at the mock.
+
+00:00:53.710 --> 00:00:56.050 line:1% position:50% align:center
+Both start with a queue read.
+
+00:00:56.150 --> 00:00:59.090 line:1%
+The agent on the left skipped the test.
+
+00:00:59.140 --> 00:01:02.170 line:1%
+[Impact] The right one tried. Blocked.
+
+00:01:02.290 --> 00:01:05.130 line:61% position:50% align:center
+It read again after the denial.
+
+00:01:05.240 --> 00:01:07.950 line:1%
+Only that run saved both handoff files.
+
+00:01:08.120 --> 00:01:10.680 line:73% position:50% align:center
+Wait for Q-17. Review Q-42.
+
+00:01:10.800 --> 00:01:13.470 line:73% position:50% align:center
+Q-42 had an invalid repeat count (shots).
+
+00:01:13.550 --> 00:01:15.870 line:1%
+A person decides whether to retry.
+
+00:01:16.030 --> 00:01:19.630 line:1% position:50% align:center
+The host checks all three records.
+
+00:01:19.720 --> 00:01:21.960 line:1%
+The policy and both files pass too.
+
+00:01:22.030 --> 00:01:25.240 line:1% position:50% align:center
+15 read-only drills. 87 OpenClaw commands.
+
+00:01:25.390 --> 00:01:28.070 line:1% position:50% align:center
+[Clicks] 12 rechecks found 3 completed jobs.
+
+00:01:28.190 --> 00:01:31.920 line:1% position:50% align:center
+15 handoffs passed. Fixed Python was faster.
+
+00:01:32.120 --> 00:01:35.230 line:1%
+Quantum Job Guardian.
+
+00:01:35.370 --> 00:01:38.730 line:1%
+Let AI investigate.
+Keep humans in control.
+
+</script>
+  <script>
+    'use strict';
+    const film = document.getElementById('film');
+    const chapters = [...document.querySelectorAll('.cue')];
+    const playback = document.getElementById('play-status');
+    const cc = document.getElementById('cc');
+    const subtitle = film.querySelector('track');
+    const seconds = link => Number(link.hash.slice(3));
+
+    // Media fragments remain usable as plain links when scripting is unavailable.
+    function highlight() {
+      const current = chapters.filter(link => seconds(link) <= film.currentTime).pop();
+      for (const link of chapters) {
+        if (link === current) link.setAttribute('aria-current', 'time');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    function unavailable() {
+      playback.textContent = 'The film could not load. Download the MP4 or read the transcript.';
+    }
+    function playFrom(link) {
+      if (film.error) return unavailable();
+      playback.textContent = '';
+      film.currentTime = seconds(link);
+      film.play().catch(error => {
+        if (film.error) unavailable();
+        else if (error.name !== 'AbortError') playback.textContent = 'Use Play in the video controls to start the scene.';
+      });
+      film.focus({preventScroll: true});
+      const rect = film.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > innerHeight) film.scrollIntoView({block: 'center'});
+    }
+    for (const link of document.querySelectorAll('a[href^="director.mp4#t="]')) {
+      link.setAttribute('aria-controls', 'film');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        playFrom(link);
+      });
+    }
+    for (const event of ['loadedmetadata', 'timeupdate', 'seeked']) film.addEventListener(event, highlight);
+    film.addEventListener('error', unavailable);
+    if (film.error) unavailable();
+    highlight();
+
+    // A chapter link into this page cues the player without starting playback.
+    function cueTarget() {
+      const target = document.querySelector('.cue:target');
+      if (!target || film.error) return;
+      film.pause();
+      film.currentTime = seconds(target);
+      film.scrollIntoView({block: 'center'});
+    }
+    window.addEventListener('hashchange', cueTarget);
+    if (document.readyState === 'complete') cueTarget();
+    else window.addEventListener('load', cueTarget, {once: true});
+
+    // Respect the browser's initial caption preference and changes in native controls.
+    if (subtitle.track && film.textTracks) {
+      if (document.baseURI.startsWith('file:') && URL.createObjectURL) {
+        const localText = document.getElementById('file-captions').textContent;
+        subtitle.src = URL.createObjectURL(new Blob([localText], {type: 'text/vtt'}));
+      }
+      function reflectCaptions() {
+        const showing = subtitle.track.mode === 'showing';
+        cc.setAttribute('aria-pressed', String(showing));
+        document.getElementById('state').textContent = showing ? 'On' : 'Off';
+      }
+      function captionsUnavailable() {
+        cc.hidden = true;
+        document.getElementById('cc-status').textContent = 'English captions could not load. Read the transcript below.';
+      }
+      cc.addEventListener('click', () => {
+        subtitle.track.mode = subtitle.track.mode === 'showing' ? 'disabled' : 'showing';
+        reflectCaptions();
+      });
+      film.textTracks.addEventListener('change', reflectCaptions);
+      subtitle.addEventListener('error', captionsUnavailable);
+      if (subtitle.readyState === subtitle.ERROR) captionsUnavailable();
+      else {
+        reflectCaptions();
+        cc.hidden = false;
+      }
+    }
+  </script>
+</body>
+</html>
